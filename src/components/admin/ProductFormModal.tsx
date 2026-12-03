@@ -2,9 +2,24 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { X, Camera, Loader2, Sparkles, AlertCircle, Zap, CheckCircle2, Plus } from "lucide-react";
+import {
+  X,
+  Camera,
+  Loader2,
+  Sparkles,
+  AlertCircle,
+  Zap,
+  CheckCircle2,
+  Plus,
+  Star,
+  Images,
+  Trash2,
+  ChevronLeft,
+  ChevronRight,
+  Link2,
+} from "lucide-react";
 import { Product, ProductCategory } from "@/types";
-import { getProductImage } from "@/lib/images";
+import { parseProductImages } from "@/lib/images";
 
 interface ProductFormModalProps {
   isOpen: boolean;
@@ -29,6 +44,19 @@ const QUICK_PRESETS: Record<ProductCategory, Array<{ fr: string; ar: string }>> 
     { fr: "Mules Cuir Élégantes", ar: "حذاء مفتوح راقي" },
     { fr: "Souliers Vernis Noirs", ar: "حذاء رسمي أسود لامع" },
   ],
+  CHALE: [
+    { fr: "Châle Soie de Médine", ar: "شال حرير المدينة الأصلي" },
+    { fr: "Châle Pashmina Hiver", ar: "شال باشمينا كشمير دافئ" },
+    { fr: "Châle Cachemire Luxe", ar: "شال كشمير راقي ناعم" },
+    { fr: "Châle Plissé Soirée", ar: "شال بليسي للمناسبات" },
+    { fr: "Châle Coton Froissé", ar: "شال قطني يومي مريح" },
+  ],
+  FOULARD: [
+    { fr: "Sebniya Fassie Traditionnelle", ar: "سبنية فاسية أصيلة حرير" },
+    { fr: "Foulard Satiné Imprimé", ar: "فولار ساتان حريري راقي" },
+    { fr: "Foulard Carré Soie", ar: "وشاح مربع حرير فاخر" },
+    { fr: "Foulard Mousseline Léger", ar: "وشاح موسلين خفيف وأنيق" },
+  ],
   ACCESSOIRE: [
     { fr: "Parure Collier & Boucles", ar: "طقم عقد وأقراط راقي" },
     { fr: "Portefeuille Cuir", ar: "محفظة جلدية فاخرة" },
@@ -37,7 +65,79 @@ const QUICK_PRESETS: Record<ProductCategory, Array<{ fr: string; ar: string }>> 
   ],
 };
 
-const QUICK_PRICES = ["180", "220", "250", "280", "320", "380", "450", "550"];
+const QUICK_PRICES = ["60", "90", "120", "150", "180", "220", "250", "280", "320", "380", "450"];
+
+const ANGLE_HINTS_AR = [
+  "الواجهة ⭐",
+  "من الجنب",
+  "من الخلف / الداخل",
+  "التفاصيل / السلسلة",
+  "زاوية إضافية",
+];
+
+const MAX_PRODUCT_PHOTOS = 30;
+
+async function optimizeImageForUpload(file: File): Promise<File> {
+  if (typeof window === "undefined" || file.size <= 350 * 1024) {
+    return file;
+  }
+
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = () => {
+      try {
+        const maxDim = 1400;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl);
+          resolve(file);
+          return;
+        }
+
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            URL.revokeObjectURL(objectUrl);
+            if (!blob || blob.size >= file.size) {
+              resolve(file);
+              return;
+            }
+            const cleanName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+            resolve(new File([blob], cleanName, { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          0.85
+        );
+      } catch {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      }
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
+
+    img.src = objectUrl;
+  });
+}
 
 export default function ProductFormModal({
   isOpen,
@@ -45,7 +145,8 @@ export default function ProductFormModal({
   productToEdit,
   onSaved,
 }: ProductFormModalProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   // Form Mode: "express" for lightning 5-sec add, "detailed" for full edit
   const [formMode, setFormMode] = useState<"express" | "detailed">("express");
@@ -56,16 +157,21 @@ export default function ProductFormModal({
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [descriptionAr, setDescriptionAr] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
+  const [images, setImages] = useState<string[]>([]);
   const [inStock, setInStock] = useState(true);
   const [featured, setFeatured] = useState(false);
 
-  const [isUploading, setIsUploading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<{ current: number; total: number } | null>(null);
+  const [showUrlInput, setShowUrlInput] = useState(false);
+  const [customUrlInput, setCustomUrlInput] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successToast, setSuccessToast] = useState("");
 
   const isEditing = Boolean(productToEdit);
+  const isUploading = uploadProgress !== null;
 
   useEffect(() => {
     if (productToEdit) {
@@ -75,7 +181,7 @@ export default function ProductFormModal({
       setPrice(String(productToEdit.price || ""));
       setDescription(productToEdit.description || "");
       setDescriptionAr(productToEdit.descriptionAr || "");
-      setImageUrl(getProductImage(productToEdit.images));
+      setImages(parseProductImages(productToEdit.images));
       setInStock(productToEdit.inStock ?? true);
       setFeatured(productToEdit.featured ?? false);
       setFormMode("detailed");
@@ -86,46 +192,141 @@ export default function ProductFormModal({
       setPrice("");
       setDescription("");
       setDescriptionAr("");
-      setImageUrl("");
+      setImages([]);
       setInStock(true);
       setFeatured(false);
       setFormMode("express");
     }
     setErrorMsg("");
     setSuccessToast("");
+    setShowUrlInput(false);
+    setCustomUrlInput("");
   }, [productToEdit, isOpen]);
 
   if (!isOpen) return null;
 
-  // Handle direct iPhone camera / photo file upload to /api/upload
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  // Upload one or multiple image files and append them to the gallery
+  const processFilesUpload = async (fileList: FileList | File[]) => {
+    const files = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+    if (files.length === 0) return;
 
-    setIsUploading(true);
-    setErrorMsg("");
+    const remainingSlots = MAX_PRODUCT_PHOTOS - images.length;
+    if (remainingSlots <= 0) {
+      setErrorMsg(`وصلتي للحد الأقصى (${MAX_PRODUCT_PHOTOS} تصويرة لكل منتج).`);
+      return;
+    }
+
+    const batch = files.slice(0, remainingSlots);
+    if (files.length > remainingSlots) {
+      setErrorMsg(`تم اختيار ${remainingSlots} تصاور فقط باش ما نفوتوش ${MAX_PRODUCT_PHOTOS} تصويرة.`);
+    } else {
+      setErrorMsg("");
+    }
     setSuccessToast("");
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
+      let completedCount = 0;
+      const chunkSize = 3;
+      setUploadProgress({ current: 0, total: batch.length });
 
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
+      for (let start = 0; start < batch.length; start += chunkSize) {
+        const chunk = batch.slice(start, start + chunkSize);
+        const chunkUrls = await Promise.all(
+          chunk.map(async (rawFile) => {
+            const optimizedFile = await optimizeImageForUpload(rawFile);
+            const formData = new FormData();
+            formData.append("file", optimizedFile);
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Erreur de téléchargement");
+            const res = await fetch("/api/upload", {
+              method: "POST",
+              body: formData,
+            });
+
+            const data = await res.json();
+            if (!res.ok || !data.success || !data.url) {
+              throw new Error(data.error || "خطأ أثناء رفع الصورة");
+            }
+            completedCount += 1;
+            setUploadProgress({ current: completedCount, total: batch.length });
+            return data.url as string;
+          })
+        );
+
+        setImages((prev) => [...prev, ...chunkUrls]);
       }
-
-      setImageUrl(data.url);
     } catch (err: any) {
-      setErrorMsg(err.message || "Impossible de télécharger la photo");
+      setErrorMsg(err.message || "ما قدرناش نرفعو شي تصويرة، عاود جرب.");
     } finally {
-      setIsUploading(false);
+      setUploadProgress(null);
+      if (galleryInputRef.current) galleryInputRef.current.value = "";
+      if (cameraInputRef.current) cameraInputRef.current.value = "";
     }
+  };
+
+  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      processFilesUpload(e.target.files);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      processFilesUpload(e.dataTransfer.files);
+    }
+  };
+
+  const handleAddImageUrl = () => {
+    const candidates = customUrlInput
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (candidates.length === 0) return;
+
+    const validUrls = candidates.filter((u) => u.startsWith("http") || u.startsWith("/"));
+    if (validUrls.length === 0) {
+      setErrorMsg("عفاك دخل رابط صورة صحيح كيبدأ بـ https://");
+      return;
+    }
+
+    const remaining = MAX_PRODUCT_PHOTOS - images.length;
+    if (remaining <= 0) {
+      setErrorMsg(`الحد الأقصى هو ${MAX_PRODUCT_PHOTOS} تصويرة.`);
+      return;
+    }
+
+    const toAdd = validUrls.slice(0, remaining);
+    setImages((prev) => [...prev, ...toAdd]);
+    setCustomUrlInput("");
+    setShowUrlInput(false);
+    setErrorMsg("");
+  };
+
+  const handleSetMainPhoto = (index: number) => {
+    if (index <= 0 || index >= images.length) return;
+    setImages((prev) => {
+      const copy = [...prev];
+      const [chosen] = copy.splice(index, 1);
+      return [chosen, ...copy];
+    });
+  };
+
+  const handleMovePhoto = (index: number, direction: -1 | 1) => {
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= images.length) return;
+    setImages((prev) => {
+      const copy = [...prev];
+      const temp = copy[index];
+      copy[index] = copy[targetIndex];
+      copy[targetIndex] = temp;
+      return copy;
+    });
+  };
+
+  const handleRemovePhoto = (index: number) => {
+    setImages((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleApplyPreset = (preset: { fr: string; ar: string }) => {
@@ -139,18 +340,26 @@ export default function ProductFormModal({
 
     const parsedPrice = parseFloat(price);
     if (isNaN(parsedPrice) || parsedPrice <= 0) {
-      setErrorMsg("Veuillez indiquer un prix valide (ex: 280 DH).");
+      setErrorMsg("عفاك دير ثمن صحيح بالدرهم (مثلاً: 280 درهم).");
       return;
     }
 
-    if (!imageUrl && !isEditing) {
-      setErrorMsg("Veuillez prendre ou sélectionner la photo du produit.");
+    if (images.length === 0 && !isEditing) {
+      setErrorMsg("عفاك صور السلعة أو ختار على الأقل تصويرة وحدة ديالها.");
       return;
     }
 
     // Auto-generate name if empty in express mode
-    const finalName = name.trim() || (category === "SAC" ? "Sac de Luxe Mol Sac" : category === "CHAUSSURE" ? "Soulier Élégant Mol Sac" : "Accessoire de Prestige");
-    const finalNameAr = nameAr.trim() || (category === "SAC" ? "حقيبة فاخرة مول الصاك" : category === "CHAUSSURE" ? "حذاء أنيق مول الصاك" : "إكسسوار راقي مول الصاك");
+    const defaultNames: Record<ProductCategory, { fr: string; ar: string }> = {
+      SAC: { fr: "Sac de Luxe Mol Sac", ar: "حقيبة فاخرة مول الصاك" },
+      CHAUSSURE: { fr: "Soulier Élégant Mol Sac", ar: "حذاء أنيق مول الصاك" },
+      CHALE: { fr: "Châle Raffiné Mol Sac", ar: "شال راقي مول الصاك" },
+      FOULARD: { fr: "Foulard Satiné Mol Sac", ar: "وشاح حريري مول الصاك" },
+      ACCESSOIRE: { fr: "Accessoire de Prestige", ar: "إكسسوار راقي مول الصاك" },
+    };
+
+    const finalName = name.trim() || defaultNames[category]?.fr || "Article Mol Sac";
+    const finalNameAr = nameAr.trim() || defaultNames[category]?.ar || "منتج مول الصاك";
 
     setIsSubmitting(true);
     try {
@@ -159,9 +368,9 @@ export default function ProductFormModal({
         nameAr: finalNameAr,
         category,
         price: parsedPrice,
-        description: description.trim() || (category === "SAC" ? "Sac de luxe disponible à Kissaria Al Hamama, Tétouan. Finition soignée." : ""),
+        description: description.trim() || (category === "SAC" ? "صاك فاخر متوفر فـ قيسارية الحمامة، تطوان." : ""),
         descriptionAr: descriptionAr.trim() || (category === "SAC" ? "حقيبة راقية متوفرة في قيسارية الحمامة، تطوان." : ""),
-        images: imageUrl ? [imageUrl] : ["/images/logo.png"],
+        images: images.length > 0 ? images : ["/images/logo.png"],
         inStock,
         featured,
       };
@@ -177,38 +386,39 @@ export default function ProductFormModal({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Impossible d'enregistrer le produit");
+        throw new Error(data.error || "ما قدرناش نحفظو السلعة");
       }
 
       onSaved();
 
       if (keepOpenForNext) {
-        setSuccessToast(`✅ Article "${finalName}" publié avec succès !`);
+        setSuccessToast(`✅ تم نشر السلعة "${finalNameAr || finalName}" مع ${images.length} تصاور بنجاح !`);
         // Reset for next rapid entry
-        setImageUrl("");
+        setImages([]);
         setPrice("");
         setName("");
         setNameAr("");
-        if (fileInputRef.current) fileInputRef.current.value = "";
+        if (galleryInputRef.current) galleryInputRef.current.value = "";
+        if (cameraInputRef.current) cameraInputRef.current.value = "";
       } else {
         onClose();
       }
     } catch (err: any) {
-      setErrorMsg(err.message || "Erreur lors de l'enregistrement");
+      setErrorMsg(err.message || "وقع خطأ أثناء حفظ السلعة");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md">
-      <div className="relative w-full max-w-xl bg-[#17120e] border-t sm:border border-[#d4af37]/40 rounded-t-[32px] sm:rounded-[32px] shadow-[0_0_50px_rgba(212,175,55,0.25)] overflow-hidden text-[#f6f3ee] max-h-[94vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md" dir="rtl">
+      <div className="relative w-full max-w-2xl bg-[#17120e] border-t sm:border border-[#d4af37]/40 rounded-t-[32px] sm:rounded-[32px] shadow-[0_0_50px_rgba(212,175,55,0.25)] overflow-hidden text-[#f6f3ee] max-h-[94vh] flex flex-col">
         {/* Modal Header */}
         <div className="bg-[#120e0b] text-[#f6f3ee] px-5 py-4 flex items-center justify-between border-b border-[#d4af37]/25">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#d4af37]" />
             <h3 className="font-bold text-base sm:text-lg font-serif-luxury text-[#fbf8f3] tracking-wide">
-              {isEditing ? "Modifier l'article" : "Ajouter un article"}
+              {isEditing ? "تعديل معلومات وتصاور السلعة" : "إضافة سلعة جديدة"}
             </h3>
           </div>
 
@@ -225,7 +435,7 @@ export default function ProductFormModal({
                 }`}
               >
                 <Zap className="w-3 h-3 fill-current" />
-                <span>Express ⚡</span>
+                <span>سريع ⚡</span>
               </button>
               <button
                 type="button"
@@ -236,7 +446,7 @@ export default function ProductFormModal({
                     : "text-[#c5a880] hover:text-white"
                 }`}
               >
-                <span>Détaillé</span>
+                <span>مفصل</span>
               </button>
             </div>
           )}
@@ -244,6 +454,7 @@ export default function ProductFormModal({
           <button
             onClick={onClose}
             className="p-1.5 rounded-full text-[#c5a880] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            title="إغلاق"
           >
             <X className="w-5 h-5" />
           </button>
@@ -266,93 +477,323 @@ export default function ProductFormModal({
             </div>
           )}
 
-          {/* Hidden File Input for iPhone camera & Gallery */}
+          {/* Hidden Inputs: 1) Multi-select Gallery/Desktop, 2) Direct Mobile Camera */}
           <input
-            ref={fileInputRef}
+            ref={galleryInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handleFileInputChange}
+            className="hidden"
+          />
+          <input
+            ref={cameraInputRef}
             type="file"
             accept="image/*"
             capture="environment"
-            onChange={handleFileUpload}
+            onChange={handleFileInputChange}
             className="hidden"
           />
 
-          {/* STEP 1: PHOTO CAPTURE (GÉANTE & ULTRA RAPIDE) */}
-          <div className="bg-[#120e0b] p-3.5 rounded-2xl border border-[#d4af37]/25">
-            <div className="flex items-center justify-between mb-2">
+          {/* STEP 1: MULTI-PHOTO & ANGLES UPLOAD GALLERY */}
+          <div
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={handleDrop}
+            className={`bg-[#120e0b] p-3.5 sm:p-4 rounded-2xl border transition-all ${
+              isDragging
+                ? "border-[#d4af37] ring-2 ring-[#d4af37]/40 bg-[#1a130d]"
+                : "border-[#d4af37]/25"
+            }`}
+          >
+            {/* Header & Count */}
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <label className="text-xs font-bold uppercase tracking-wider text-[#d4af37] flex items-center gap-1.5">
-                <Camera className="w-4 h-4" />
-                <span>1. Photo du produit <span className="text-rose-400">*</span></span>
+                <Images className="w-4 h-4" />
+                <span>
+                  1. تصاور وزوايا السلعة <span className="text-rose-400">*</span>
+                </span>
               </label>
-              {imageUrl && (
+
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30">
+                  {images.length} / {MAX_PRODUCT_PHOTOS} تصويرة
+                </span>
                 <button
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="text-[11px] text-[#e8b25c] hover:underline font-bold"
+                  onClick={() => setShowUrlInput(!showUrlInput)}
+                  className="text-[11px] text-[#c5a880] hover:text-[#d4af37] flex items-center gap-1 cursor-pointer"
+                  title="إضافة تصويرة بالرابط"
                 >
-                  Reprendre la photo
+                  <Link2 className="w-3.5 h-3.5" />
+                  <span>رابط</span>
                 </button>
-              )}
+              </div>
             </div>
 
-            <div
-              onClick={() => fileInputRef.current?.click()}
-              className="relative w-full h-44 sm:h-52 rounded-2xl border-2 border-dashed border-[#d4af37]/45 bg-[#0a0705] overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-[#d4af37] transition-all group"
-            >
-              {imageUrl ? (
-                <Image
-                  src={imageUrl}
-                  alt="Preview"
-                  fill
-                  className="object-contain p-2 group-hover:opacity-85 transition-opacity"
+            {/* Optional URL Adder (single or multiple URLs) */}
+            {showUrlInput && (
+              <div className="flex items-start gap-2 mb-3">
+                <textarea
+                  rows={2}
+                  dir="ltr"
+                  value={customUrlInput}
+                  onChange={(e) => setCustomUrlInput(e.target.value)}
+                  placeholder="https://... (تقدر تلصق رابط واحد أو بزاف كل رابط فسطر)"
+                  className="flex-1 px-3 py-2 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#d4af37] resize-none"
                 />
-              ) : (
-                <div className="text-center p-4">
-                  <div className="w-14 h-14 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                    <Camera className="w-7 h-7 text-[#d4af37]" />
-                  </div>
-                  <span className="text-sm font-bold text-[#fbf8f3] block">
-                    Prendre la photo avec l&apos;iPhone
-                  </span>
-                  <span className="text-[11px] text-[#c5a880]/80 block mt-0.5">
-                    ou choisir depuis la galerie
-                  </span>
-                </div>
-              )}
+                <button
+                  type="button"
+                  onClick={handleAddImageUrl}
+                  className="px-4 py-2.5 rounded-xl bg-gold-metallic text-black text-xs font-bold cursor-pointer shrink-0"
+                >
+                  زيد الكل
+                </button>
+              </div>
+            )}
 
-              {isUploading && (
-                <div className="absolute inset-0 bg-black/75 flex flex-col items-center justify-center gap-2">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#d4af37]" />
-                  <span className="text-xs font-bold text-[#d4af37]">Téléchargement & compression WebP...</span>
+            {/* Empty Dropzone OR Thumbnails Grid */}
+            {images.length === 0 ? (
+              <div
+                onClick={() => galleryInputRef.current?.click()}
+                className="relative w-full py-7 px-4 rounded-2xl border-2 border-dashed border-[#d4af37]/45 bg-[#0a0705] flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#d4af37] transition-all group"
+              >
+                <div className="w-14 h-14 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                  <Images className="w-7 h-7 text-[#d4af37]" />
                 </div>
-              )}
-            </div>
+                <span className="text-sm font-bold text-[#fbf8f3]">
+                  حط تصاور السلعة بجميع الزوايا ديالها (الواجهة، الجنب، الداخل، التفاصيل...)
+                </span>
+                <span className="text-[11px] text-[#c5a880]/80 mt-1">
+                  تقدر تختار بزاف د التصاور فدقة وحدة أو تجرّهم لهنا
+                </span>
+
+                <div
+                  className="flex flex-wrap items-center justify-center gap-2 mt-4"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => galleryInputRef.current?.click()}
+                    className="px-4 py-2.5 rounded-xl bg-gold-metallic text-[#0d0a08] font-bold text-xs flex items-center gap-1.5 shadow-md hover:opacity-95 cursor-pointer active:scale-95"
+                  >
+                    <Images className="w-4 h-4" />
+                    <span>🖼️ ختار تصاور من الكالري (متعدد)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => cameraInputRef.current?.click()}
+                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-[#fbf8f3] border border-[#d4af37]/35 font-bold text-xs flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <Camera className="w-4 h-4 text-[#d4af37]" />
+                    <span>📸 صوّر بالكاميرا</span>
+                  </button>
+                </div>
+
+                {isUploading && (
+                  <div className="absolute inset-0 bg-black/80 rounded-2xl flex flex-col items-center justify-center gap-2 z-10">
+                    <Loader2 className="w-8 h-8 animate-spin text-[#d4af37]" />
+                    <span className="text-xs font-bold text-[#d4af37]">
+                      جاري رفع الصورة {uploadProgress.current} من {uploadProgress.total}...
+                    </span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {/* Photos & Angles Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  {images.map((imgSrc, idx) => {
+                    const angleHint =
+                      idx < ANGLE_HINTS_AR.length
+                        ? ANGLE_HINTS_AR[idx]
+                        : `زاوية #${idx + 1}`;
+                    const isMain = idx === 0;
+
+                    return (
+                      <div
+                        key={`${imgSrc.slice(0, 40)}-${idx}`}
+                        className={`relative rounded-2xl overflow-hidden bg-[#0a0705] border transition-all flex flex-col ${
+                          isMain
+                            ? "border-[#d4af37] ring-1 ring-[#d4af37]/50 shadow-[0_0_15px_rgba(212,175,55,0.2)]"
+                            : "border-[#d4af37]/25"
+                        }`}
+                      >
+                        {/* Thumbnail Image */}
+                        <div className="relative aspect-square w-full bg-black/50">
+                          <Image
+                            src={imgSrc}
+                            alt={`Angle ${idx + 1}`}
+                            fill
+                            unoptimized={imgSrc.startsWith("data:")}
+                            className="object-contain p-1.5"
+                          />
+
+                          {/* Angle Badge */}
+                          <span
+                            className={`absolute top-1.5 start-1.5 px-2 py-0.5 rounded-lg text-[10px] font-bold backdrop-blur-md ${
+                              isMain
+                                ? "bg-[#d4af37] text-black shadow"
+                                : "bg-black/75 text-[#fbf8f3] border border-white/15"
+                            }`}
+                          >
+                            {angleHint}
+                          </span>
+
+                          {/* Delete Angle Button */}
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePhoto(idx)}
+                            className="absolute top-1.5 end-1.5 w-6 h-6 rounded-full bg-rose-950/90 hover:bg-rose-700 text-rose-200 border border-rose-500/40 flex items-center justify-center transition-colors cursor-pointer"
+                            title="حذف هاد الصورة"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </div>
+
+                        {/* Controls Bar (Reorder + Set Main) */}
+                        <div className="flex items-center justify-between px-1.5 py-1.5 bg-[#16110d] border-t border-white/5 text-[10px]">
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => handleMovePhoto(idx, -1)}
+                              className="p-1 rounded bg-white/5 hover:bg-white/15 text-[#e8e0d5] disabled:opacity-25 cursor-pointer"
+                              title="تقديم الصورة"
+                            >
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === images.length - 1}
+                              onClick={() => handleMovePhoto(idx, 1)}
+                              className="p-1 rounded bg-white/5 hover:bg-white/15 text-[#e8e0d5] disabled:opacity-25 cursor-pointer"
+                              title="تأخير الصورة"
+                            >
+                              <ChevronLeft className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
+                          {!isMain ? (
+                            <button
+                              type="button"
+                              onClick={() => handleSetMainPhoto(idx)}
+                              className="px-2 py-0.5 rounded-lg bg-[#d4af37]/15 hover:bg-[#d4af37] text-[#d4af37] hover:text-black font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                              title="خلي هادي هي الصورة الرئيسية"
+                            >
+                              <Star className="w-3 h-3" />
+                              <span>رئيسية</span>
+                            </button>
+                          ) : (
+                            <span className="text-[10px] text-[#d4af37] font-bold px-1.5">
+                              الغلاف ✓
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {/* Quick Add More Slot */}
+                  {images.length < MAX_PRODUCT_PHOTOS && (
+                    <button
+                      type="button"
+                      disabled={isUploading}
+                      onClick={() => galleryInputRef.current?.click()}
+                      className="aspect-square rounded-2xl border-2 border-dashed border-[#d4af37]/40 hover:border-[#d4af37] bg-[#0a0705] hover:bg-[#1a130d] flex flex-col items-center justify-center gap-1.5 text-center p-2 transition-all cursor-pointer"
+                    >
+                      {isUploading ? (
+                        <>
+                          <Loader2 className="w-6 h-6 animate-spin text-[#d4af37]" />
+                          <span className="text-[11px] font-bold text-[#d4af37]">
+                            {uploadProgress.current} / {uploadProgress.total}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className="w-10 h-10 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37]">
+                            <Plus className="w-5 h-5" />
+                          </div>
+                          <span className="text-xs font-bold text-[#fbf8f3]">
+                            زيد تصاور / زوايا
+                          </span>
+                          <span className="text-[10px] text-[#c5a880]/75">
+                            اختيار متعدد
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {/* Action buttons underneath grid (especially handy on mobile) */}
+                {images.length < MAX_PRODUCT_PHOTOS && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      disabled={isUploading}
+                      onClick={() => galleryInputRef.current?.click()}
+                      className="flex-1 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#d4af37]/30 text-[#fbf8f3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                    >
+                      <Images className="w-3.5 h-3.5 text-[#d4af37]" />
+                      <span>زيد من الكالري (متعدد)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isUploading}
+                      onClick={() => cameraInputRef.current?.click()}
+                      className="flex-1 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#d4af37]/30 text-[#fbf8f3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                    >
+                      <Camera className="w-3.5 h-3.5 text-[#d4af37]" />
+                      <span>صوّر زاوية بالكاميرا 📸</span>
+                    </button>
+                  </div>
+                )}
+
+                {isUploading && (
+                  <div className="p-2.5 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center gap-2 text-xs font-bold text-[#d4af37]">
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>
+                      جاري تحسين ورفع الصورة {uploadProgress.current} من {uploadProgress.total}...
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
-          {/* STEP 2: CATEGORY SELECTOR (3 GROS BOUTONS TACTILES) */}
+          {/* STEP 2: CATEGORY SELECTOR (5 BOUTONS TACTILES) */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2">
-              2. Catégorie
+              2. صنف السلعة
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
               {(
                 [
-                  { id: "SAC", label: "👜 Sacs", ar: "حقائب" },
-                  { id: "CHAUSSURE", label: "👠 Chaussures", ar: "أحذية" },
-                  { id: "ACCESSOIRE", label: "💍 Bijoux", ar: "إكسسوار" },
+                  { id: "SAC", label: "👜 صاك", ar: "حقائب" },
+                  { id: "CHAUSSURE", label: "👠 صباط", ar: "أحذية" },
+                  { id: "CHALE", label: "🧣 شال", ar: "شيلان" },
+                  { id: "FOULARD", label: "🧕 سبنية", ar: "فولار" },
+                  { id: "ACCESSOIRE", label: "💍 إكسسوار", ar: "مجوهرات" },
                 ] as const
               ).map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setCategory(cat.id)}
-                  className={`py-2.5 px-2 rounded-2xl border text-center transition-all cursor-pointer ${
+                  className={`py-2 px-1.5 rounded-2xl border text-center transition-all cursor-pointer ${
                     category === cat.id
                       ? "bg-gold-metallic text-[#0d0a08] font-bold border-[#d4af37] shadow-md scale-[1.02]"
                       : "bg-[#120e0b] border-[#d4af37]/25 text-[#f6f3ee] hover:bg-white/5"
                   }`}
                 >
-                  <span className="block text-xs sm:text-sm font-bold">{cat.label}</span>
-                  <span className="block text-[10px] opacity-80">{cat.ar}</span>
+                  <span className="block text-xs font-bold truncate">{cat.label}</span>
+                  <span className="block text-[10px] opacity-80 truncate">{cat.ar}</span>
                 </button>
               ))}
             </div>
@@ -361,7 +802,7 @@ export default function ProductFormModal({
           {/* STEP 3: PRICE WITH RAPID BUTTONS */}
           <div className="bg-[#120e0b] p-3.5 rounded-2xl border border-[#d4af37]/25">
             <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-1.5">
-              3. Prix (DH) <span className="text-rose-400">*</span>
+              3. الثمن بالدرهم (DH) <span className="text-rose-400">*</span>
             </label>
             <div className="flex items-center gap-2 mb-2">
               <input
@@ -370,11 +811,11 @@ export default function ProductFormModal({
                 required
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                placeholder="Ex: 280"
+                placeholder="مثال: 280"
                 className="flex-1 px-4 py-3 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xl font-bold font-serif-luxury text-gold-gradient placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
               <span className="text-sm font-bold text-[#d4af37] px-3 py-2 bg-[#1c1510] rounded-xl border border-[#d4af37]/30">
-                DH
+                درهم
               </span>
             </div>
 
@@ -391,7 +832,7 @@ export default function ProductFormModal({
                       : "bg-[#1c1510] text-[#c5a880] border border-[#d4af37]/20 hover:border-[#d4af37]/60"
                   }`}
                 >
-                  {p} DH
+                  {p} درهم
                 </button>
               ))}
             </div>
@@ -400,7 +841,7 @@ export default function ProductFormModal({
           {/* STEP 4: QUICK MODEL PRESETS */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-1.5">
-              4. Modèle (Choisir ou personnaliser)
+              4. اسم وموديل السلعة (ختاري أو كتبي)
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2.5">
               {QUICK_PRESETS[category].map((preset) => (
@@ -409,12 +850,12 @@ export default function ProductFormModal({
                   type="button"
                   onClick={() => handleApplyPreset(preset)}
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-all cursor-pointer ${
-                    name === preset.fr
+                    nameAr === preset.ar || name === preset.fr
                       ? "bg-[#d4af37] text-black font-bold"
                       : "bg-[#16110d] text-[#c5a880] border border-[#d4af37]/25 hover:border-[#d4af37]"
                   }`}
                 >
-                  {preset.fr}
+                  {preset.ar}
                 </button>
               ))}
             </div>
@@ -422,36 +863,77 @@ export default function ProductFormModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input
                 type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Nom du sac (ex: Sac Cuir Chic)"
+                dir="rtl"
+                value={nameAr}
+                onChange={(e) => setNameAr(e.target.value)}
+                placeholder="اسم السلعة بالعربية (مثال: حقيبة يد فاخرة)"
                 className="w-full px-3.5 py-2.5 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
               <input
                 type="text"
-                dir="rtl"
-                value={nameAr}
-                onChange={(e) => setNameAr(e.target.value)}
-                placeholder="الاسم بالعربية (اختياري)"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="الاسم بالفرنسية (اختياري: Sac Cuir Chic)"
                 className="w-full px-3.5 py-2.5 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
             </div>
           </div>
 
-          {/* DETAILED MODE FIELDS (Shown only when detailed mode active) */}
+          {/* STEP 5: VISIBILITÉ EN FAÇADE */}
+          <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#120e0b] border border-[#d4af37]/25">
+            <div className="flex items-center gap-2.5">
+              <Star
+                className={`w-5 h-5 flex-shrink-0 ${
+                  featured ? "fill-amber-400 text-amber-400" : "text-[#c5a880]/60"
+                }`}
+              />
+              <div>
+                <span className="text-xs font-bold text-[#fbf8f3] block">
+                  ⭐ عرض فالواجهة الرئيسية للموقع (Vitrine)
+                </span>
+                <span className="text-[10px] text-[#c5a880]/70 block">
+                  كتخلي السلعة تبان الأولى فواجهة المتجر للعموم
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFeatured(!featured)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
+                featured
+                  ? "bg-amber-400 text-black shadow-md font-extrabold"
+                  : "bg-white/10 text-[#c5a880] border border-white/10"
+              }`}
+            >
+              {featured ? "⭐ فالواجهة" : "☆ عادي"}
+            </button>
+          </div>
+
+          {/* DETAILED MODE FIELDS */}
           {formMode === "detailed" && (
             <div className="space-y-3 pt-2 border-t border-[#d4af37]/15">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#d4af37] mb-1">
-                  Description détaillée
+                  وصف السلعة بالتفصيل (بالعربية والفرنسية)
                 </label>
-                <textarea
-                  rows={2}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Détails du sac, matière cuir, bandoulière, taille..."
-                  className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
-                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <textarea
+                    rows={2}
+                    dir="rtl"
+                    value={descriptionAr}
+                    onChange={(e) => setDescriptionAr(e.target.value)}
+                    placeholder="الوصف بالعربية: المادة، الجلد، القياس..."
+                    className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
+                  />
+                  <textarea
+                    rows={2}
+                    dir="ltr"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Description en français (matière, dimensions...)"
+                    className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
+                  />
+                </div>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-xl bg-[#0d0a08] border border-[#d4af37]/25">
@@ -462,7 +944,7 @@ export default function ProductFormModal({
                     onChange={(e) => setInStock(e.target.checked)}
                     className="w-4 h-4 accent-[#d4af37]"
                   />
-                  <span>En stock boutique</span>
+                  <span>متوفر فالمحل (En stock)</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#d4af37]">
@@ -472,14 +954,14 @@ export default function ProductFormModal({
                     onChange={(e) => setFeatured(e.target.checked)}
                     className="w-4 h-4 accent-[#d4af37]"
                   />
-                  <span>⭐ Coup de cœur</span>
+                  <span>⭐ منتج مميز (Coup de cœur)</span>
                 </label>
               </div>
             </div>
           )}
         </div>
 
-        {/* Modal Action Bar (Fixed at bottom for easy thumb-tap on mobile) */}
+        {/* Modal Action Bar */}
         <div className="bg-[#120e0b] p-3.5 sm:p-4 border-t border-[#d4af37]/25 flex flex-col sm:flex-row gap-2">
           {!isEditing && (
             <button
@@ -493,7 +975,7 @@ export default function ProductFormModal({
               ) : (
                 <>
                   <Zap className="w-4 h-4 fill-white" />
-                  <span>Enregistrer & Suivant ⚡</span>
+                  <span>حفظ وسلعة موراها ⚡</span>
                 </>
               )}
             </button>
@@ -508,7 +990,7 @@ export default function ProductFormModal({
             {isSubmitting ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <span>{isEditing ? "Enregistrer les modifications" : "Publier & Fermer"}</span>
+              <span>{isEditing ? "حفظ التعديلات" : "حفظ ونشر السلعة"}</span>
             )}
           </button>
         </div>

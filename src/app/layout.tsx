@@ -39,7 +39,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: "#0d0a08",
+  themeColor: "#faf8f5",
 };
 
 export default function RootLayout({
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className="min-h-screen bg-[#0d0a08] text-[#f6f3ee] antialiased selection:bg-[#d4af37] selection:text-[#0d0a08]"
+        className="min-h-screen bg-[#faf8f5] text-[#1a1614] antialiased selection:bg-[#9e7d47] selection:text-white"
         suppressHydrationWarning
       >
         {children}

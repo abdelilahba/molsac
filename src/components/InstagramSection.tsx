@@ -51,31 +51,29 @@ export default function InstagramSection({ lang }: InstagramSectionProps) {
   ];
 
   return (
-    <section id="instagram" className="py-20 bg-[#0d0a08] text-[#f6f3ee] border-t border-[#d4af37]/20 px-4">
+    <section id="instagram" className="py-14 sm:py-20 bg-white text-[#1a1614] border-t border-[#e8e2d8] px-4">
       <div className="max-w-7xl mx-auto">
         {/* Banner Card */}
-        <div className="rounded-[36px] bg-gradient-to-r from-[#17120e] via-[#1f1712] to-[#17120e] border border-[#d4af37]/35 p-6 sm:p-10 shadow-2xl relative overflow-hidden mb-12">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none" />
-
+        <div className="rounded-[32px] bg-gradient-to-r from-[#faf8f5] via-white to-[#faf8f5] border border-[#e8e2d8] p-6 sm:p-10 shadow-sm relative overflow-hidden mb-10">
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-5">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 p-0.5 shadow-[0_0_25px_rgba(244,63,94,0.3)] flex-shrink-0">
-                <div className="w-full h-full bg-[#0d0a08] rounded-[14px] flex items-center justify-center text-white">
-                  <InstagramIcon className="w-8 h-8" />
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 p-0.5 shadow-sm flex-shrink-0">
+                <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-[#1a1614]">
+                  <InstagramIcon className="w-8 h-8 text-rose-500" />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-center md:justify-start gap-2">
-                  <h3 className="text-2xl sm:text-3xl font-bold font-serif-luxury text-[#fbf8f3]">
+                  <h3 className="text-2xl sm:text-3xl font-bold font-serif-luxury text-[#1a1614]">
                     {t.instagramFollow}
                   </h3>
-                  <Sparkles className="w-4 h-4 text-[#d4af37]" />
+                  <Sparkles className="w-4 h-4 text-[#9e7d47]" />
                 </div>
-                <p className="text-base text-[#d4af37] font-serif-luxury font-bold tracking-wider mt-0.5">
+                <p className="text-base text-[#9e7d47] font-serif-luxury font-bold tracking-wider mt-0.5">
                   @mol_sac44
                 </p>
-                <p className="text-xs text-[#e8e0d5]/75 mt-1 max-w-lg font-light">
+                <p className="text-xs text-[#6b6259] mt-1 max-w-lg font-light">
                   {t.instagramSubtitle}
                 </p>
               </div>

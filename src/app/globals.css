@@ -2,17 +2,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0a08;
-  --foreground: #f6f3ee;
-  --luxury-gold: #d4af37;
-  --luxury-gold-light: #f3e5ab;
-  --luxury-gold-dark: #aa820a;
-  --luxury-cream: #faf7f2;
-  --luxury-sand: #e8e0d5;
-  --luxury-dark: #0f0b08;
-  --luxury-surface: #17120e;
-  --luxury-card: #1c1612;
-  --luxury-border: rgba(212, 175, 55, 0.2);
+  --background: #faf8f5;
+  --foreground: #1a1614;
+  --luxury-gold: #9e7d47;
+  --luxury-gold-light: #dfc89d;
+  --luxury-gold-dark: #785a28;
+  --luxury-cream: #ffffff;
+  --luxury-sand: #f0ebe4;
+  --luxury-dark: #1a1614;
+  --luxury-surface: #ffffff;
+  --luxury-card: #ffffff;
+  --luxury-border: #e8e2d8;
 }
 
 html {
@@ -41,51 +41,52 @@ body {
 
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0a08;
+  background: #f5f2ec;
 }
 ::-webkit-scrollbar-thumb {
   background: #c5a880;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+  background: #9e7d47;
 }
 
-/* Glassmorphism & Luxury gradients */
+/* Glassmorphism & Luxury gradients (Clean Parisian Luxury) */
 .glass-luxury {
-  background: rgba(28, 22, 18, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(158, 125, 71, 0.18);
 }
 
 .glass-luxury-gold {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(28, 22, 18, 0.8) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 240, 232, 0.9) 100%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(158, 125, 71, 0.25);
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #aa820a 100%);
+  background: linear-gradient(135deg, #1a1614 0%, #9e7d47 60%, #785a28 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .bg-gold-metallic {
-  background: linear-gradient(135deg, #e5cf87 0%, #d4af37 50%, #b38b1e 100%);
+  background: linear-gradient(135deg, #bfa168 0%, #9e7d47 50%, #83632f 100%);
+  color: #ffffff;
 }
 
 .glow-gold {
-  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 30px -5px rgba(158, 125, 71, 0.2);
 }
 
 .glow-gold-subtle {
-  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 6px 20px -6px rgba(158, 125, 71, 0.12);
 }
 
 /* Marquee Animation */
@@ -165,18 +166,122 @@ body {
   background-size: 24px 24px;
 }
 
-/* Ultra Modern Card with Inner Glow */
+/* Ultra Modern Clean Card */
 .card-modern-luxury {
-  background: linear-gradient(145deg, rgba(28, 22, 18, 0.85) 0%, rgba(15, 11, 8, 0.95) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ffffff;
+  border: 1px solid #ebe5dc;
+  box-shadow: 0 4px 20px -2px rgba(26, 22, 20, 0.05);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-modern-luxury:hover {
-  border-color: rgba(212, 175, 55, 0.55);
-  box-shadow: 0 20px 45px -10px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-color: #c5a880;
+  box-shadow: 0 16px 36px -4px rgba(26, 22, 20, 0.1);
   transform: translateY(-4px);
+}
+
+/* Luxury Sheen & Card Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes luxury-sheen-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.luxury-sheen-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.luxury-sheen-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.group:hover .luxury-sheen-effect::after {
+  opacity: 1;
+  animation: luxury-sheen-sweep 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes soft-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-soft-float {
+  animation: soft-float 4.5s ease-in-out infinite;
+}
+
+@keyframes periodic-sheen {
+  0%, 75% {
+    transform: translateX(-150%) skewX(-20deg);
+    opacity: 0;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.product-auto-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: periodic-sheen 6.5s ease-in-out infinite;
 }
 
 /* iPhone safe area utility classes */

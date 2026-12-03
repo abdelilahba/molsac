@@ -122,24 +122,21 @@ export default function StoryBar({ lang }: StoryBarProps) {
   };
 
   return (
-    <div className="py-6 bg-[#080605] border-b border-[#d4af37]/15">
+    <div className="py-5 bg-white border-b border-[#e8e2d8]">
       <div className="max-w-7xl mx-auto px-4">
         {/* Story Bar Title */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3.5">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d4af37]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9e7d47] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#9e7d47]" />
             </span>
-            <span className="text-xs uppercase font-serif-luxury font-bold tracking-[0.2em] text-[#d4af37]">
-              {lang === "fr" ? "En Direct de la Boutique" : "مباشرة من المحل"}
-            </span>
-            <span className="text-[10px] text-[#e8e0d5]/60 tracking-wider">
-              {lang === "fr" ? "• Stories & Nouveautés" : "• ستوريات وجديد الأسبوع"}
+            <span className="text-xs uppercase font-serif-luxury font-bold tracking-[0.2em] text-[#8a6833]">
+              {lang === "fr" ? "Stories & Nouveautés" : "ستوريات وجديد الأسبوع"}
             </span>
           </div>
 
-          <span className="text-[11px] text-[#c5a880]/80 hidden sm:inline-block tracking-wider">
+          <span className="text-[11px] text-[#8a6833] hidden sm:inline-block tracking-wider">
             {lang === "fr" ? "Cliquez pour voir en plein écran" : "اضغط لمشاهدة الستوري"}
           </span>
         </div>
@@ -157,27 +154,27 @@ export default function StoryBar({ lang }: StoryBarProps) {
                 className="flex flex-col items-center gap-2 group flex-shrink-0 cursor-pointer focus:outline-none transition-transform active:scale-95 text-center"
               >
                 {/* Glowing Animated Ring */}
-                <div className="story-ring p-[2.5px] rounded-full shadow-[0_0_15px_rgba(212,175,55,0.25)] group-hover:shadow-[0_0_22px_rgba(212,175,55,0.45)]">
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-[#1c1612] border-2 border-[#0d0a08]">
+                <div className="story-ring p-[2.5px] rounded-full shadow-sm group-hover:shadow-md">
+                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-[#faf8f5] border-2 border-white">
                     <Image
                       src={story.thumbnail}
                       alt={title}
                       fill
                       className="object-cover group-hover:scale-115 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                     <div className="absolute bottom-1 inset-x-0 flex justify-center">
-                      <Sparkles className="w-3 h-3 text-[#d4af37] opacity-80" />
+                      <Sparkles className="w-3 h-3 text-[#dfc89d] opacity-90" />
                     </div>
                   </div>
                 </div>
 
                 {/* Story Label */}
                 <div className="text-center max-w-[85px]">
-                  <span className="block text-xs font-semibold text-[#f6f3ee] group-hover:text-[#d4af37] transition-colors truncate">
+                  <span className="block text-xs font-semibold text-[#1a1614] group-hover:text-[#9e7d47] transition-colors truncate">
                     {title}
                   </span>
-                  <span className="block text-[9px] text-[#c5a880]/80 tracking-wide uppercase truncate">
+                  <span className="block text-[9px] text-[#786e64] tracking-wide uppercase truncate">
                     {tag}
                   </span>
                 </div>

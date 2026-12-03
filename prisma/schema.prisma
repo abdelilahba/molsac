@@ -21,6 +21,7 @@ model Product {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   orders        Order[]
+  stockAlerts   StockAlert[]
 }
 
 model Order {
@@ -32,8 +33,10 @@ model Order {
   quantity      Int      @default(1)
   status        String   @default("PENDING")
   notes         String?
+  trackingNote  String?  // ملاحظات التتبع من الأدمين
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+  trackingSteps TrackingStep[]
 }
 
 model Admin {
@@ -41,4 +44,41 @@ model Admin {
   username     String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
+}
+
+// 1. تتبع الطلبية خطوة بخطوة
+model TrackingStep {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    String   // PENDING, CONFIRMED, SHIPPED, IN_TRANSIT, DELIVERED, CANCELLED
+  message   String?  // "تم تسليم الطرد للشركة أمانة"
+  createdAt DateTime @default(now())
+}
+
+// 2. تنبيه رجوع المنتج للمخزون
+model StockAlert {
+  id            Int      @id @default(autoincrement())
+  productId     Int
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerPhone String
+  notified      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+// 3. بروموشنات وعروض فلاش
+model FlashPromo {
+  id          Int      @id @default(autoincrement())
+  title       String   // "خصم 30% على جميع الحقائب"
+  titleAr     String   // "تخفيض 30% على كل الصاكات"
+  discount    Float    // 30 = 30%
+  discountType String  @default("PERCENT") // PERCENT or FIXED
+  productIds  String?  // JSON array of product IDs, null = all products
+  minOrder    Float?   // minimum order amount
+  code        String?  @unique // MOL30, EID2026, etc.
+  isActive    Boolean  @default(true)
+  startsAt    DateTime @default(now())
+  endsAt      DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

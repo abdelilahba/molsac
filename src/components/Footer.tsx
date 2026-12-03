@@ -13,7 +13,7 @@ export default function Footer({ lang }: FooterProps) {
   const t = translations[lang];
 
   return (
-    <footer className="bg-[#080605] text-[#e8e0d5] border-t border-[#d4af37]/20 pt-16 pb-16 px-4">
+    <footer className="bg-[#14100d] text-[#f4efe8] border-t border-[#2d2520] pt-14 pb-14 px-4">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
         {/* Brand Identity */}
         <div className="md:col-span-5 space-y-5">
@@ -51,7 +51,15 @@ export default function Footer({ lang }: FooterProps) {
           <ul className="space-y-2.5 text-xs text-[#e8e0d5]/80 font-light">
             <li className="flex items-center gap-2.5">
               <MapPin className="w-4 h-4 text-[#d4af37] flex-shrink-0" />
-              <span>Kissariat Al Hamama, Magasin N° 6, Tétouan</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=35.569764597671984,-5.385411343500036"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#d4af37] transition-colors underline-offset-2 hover:underline"
+                title="Ouvrir sur Google Maps"
+              >
+                Kissariat Al Hamama, Magasin N° 6, Tétouan
+              </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-[#d4af37] flex-shrink-0" />
@@ -92,14 +100,30 @@ export default function Footer({ lang }: FooterProps) {
                 {t.findStore}
               </a>
             </li>
-            <li>
+            <li className="pt-1">
+              <span className="text-[10px] uppercase tracking-wider text-[#9e7d47] font-semibold block">
+                {lang === "fr" ? "Magasin Tétouan :" : "المحل بتطوان :"}
+              </span>
               <a
                 href="https://instagram.com/mol_sac44"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#d4af37] transition-colors"
+                className="hover:text-[#dfc89d] transition-colors flex items-center gap-1.5 font-medium"
               >
-                Instagram : @mol_sac44
+                <span>📸 @mol_sac44 (Boutique)</span>
+              </a>
+            </li>
+            <li className="pt-1">
+              <span className="text-[10px] uppercase tracking-wider text-[#9e7d47] font-semibold block">
+                {lang === "fr" ? "Livraison Express Maroc :" : "الطلبيات والتوصيل بالمغرب :"}
+              </span>
+              <a
+                href="https://instagram.com/molsac.express"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#dfc89d] transition-colors flex items-center gap-1.5 font-medium text-emerald-400"
+              >
+                <span>🚚 @molsac.express</span>
               </a>
             </li>
             <li className="pt-3 border-t border-[#d4af37]/20">

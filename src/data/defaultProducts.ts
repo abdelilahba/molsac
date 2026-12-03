@@ -5,7 +5,7 @@ export interface StaticProduct {
   description: string;
   descriptionAr: string;
   price: number;
-  category: "SAC" | "CHAUSSURE" | "ACCESSOIRE";
+  category: "SAC" | "CHAUSSURE" | "CHALE" | "FOULARD" | "ACCESSOIRE";
   images: string;
   inStock: boolean;
   featured: boolean;
@@ -140,6 +140,38 @@ export const DEFAULT_PRODUCTS: StaticProduct[] = [
     ]),
     inStock: true,
     featured: false,
+    createdAt: "2026-03-01T10:00:00.000Z",
+    updatedAt: "2026-03-01T10:00:00.000Z",
+  },
+  {
+    id: 9,
+    name: "Châle Cachemire Royal Tétouan",
+    nameAr: "شال كشمير راقي ناعم ودافئ",
+    description: "Grand châle doux et soyeux en finition cachemire avec franges raffinées. Confort absolu pour toutes les saisons.",
+    descriptionAr: "شال فاخر بقماش الكشمير الناعم بتطريز أنيق وأهداب راقية يمنحك دفئاً وأناقة في خرجاتك ومناسباتك.",
+    price: 160,
+    category: "CHALE",
+    images: JSON.stringify([
+      "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&auto=format&fit=crop&q=80"
+    ]),
+    inStock: true,
+    featured: true,
+    createdAt: "2026-03-01T10:00:00.000Z",
+    updatedAt: "2026-03-01T10:00:00.000Z",
+  },
+  {
+    id: 10,
+    name: "Sebniya Carré de Soie & Satin",
+    nameAr: "سبنية حرير ساتان فاخرة",
+    description: "Foulard carré de soie satinée aux motifs baroques éclatants. Doux au toucher, sublime toutes vos tenues.",
+    descriptionAr: "سبنية راقية من الحرير الساتان اللامع بنقوش تقليدية وعصرية مميزة وناعمة الملمس.",
+    price: 90,
+    category: "FOULARD",
+    images: JSON.stringify([
+      "https://images.unsplash.com/photo-1584030373081-f37b7bb4fa8e?w=800&auto=format&fit=crop&q=80"
+    ]),
+    inStock: true,
+    featured: true,
     createdAt: "2026-03-01T10:00:00.000Z",
     updatedAt: "2026-03-01T10:00:00.000Z",
   },

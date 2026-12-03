@@ -4,13 +4,8 @@ import { useState } from "react";
 import { MessageCircle, Sparkles, MapPin } from "lucide-react";
 import { Language } from "@/lib/translations";
 import Header from "@/components/Header";
-import StoryBar from "@/components/StoryBar";
-import Hero from "@/components/Hero";
-import BentoGrid from "@/components/BentoGrid";
 import ProductCatalog from "@/components/ProductCatalog";
-import Testimonials from "@/components/Testimonials";
 import StoryAndLocation from "@/components/StoryAndLocation";
-import InstagramSection from "@/components/InstagramSection";
 import Footer from "@/components/Footer";
 
 export default function HomePage() {
@@ -19,34 +14,19 @@ export default function HomePage() {
   return (
     <div
       dir={lang === "ar" ? "rtl" : "ltr"}
-      className="min-h-screen bg-[#0d0a08] text-[#f6f3ee] selection:bg-[#d4af37] selection:text-[#0d0a08] relative font-sans"
+      className="min-h-screen bg-[#faf8f5] text-[#1a1614] selection:bg-[#9e7d47] selection:text-white relative font-sans"
       suppressHydrationWarning
     >
-      {/* Sticky Luxury Navbar */}
+      {/* 1. Sticky Luxury Header */}
       <Header lang={lang} onLanguageChange={setLang} />
 
-      {/* Interactive Boutique Stories Bar (Like Instagram / Modern Luxury) */}
-      <StoryBar lang={lang} />
-
-      {/* Editorial High-Fashion Hero Section */}
-      <Hero lang={lang} />
-
-      {/* Modern Bento Grid Curations */}
-      <BentoGrid lang={lang} />
-
-      {/* Interactive Live Collection Catalog with Quick View */}
+      {/* 2. Direct Live Product Catalog (Just the products right away!) */}
       <ProductCatalog lang={lang} />
 
-      {/* Customer Trust & Verified Reviews */}
-      <Testimonials lang={lang} />
-
-      {/* Historic Boutique & Google Maps Location in Tétouan */}
+      {/* 3. Boutique Location & Information (Kissaria Al Hamama N°6, Tétouan) */}
       <StoryAndLocation lang={lang} />
 
-      {/* Instagram Spotlight */}
-      <InstagramSection lang={lang} />
-
-      {/* Prestige Footer */}
+      {/* 4. Prestige Footer */}
       <Footer lang={lang} />
 
       {/* Floating Luxury WhatsApp Concierge Pill */}

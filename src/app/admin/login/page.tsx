@@ -27,21 +27,21 @@ export default function AdminLoginPage() {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Identifiants invalides");
+        throw new Error(data.error || "معلومات الدخول غير صحيحة");
       }
 
       // Successful login, navigate to admin dashboard
       router.push("/admin");
       router.refresh();
     } catch (err: any) {
-      setErrorMsg(err.message || "Erreur de connexion. Veuillez réessayer.");
+      setErrorMsg(err.message || "وقع خطأ أثناء الدخول، عاود جرب مرة أخرى.");
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0d0a08] via-[#17120e] to-[#0d0a08] text-[#f6f3ee] flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-b from-[#0d0a08] via-[#17120e] to-[#0d0a08] text-[#f6f3ee] flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden" dir="rtl">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#d4af37]/10 rounded-full blur-[140px] pointer-events-none" />
 
@@ -51,10 +51,10 @@ export default function AdminLoginPage() {
           href="/"
           className="inline-flex items-center gap-2 text-xs text-[#d4af37] hover:text-[#fff2cc] font-semibold py-2 px-4 rounded-full bg-white/5 border border-[#d4af37]/30 transition-all cursor-pointer"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Retour à la boutique</span>
+          <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+          <span>الرجوع للمتجر</span>
         </Link>
-        <span className="text-[11px] text-[#c5a880]/70 uppercase tracking-widest font-serif-luxury">Tétouan 🇲🇦</span>
+        <span className="text-[11px] text-[#c5a880]/70 uppercase tracking-widest font-serif-luxury">تطوان 🇲🇦</span>
       </div>
 
       {/* Main Login Card */}
@@ -76,7 +76,7 @@ export default function AdminLoginPage() {
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-[#d4af37]/35 text-[#d4af37] text-xs font-semibold mb-2">
               <Shield className="w-3.5 h-3.5 text-[#d4af37]" />
-              <span className="tracking-wider uppercase">Gérance • iPhone Ready</span>
+              <span className="tracking-wider">فضاء الإدارة • تطوان</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold font-serif-luxury text-[#fbf8f3] tracking-wider">
               MOL SAC
@@ -97,10 +97,10 @@ export default function AdminLoginPage() {
           <form onSubmit={handleLogin} className="space-y-4 relative z-10">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#d4af37] mb-1.5">
-                Nom d&apos;utilisateur
+                اسم المستخدم
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-[#d4af37] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="w-4 h-4 text-[#d4af37] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   required
@@ -108,24 +108,24 @@ export default function AdminLoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="admin"
-                  className="w-full pl-10 pr-4 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
+                  className="w-full ps-10 pe-4 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
                 />
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#d4af37] mb-1.5">
-                Mot de passe
+                كلمة السر
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#d4af37] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-[#d4af37] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
+                  className="w-full ps-10 pe-4 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
                 />
               </div>
             </div>
@@ -134,10 +134,10 @@ export default function AdminLoginPage() {
             <div className="p-3.5 rounded-2xl bg-black/40 border border-white/5 text-[11px] text-[#e8e0d5]/75 space-y-1">
               <div className="flex items-center gap-1.5 text-[#d4af37] font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Accès gérant enregistré :</span>
+                <span>معلومات الدخول المحفوظة :</span>
               </div>
-              <p>Identifiant : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">admin</code></p>
-              <p>Mot de passe : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">molsac2026</code></p>
+              <p>اسم المستخدم : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">admin</code></p>
+              <p>كلمة السر : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">molsac2026</code></p>
             </div>
 
             {/* Submit button */}
@@ -149,12 +149,12 @@ export default function AdminLoginPage() {
               {isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Connexion en cours...</span>
+                  <span>جاري الدخول...</span>
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Accéder à l&apos;espace gérance</span>
+                  <span>الدخول لفضاء الإدارة 🔒</span>
                 </>
               )}
             </button>
@@ -164,7 +164,7 @@ export default function AdminLoginPage() {
 
       {/* Footer info */}
       <div className="text-center text-xs text-[#e8e0d5]/40 pb-2 relative z-10">
-        <p>Mol Sac • قيسارية الحمامة محل 6 • تطوان</p>
+        <p>مول الصاك • قيسارية الحمامة محل 6 • تطوان 🇲🇦</p>
       </div>
     </div>
   );

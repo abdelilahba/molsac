@@ -58,6 +58,11 @@ export async function GET(req: NextRequest) {
         where,
         include: {
           product: true,
+          trackingSteps: {
+            orderBy: {
+              createdAt: "asc",
+            },
+          },
         },
         orderBy: {
           createdAt: "desc",
@@ -135,9 +140,20 @@ export async function POST(req: NextRequest) {
 
     try {
       newOrder = await prisma.order.create({
-        data: orderData,
+        data: {
+          ...orderData,
+          trackingSteps: {
+            create: [
+              {
+                status: "PENDING",
+                message: "تم استلام الطلبية بنجاح، في انتظار تأكيد الأدمين 📋",
+              },
+            ],
+          },
+        },
         include: {
           product: true,
+          trackingSteps: true,
         },
       });
     } catch (dbErr) {

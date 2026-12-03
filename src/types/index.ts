@@ -1,4 +1,4 @@
-export type ProductCategory = "SAC" | "CHAUSSURE" | "ACCESSOIRE";
+export type ProductCategory = "SAC" | "CHAUSSURE" | "CHALE" | "FOULARD" | "ACCESSOIRE";
 
 export type OrderStatus = "PENDING" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
 
@@ -31,6 +31,41 @@ export interface Order {
   quantity: number;
   status: OrderStatus | string;
   notes?: string | null;
+  trackingNote?: string | null;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+  trackingSteps?: TrackingStep[];
+}
+
+export interface TrackingStep {
+  id: number;
+  orderId: number;
+  status: string;
+  message?: string | null;
+  createdAt: Date | string;
+}
+
+export interface StockAlert {
+  id: number;
+  productId: number;
+  product?: Product;
+  customerPhone: string;
+  notified: boolean;
+  createdAt: Date | string;
+}
+
+export interface FlashPromo {
+  id: number;
+  title: string;
+  titleAr: string;
+  discount: number;
+  discountType: "PERCENT" | "FIXED" | string;
+  productIds?: string | null;
+  minOrder?: number | null;
+  code?: string | null;
+  isActive: boolean;
+  startsAt: Date | string;
+  endsAt: Date | string;
   createdAt: Date | string;
   updatedAt: Date | string;
 }
@@ -102,6 +137,11 @@ export interface ShopInfo {
   nameAr: string;
   location: string;
   locationAr: string;
+  coordinates?: {
+    lat: number;
+    lng: number;
+  };
+  googleMapsUrl?: string;
   whatsapp: string;
   instagram: string;
   categories: {
@@ -117,6 +157,11 @@ export const SHOP_INFO: ShopInfo = {
   nameAr: "مول الصاك",
   location: "Kissariat Al Hamama, Shop No. 6, Tétouan, Morocco",
   locationAr: "قيسارية الحمامة، محل رقم 6، تطوان 🇲🇦",
+  coordinates: {
+    lat: 35.569764597671984,
+    lng: -5.385411343500036,
+  },
+  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=35.569764597671984,-5.385411343500036",
   whatsapp: "0712-128124",
   instagram: "@mol_sac44",
   categories: [

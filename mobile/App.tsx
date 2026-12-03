@@ -337,6 +337,8 @@ export default function App() {
                 { id: "ALL", label: lang === "ar" ? "الكل ✨" : "Tous ✨" },
                 { id: "SAC", label: lang === "ar" ? "حقائب 👜" : "Sacs 👜" },
                 { id: "CHAUSSURE", label: lang === "ar" ? "أحذية 👠" : "Souliers 👠" },
+                { id: "CHALE", label: lang === "ar" ? "شيلان 🧣" : "Châles 🧣" },
+                { id: "FOULARD", label: lang === "ar" ? "سباني 🧕" : "Foulards 🧕" },
                 { id: "ACCESSOIRE", label: lang === "ar" ? "إكسسوار 💍" : "Bijoux 💍" },
               ].map((cat) => (
                 <TouchableOpacity

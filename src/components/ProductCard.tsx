@@ -1,14 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { MessageCircle, ShoppingBag, Sparkles, Check, AlertCircle, Eye, ArrowUpRight } from "lucide-react";
+import {
+  MessageCircle,
+  ShoppingBag,
+  AlertCircle,
+  Eye,
+  Images,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Product } from "@/types";
 import { Language, translations } from "@/lib/translations";
-import { getProductImage } from "@/lib/images";
+import { getProductImage, getAllProductImages } from "@/lib/images";
 
 interface ProductCardProps {
   product: Product;
   lang: Language;
+  index?: number;
   onReserve: (product: Product) => void;
   onQuickView?: (product: Product) => void;
   layoutMode?: "grid" | "editorial";
@@ -17,21 +27,29 @@ interface ProductCardProps {
 export default function ProductCard({
   product,
   lang,
+  index = 0,
   onReserve,
   onQuickView,
   layoutMode = "grid",
 }: ProductCardProps) {
   const t = translations[lang];
-  const imageUrl = getProductImage(product.images);
+  const allImages = getAllProductImages(product.images);
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  const safeIdx = activeImageIdx < allImages.length ? activeImageIdx : 0;
+  const activeImage = allImages[safeIdx] || getProductImage(product.images);
+  const secondaryHoverImage = allImages.length > 1 && safeIdx === 0 ? allImages[1] : null;
 
   const displayName = lang === "ar" && product.nameAr ? product.nameAr : product.name;
   const secondaryName = lang === "ar" ? product.name : product.nameAr;
   const description = lang === "ar" && product.descriptionAr ? product.descriptionAr : product.description;
 
   const categoryLabels: Record<string, { fr: string; ar: string; icon: string }> = {
-    SAC: { fr: "Sac de Luxe", ar: "حقيبة راقية", icon: "👜" },
-    CHAUSSURE: { fr: "Soulier & Escarpin", ar: "حذاء أنيق", icon: "👠" },
-    ACCESSOIRE: { fr: "Haute Joaillerie", ar: "إكسسوار راقي", icon: "💍" },
+    SAC: { fr: "Sac de Luxe", ar: "حقيبة راقية (صاك)", icon: "👜" },
+    CHAUSSURE: { fr: "Soulier & Sandale", ar: "حذاء أنيق (صباط)", icon: "👠" },
+    CHALE: { fr: "Châle & Pashmina", ar: "شال كشمير / حرير", icon: "🧣" },
+    FOULARD: { fr: "Foulard & Sebniya", ar: "سبنية فاسية / وشاح", icon: "🧕" },
+    ACCESSOIRE: { fr: "Accessoire & Bijou", ar: "إكسسوار راقي", icon: "💍" },
   };
 
   const catMeta = categoryLabels[product.category] || {
@@ -47,145 +65,261 @@ export default function ProductCard({
 
   const isEditorial = layoutMode === "editorial";
 
+  const handleCycleImage = (e: React.MouseEvent, delta: number) => {
+    e.stopPropagation();
+    if (allImages.length <= 1) return;
+    setActiveImageIdx((prev) => (prev + delta + allImages.length) % allImages.length);
+  };
+
   return (
     <div
-      className={`group relative bg-[#15100c] rounded-[30px] overflow-hidden border border-[#d4af37]/25 shadow-xl hover:shadow-[0_20px_45px_rgba(212,175,55,0.18)] hover:border-[#d4af37]/60 transition-all duration-500 flex flex-col justify-between transform hover:-translate-y-2 card-modern-luxury ${
+      style={{ animationDelay: `${(index % 12) * 55}ms` }}
+      className={`group relative bg-white rounded-2xl sm:rounded-[24px] overflow-hidden border border-[#ebe5dc] hover:border-[#9e7d47]/70 shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_45px_rgba(26,22,20,0.12)] transition-all duration-500 ease-out flex flex-col justify-between transform hover:-translate-y-2 animate-fade-in-up ${
         isEditorial ? "sm:grid sm:grid-cols-12 sm:gap-6 sm:items-center" : ""
       }`}
     >
-      {/* Top Image Showcase Area */}
+      {/* Top Image Showcase Area with Multi-Angle Controls */}
       <div
-        className={`relative w-full overflow-hidden bg-[#140f0c] ${
+        onClick={() => onQuickView?.(product)}
+        className={`relative w-full overflow-hidden bg-gradient-to-b from-[#f9f7f3] to-[#f2eee7] ${
+          onQuickView ? "cursor-pointer" : ""
+        } ${
           isEditorial ? "sm:col-span-6 aspect-square sm:aspect-auto sm:h-full min-h-[300px]" : "aspect-[4/5]"
         }`}
       >
-        <Image
-          src={imageUrl}
-          alt={displayName}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+        {/* Active Product Image with Soft Floating Motion */}
+        <div
+          style={{ animationDelay: `${(index % 4) * 0.9}s` }}
+          className="relative w-full h-full animate-soft-float"
+        >
+          <Image
+            src={activeImage}
+            alt={`${displayName} - vue ${safeIdx + 1}`}
+            fill
+            unoptimized={activeImage.startsWith("data:")}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className={`object-contain p-2.5 transition-all duration-700 ease-out ${
+              secondaryHoverImage
+                ? "group-hover:opacity-0 group-hover:scale-108"
+                : "group-hover:scale-105"
+            }`}
+          />
+        </div>
+
+        {/* Secondary Angle Image (Cross-fade on Hover when on first angle) */}
+        {secondaryHoverImage && (
+          <Image
+            src={secondaryHoverImage}
+            alt={`${displayName} - vue secondaire`}
+            fill
+            unoptimized={secondaryHoverImage.startsWith("data:")}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-contain p-2.5 transition-all duration-700 ease-out opacity-0 group-hover:opacity-100 group-hover:scale-108 pointer-events-none"
+          />
+        )}
+
+        {/* Luxury Sheen Light Sweep */}
+        <div
+          style={{ animationDelay: `${(index % 4) * 1.6}s` }}
+          className="luxury-sheen-effect product-auto-sheen pointer-events-none"
         />
 
-        {/* Subtle dark gradient overlay at bottom of image */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#15100c]/80 via-transparent to-black/10 pointer-events-none" />
-
-        {/* Floating Badges */}
-        <div className="absolute top-3 start-3 end-3 flex items-start justify-between gap-2 pointer-events-none">
-          {/* Category Tag */}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#0d0a08]/85 text-[#d4af37] border border-[#d4af37]/40 backdrop-blur-md shadow-md">
+        {/* Floating Top Badges */}
+        <div className="absolute top-2.5 start-2.5 end-2.5 flex items-start justify-between gap-1.5 pointer-events-none z-10">
+          {/* Department / Category Tag with Reference Code */}
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#1a1614] border border-[#e2dcd3] backdrop-blur-md shadow-sm group-hover:border-[#9e7d47]/40 transition-colors duration-300">
             <span>{catMeta.icon}</span>
             <span>{lang === "ar" ? catMeta.ar : catMeta.fr}</span>
+            <span className="text-[#9e7d47] font-mono font-semibold ms-0.5">#{product.id}</span>
           </span>
 
-          {/* Featured / Coup de cœur Badge */}
-          {product.featured && (
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-gold-metallic text-[#0d0a08] shadow-[0_0_15px_rgba(212,175,55,0.4)]">
-              <Sparkles className="w-3 h-3 fill-[#0d0a08]" />
-              <span>{lang === "fr" ? "Édition Limitée" : "حصري"}</span>
+          {/* Multi-angle counter badge */}
+          {allImages.length > 1 && (
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold bg-[#1a1614]/85 text-[#dfc89d] border border-[#dfc89d]/30 backdrop-blur-md shadow-sm">
+              <Images className="w-3 h-3" />
+              <span>
+                {safeIdx + 1}/{allImages.length}
+              </span>
             </span>
           )}
         </div>
 
-        {/* Quick View Floating Button on Hover */}
+        {/* Angle prev/next hover arrows */}
+        {allImages.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={(e) => handleCycleImage(e, -1)}
+              className="absolute start-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/90 hover:bg-[#1a1614] text-[#1a1614] hover:text-[#dfc89d] border border-[#e2dcd3] flex items-center justify-center shadow-md opacity-90 sm:opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+              aria-label="Angle précédent"
+            >
+              {lang === "ar" ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => handleCycleImage(e, 1)}
+              className="absolute end-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/90 hover:bg-[#1a1614] text-[#1a1614] hover:text-[#dfc89d] border border-[#e2dcd3] flex items-center justify-center shadow-md opacity-90 sm:opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+              aria-label="Angle suivant"
+            >
+              {lang === "ar" ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            </button>
+          </>
+        )}
+
+        {/* Quick View Floating Button */}
         {onQuickView && (
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-black/15 backdrop-blur-[1px]">
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onQuickView(product);
               }}
-              className="pointer-events-auto px-4 py-2.5 rounded-full bg-black/80 hover:bg-[#d4af37] text-white hover:text-black font-bold text-xs uppercase tracking-wider border border-[#d4af37]/60 backdrop-blur-md shadow-2xl flex items-center gap-2 transform translate-y-3 group-hover:translate-y-0 transition-all duration-300 cursor-pointer"
+              className="pointer-events-auto px-4 py-2 rounded-full bg-[#1a1614] hover:bg-black text-white font-bold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 transform translate-y-3 group-hover:translate-y-0 transition-all duration-300 ease-out cursor-pointer hover:scale-105 active:scale-95"
             >
-              <Eye className="w-4 h-4" />
-              <span>{t.quickView || "Aperçu Rapide"}</span>
+              <Eye className="w-3.5 h-3.5 text-[#dfc89d]" />
+              <span>
+                {allImages.length > 1
+                  ? lang === "ar"
+                    ? `شوف ${allImages.length} زوايا`
+                    : `Voir ${allImages.length} angles`
+                  : t.quickView || "Aperçu Rapide"}
+              </span>
             </button>
           </div>
         )}
 
-        {/* Boutique Availability Pill */}
-        <div className="absolute bottom-3 start-3">
-          {product.inStock ? (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{t.inStock}</span>
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-rose-950/80 text-rose-300 border border-rose-500/40 backdrop-blur-md">
-              <AlertCircle className="w-3 h-3" />
-              <span>{t.outOfStock}</span>
-            </span>
+        {/* Bottom row: Stock pill + interactive angle dots */}
+        <div className="absolute bottom-2.5 start-2.5 end-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none">
+          <div>
+            {product.inStock ? (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-white/95 text-emerald-800 border border-emerald-200/80 shadow-sm backdrop-blur-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>{t.inStock}</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-white/95 text-rose-800 border border-rose-200/80 shadow-sm backdrop-blur-md">
+                <AlertCircle className="w-3 h-3 text-rose-600" />
+                <span>{t.outOfStock}</span>
+              </span>
+            )}
+          </div>
+
+          {/* Clickable angle dots */}
+          {allImages.length > 1 && (
+            <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 border border-[#e2dcd3] backdrop-blur-md shadow-sm pointer-events-auto">
+              {allImages.slice(0, 6).map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImageIdx(dotIdx);
+                  }}
+                  aria-label={`Angle ${dotIdx + 1}`}
+                  className={`rounded-full transition-all cursor-pointer ${
+                    safeIdx === dotIdx
+                      ? "w-3.5 h-1.5 bg-[#9e7d47]"
+                      : "w-1.5 h-1.5 bg-[#d5cdc1] hover:bg-[#9e7d47]/60"
+                  }`}
+                />
+              ))}
+              {allImages.length > 6 && (
+                <span className="text-[9px] font-bold text-[#8a6833] ms-0.5">
+                  +{allImages.length - 6}
+                </span>
+              )}
+            </div>
           )}
         </div>
       </div>
 
       {/* Content Section */}
       <div
-        className={`p-3.5 sm:p-5 flex-1 flex flex-col justify-between ${
-          isEditorial ? "sm:col-span-6 sm:p-8" : ""
+        className={`p-3.5 sm:p-4 flex-1 flex flex-col justify-between ${
+          isEditorial ? "sm:col-span-6 sm:p-7" : ""
         }`}
       >
-        <div>
+        <div
+          onClick={() => onQuickView?.(product)}
+          className={onQuickView ? "cursor-pointer" : ""}
+        >
           {/* Main Title */}
-          <h3 className="font-serif-luxury font-bold text-base sm:text-lg text-[#fbf8f3] group-hover:text-[#d4af37] transition-colors duration-300 line-clamp-1">
+          <h3 className="font-serif-luxury font-bold text-sm sm:text-base text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300 line-clamp-1">
             {displayName}
           </h3>
 
           {/* Bilingual Subtitle */}
           {secondaryName && (
-            <p className="text-xs text-[#c5a880]/70 font-arabic-luxury line-clamp-1 mt-1">
+            <p className="text-xs text-[#786e64] line-clamp-1 mt-0.5 font-light">
               {secondaryName}
             </p>
           )}
 
-          {/* Description */}
+          {/* Short Description */}
           {description && (
-            <p className="text-xs text-[#e8e0d5]/70 line-clamp-2 mt-2 leading-relaxed font-light">
+            <p className="text-xs text-[#6b6259] line-clamp-2 mt-1.5 leading-relaxed font-light">
               {description}
             </p>
+          )}
+
+          {/* Visible Multi-photo Pill on Card */}
+          {allImages.length > 1 && onQuickView && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickView(product);
+              }}
+              className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#faf5ee] hover:bg-[#1a1614] text-[#8a6833] hover:text-[#dfc89d] border border-[#d6c4a8] text-[10px] font-bold transition-colors cursor-pointer"
+            >
+              <Images className="w-3 h-3" />
+              <span>
+                {lang === "fr"
+                  ? `Voir toutes les ${allImages.length} photos`
+                  : `شوف جميع الصور (${allImages.length})`}
+              </span>
+            </button>
           )}
         </div>
 
         {/* Pricing & CTA Section */}
-        <div className="mt-5 pt-4 border-t border-[#d4af37]/20 space-y-3.5">
+        <div className="mt-3.5 pt-3 border-t border-[#ebe5dc] space-y-2.5">
           {/* Price Bar */}
           <div className="flex items-baseline justify-between">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#c5a880]/70 font-semibold">
-              {lang === "fr" ? "Prix Boutique Tétouan" : "الثمن بالمحل"}
+            <span className="text-[10px] uppercase tracking-wider text-[#786e64] font-medium">
+              {lang === "fr" ? "Prix Boutique" : "الثمن بالمحل"}
             </span>
-            <div className="text-end">
-              <span className="text-2xl sm:text-3xl font-bold font-serif-luxury text-gold-gradient">
+            <div className="flex items-baseline transform group-hover:scale-105 origin-left rtl:origin-right transition-transform duration-300">
+              <span className="text-xl sm:text-2xl font-bold font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300">
                 {product.price}
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#d4af37] ms-1.5">
+              <span className="text-xs font-bold text-[#9e7d47] ms-1">
                 {t.dh}
               </span>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-1">
-            {/* WhatsApp Direct Order */}
+          <div className="grid grid-cols-2 gap-2 pt-0.5">
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2.5 sm:py-3 rounded-2xl text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white shadow-[0_4px_15px_rgba(16,185,129,0.25)] transition-all cursor-pointer active:scale-95"
+              className="group/wa flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm hover:shadow-[0_4px_16px_rgba(16,185,129,0.35)] transition-all duration-200 cursor-pointer active:scale-95"
               title="Commander sur WhatsApp"
             >
-              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white flex-shrink-0" />
+              <MessageCircle className="w-3.5 h-3.5 fill-white flex-shrink-0 group-hover/wa:scale-110 group-hover/wa:-rotate-6 transition-transform duration-200" />
               <span className="truncate">WhatsApp</span>
             </a>
 
-            {/* Online Reservation Modal trigger */}
             <button
               onClick={() => onReserve(product)}
               disabled={!product.inStock}
-              className="flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2.5 sm:py-3 rounded-2xl text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-gold-metallic hover:opacity-95 text-[#0d0a08] shadow-[0_4px_15px_rgba(212,175,55,0.2)] transition-all cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
-              title="Réserver l'article en ligne"
+              className="group/cmd flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#1a1614] hover:bg-[#9e7d47] text-white shadow-sm hover:shadow-[0_4px_16px_rgba(158,125,71,0.35)] transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
+              title="Commander avec paiement à la livraison"
             >
-              <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
-              <span className="truncate">{lang === "fr" ? "Réserver" : "حجز بالمحل"}</span>
+              <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0 group-hover/cmd:-translate-y-0.5 group-hover/cmd:scale-110 transition-transform duration-200" />
+              <span className="truncate">{lang === "fr" ? "Commander" : "طلب 🚚"}</span>
             </button>
           </div>
         </div>

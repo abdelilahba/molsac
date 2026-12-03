@@ -32,11 +32,47 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
     if (body.notes !== undefined) {
       updateData.notes = String(body.notes);
     }
+    if (body.trackingNote !== undefined) {
+      updateData.trackingNote = String(body.trackingNote);
+    }
+
+    // Default Darija messages mapped to statuses
+    const defaultStatusMessages: Record<string, string> = {
+      PENDING: "تم تسجيل الطلبية، في انتظار المراجعة 📋",
+      CONFIRMED: "تم تأكيد طلبيتك وجاري تجهيزها بعناية 🛍️",
+      SHIPPED: "تم شحن الطلبية وتسليمها لمصلحة التوصيل 🚚",
+      IN_TRANSIT: "الطلبية في الطريق إليك 📦",
+      DELIVERED: "تم تسليم الطلبية بنجاح! بالصحة والراحة ✨",
+      CANCELLED: "تم إلغاء الطلبية ❌",
+    };
+
+    const newStatus = updateData.status;
+    const stepMessage = body.stepMessage || (newStatus ? defaultStatusMessages[newStatus] : null);
+
+    // If status changed or a step message was provided, create a tracking step
+    if (newStatus || body.stepMessage) {
+      try {
+        await prisma.trackingStep.create({
+          data: {
+            orderId,
+            status: newStatus || "UPDATE",
+            message: stepMessage || body.trackingNote || "تحديث حالة الطلبية",
+          },
+        });
+      } catch (stepErr) {
+        console.warn("Failed to create tracking step:", stepErr);
+      }
+    }
 
     const updated = await prisma.order.update({
       where: { id: orderId },
       data: updateData,
-      include: { product: true },
+      include: {
+        product: true,
+        trackingSteps: {
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
     return NextResponse.json({

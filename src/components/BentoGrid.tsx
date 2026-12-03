@@ -12,25 +12,21 @@ export default function BentoGrid({ lang }: BentoGridProps) {
   const t = translations[lang];
 
   return (
-    <section className="py-16 sm:py-24 bg-[#0d0a08] relative overflow-hidden">
-      {/* Ambient background light */}
-      <div className="absolute top-1/2 left-10 w-[450px] h-[450px] bg-[#d4af37]/6 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-[#c5a880]/5 rounded-full blur-[120px] pointer-events-none" />
-
+    <section className="py-14 sm:py-20 bg-[#faf8f5] text-[#1a1614] relative overflow-hidden border-b border-[#e8e2d8]">
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1c1612] border border-[#d4af37]/35 text-[#d4af37] text-xs font-semibold mb-3 tracking-[0.2em] uppercase">
-              <Sparkles className="w-3 h-3 text-[#d4af37]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#e2dcd3] text-[#8a6833] text-xs font-semibold mb-3 tracking-[0.2em] uppercase shadow-sm">
+              <Sparkles className="w-3 h-3 text-[#9e7d47]" />
               <span>{lang === "fr" ? "Curations & Savoir-Faire" : "مختارات حصرية"}</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold font-serif-luxury text-[#fbf8f3] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-extrabold font-serif-luxury text-[#1a1614] tracking-tight">
               {lang === "fr" ? "L'Expérience Mol Sac" : "عالم مول الصاك الفاخر"}
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#e8e0d5]/70 max-w-md font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#6b6259] max-w-md font-light leading-relaxed">
             {lang === "fr"
               ? "Plus qu'une boutique, une signature de style tétouanaise alliant matières nobles, service attentionné et élégance moderne."
               : "أكثر من مجرد محل، عنوان للأناقة والذوق الرفيع بتطوان يجمع بين جودة المواد والخدمة الشخصية المميزة."}
@@ -111,29 +107,29 @@ export default function BentoGrid({ lang }: BentoGridProps) {
           </div>
 
           {/* Bento Item 2: VIP WhatsApp Concierge (5 cols) */}
-          <div className="lg:col-span-5 rounded-[32px] overflow-hidden border border-[#d4af37]/25 p-7 sm:p-8 flex flex-col justify-between card-modern-luxury relative">
+          <div className="lg:col-span-5 rounded-[32px] overflow-hidden border border-[#e8e2d8] p-7 sm:p-8 flex flex-col justify-between card-modern-luxury relative">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shadow-sm">
                   <MessageCircle className="w-6 h-6" />
                 </div>
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#1c1612] border border-[#d4af37]/30 text-[11px] text-[#d4af37]">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#faf8f5] border border-[#e8e2d8] text-[11px] text-[#9e7d47] font-medium">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>{lang === "fr" ? "En ligne • Réponse en 5 min" : "متصل الآن • رد خلال 5 دقائق"}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-[11px] text-[#c5a880] uppercase tracking-[0.2em] font-semibold block mb-1">
+                <span className="text-[11px] text-[#9e7d47] uppercase tracking-[0.2em] font-semibold block mb-1">
                   {lang === "fr" ? "Service Privilège" : "خدمة خاصة"}
                 </span>
-                <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold text-[#fbf8f3]">
+                <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold text-[#1a1614]">
                   {lang === "fr" ? "Concierge WhatsApp en Direct" : "استشارة مباشرة عبر واتساب"}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#e8e0d5]/80 font-light mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5c554b] font-light mt-2 leading-relaxed">
                   {lang === "fr"
                     ? "Besoin d'une photo sous un autre angle, d'une courte vidéo de l'article en boutique ou d'un conseil ? Notre équipe à Kissaria Al Hamama vous répond immédiatement."
-                    : "هل تريدين رؤية تفاصيل إضافية أو فيديو مباشر من داخل المحل؟ فريقنا في قيسارية الحمامة في خدمتكم طيلة اليوم."}
+                    : "هل تريدين رؤية تفاصيل إضافية أو فيديو للموديلات المتوفرة بالمحل؟ فريقنا في قيسارية الحمامة في خدمتكم طيلة اليوم."}
                 </p>
               </div>
 
@@ -147,10 +143,10 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#e8e0d5] hover:text-[#d4af37] transition-all cursor-pointer"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#faf8f5] hover:bg-[#f3ede3] border border-[#e8e2d8] text-xs text-[#2c2623] hover:text-[#9e7d47] transition-all cursor-pointer font-medium"
                 >
-                  <span>{lang === "fr" ? "📹 Demander une vidéo en direct du magasin" : "📹 طلب فيديو مباشر من المحل"}</span>
-                  <ChevronRight className="w-4 h-4 text-[#d4af37]" />
+                  <span>{lang === "fr" ? "📹 Demander une vidéo des articles" : "📹 طلب فيديو للسلعة"}</span>
+                  <ChevronRight className="w-4 h-4 text-[#9e7d47]" />
                 </a>
 
                 <a
@@ -161,10 +157,10 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#e8e0d5] hover:text-[#d4af37] transition-all cursor-pointer"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#faf8f5] hover:bg-[#f3ede3] border border-[#e8e2d8] text-xs text-[#2c2623] hover:text-[#9e7d47] transition-all cursor-pointer font-medium"
                 >
                   <span>{lang === "fr" ? "📦 Vérifier la livraison dans ma ville" : "📦 الاستفسار عن التوصيل لمدينتي"}</span>
-                  <ChevronRight className="w-4 h-4 text-[#d4af37]" />
+                  <ChevronRight className="w-4 h-4 text-[#9e7d47]" />
                 </a>
               </div>
             </div>
@@ -174,7 +170,7 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                 href="https://wa.me/212712128124"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-5 rounded-2xl bg-gold-metallic text-[#0d0a08] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(212,175,55,0.25)] hover:scale-[1.02] active:scale-98 transition-all"
+                className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:scale-[1.02] active:scale-98 transition-all"
               >
                 <span>WhatsApp : 0712-128124</span>
               </a>
@@ -182,36 +178,36 @@ export default function BentoGrid({ lang }: BentoGridProps) {
           </div>
 
           {/* Bento Item 3: Fast Delivery Morocco (4 cols) */}
-          <div className="lg:col-span-4 rounded-[32px] overflow-hidden border border-[#d4af37]/25 p-7 sm:p-8 flex flex-col justify-between card-modern-luxury">
+          <div className="lg:col-span-4 rounded-[32px] overflow-hidden border border-[#e8e2d8] p-7 sm:p-8 flex flex-col justify-between card-modern-luxury">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]">
+              <div className="w-12 h-12 rounded-2xl bg-[#9e7d47]/10 border border-[#9e7d47]/20 flex items-center justify-center text-[#9e7d47]">
                 <Truck className="w-6 h-6" />
               </div>
-              <h3 className="font-serif-luxury text-xl font-bold text-[#fbf8f3]">
+              <h3 className="font-serif-luxury text-xl font-bold text-[#1a1614]">
                 {lang === "fr" ? "Livraison Express 58 Villes" : "توصيل سريع لـ 58 مدينة"}
               </h3>
-              <p className="text-xs text-[#e8e0d5]/80 font-light leading-relaxed">
+              <p className="text-xs text-[#5c554b] font-light leading-relaxed">
                 {lang === "fr"
                   ? "Tanger, Tétouan, Rabat, Casablanca, Fès, Marrakech... Expédition soignée dans un emballage de prestige."
                   : "طنجة، تطوان، الرباط، الدار البيضاء، فاس، مراكش... تغليف فاخر وتوصيل سريع وموثوق."}
               </p>
             </div>
 
-            <div className="pt-6 border-t border-[#d4af37]/15 flex items-center justify-between text-xs text-[#d4af37]">
+            <div className="pt-6 border-t border-[#e8e2d8] flex items-center justify-between text-xs text-[#9e7d47]">
               <span className="font-semibold">{lang === "fr" ? "Paiement à la livraison 🇲🇦" : "الدفع عند الاستلام 🇲🇦"}</span>
-              <span className="text-[10px] text-[#e8e0d5]/60">24h - 48h</span>
+              <span className="text-[10px] text-[#7a7267]">24h - 48h</span>
             </div>
           </div>
 
           {/* Bento Item 4: Shoes & Heels Spotlight (4 cols) */}
-          <div className="lg:col-span-4 group relative min-h-[260px] rounded-[32px] overflow-hidden border border-[#d4af37]/25 p-7 flex flex-col justify-end card-modern-luxury">
+          <div className="lg:col-span-4 group relative min-h-[260px] rounded-[32px] overflow-hidden border border-[#e8e2d8] p-7 flex flex-col justify-end card-modern-luxury">
             <Image
               src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
               alt="Chaussures de Fêtes"
               fill
               className="object-cover group-hover:scale-108 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-[#0d0a08]/60 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
 
             <div className="relative z-10 space-y-2">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#d4af37]">
@@ -222,7 +218,7 @@ export default function BentoGrid({ lang }: BentoGridProps) {
               </h3>
               <a
                 href="#catalog"
-                className="inline-flex items-center gap-1.5 text-xs text-[#e8e0d5] hover:text-[#d4af37] font-semibold pt-1"
+                className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-[#d4af37] font-semibold pt-1"
               >
                 <span>{lang === "fr" ? "Voir les chaussures" : "عرض الأحذية"}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -231,24 +227,24 @@ export default function BentoGrid({ lang }: BentoGridProps) {
           </div>
 
           {/* Bento Item 5: In-Store Experience (4 cols) */}
-          <div className="lg:col-span-4 rounded-[32px] overflow-hidden border border-[#d4af37]/25 p-7 sm:p-8 flex flex-col justify-between card-modern-luxury">
+          <div className="lg:col-span-4 rounded-[32px] overflow-hidden border border-[#e8e2d8] p-7 sm:p-8 flex flex-col justify-between card-modern-luxury">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#c5a880]/15 border border-[#c5a880]/30 flex items-center justify-center text-[#c5a880]">
+              <div className="w-12 h-12 rounded-2xl bg-[#9e7d47]/10 border border-[#9e7d47]/20 flex items-center justify-center text-[#9e7d47]">
                 <MapPin className="w-6 h-6" />
               </div>
-              <h3 className="font-serif-luxury text-xl font-bold text-[#fbf8f3]">
+              <h3 className="font-serif-luxury text-xl font-bold text-[#1a1614]">
                 {lang === "fr" ? "Boutique Kissaria Al Hamama" : "محل قيسارية الحمامة"}
               </h3>
-              <p className="text-xs text-[#e8e0d5]/80 font-light leading-relaxed">
+              <p className="text-xs text-[#5c554b] font-light leading-relaxed">
                 {lang === "fr"
                   ? "Magasin N°6, au cœur de la Médina de Tétouan. Venez essayer nos pièces et profiter d'un accueil chaleureux."
                   : "محل رقم 6 في قلب تطوان. تفضلوا بزيارتنا لتجربة الموديلات والاستمتاع بحسن الاستقبال."}
               </p>
             </div>
 
-            <div className="pt-6 border-t border-[#d4af37]/15 flex items-center justify-between text-xs text-[#c5a880]">
+            <div className="pt-6 border-t border-[#e8e2d8] flex items-center justify-between text-xs text-[#9e7d47]">
               <span className="font-semibold">{lang === "fr" ? "Ouvert 7j/7" : "مفتوح 7 أيام / 7"}</span>
-              <span className="text-[10px] text-[#e8e0d5]/60">10h00 - 21h30</span>
+              <span className="text-[10px] text-[#7a7267]">10h00 - 21h30</span>
             </div>
           </div>
         </div>
