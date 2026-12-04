@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteBaseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL(siteBaseUrl),
   title: "BOUTIQUE BIDAN • Haute Maroquinerie & Mode en Ligne | بوتيك بيدان",
   description:
     "Boutique Bidan : boutique 100% en ligne de maroquinerie, souliers d'exception et accessoires de luxe au Maroc. Livraison rapide partout au Royaume avec paiement à la livraison.",

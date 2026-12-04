@@ -20,10 +20,14 @@ import {
   BellRing,
   CheckCircle2,
   Loader2,
+  Copy,
+  Check,
+  ExternalLink,
 } from "lucide-react";
 import { Product } from "@/types";
 import { Language, translations } from "@/lib/translations";
 import { getAllProductImages } from "@/lib/images";
+import { getProductDirectUrl, copyTextToClipboard, buildProductWhatsAppUrl } from "@/lib/share";
 import { useStore } from "@/context/StoreContext";
 
 interface QuickViewModalProps {
@@ -49,6 +53,7 @@ export default function QuickViewModal({
   const [alertSending, setAlertSending] = useState(false);
   const [alertSent, setAlertSent] = useState(false);
   const [alertError, setAlertError] = useState("");
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const images = product ? getAllProductImages(product.images) : [];
   const totalImages = images.length;
@@ -96,9 +101,16 @@ export default function QuickViewModal({
   const secondaryName = lang === "ar" ? product.name : product.nameAr;
   const description = lang === "ar" && product.descriptionAr ? product.descriptionAr : product.description;
 
-  const waTextFr = `Salam, je souhaite acheter cet article vu sur le site Boutique Bidan :\n• Modèle : ${product.name}\n• Prix : ${product.price} DH\nEst-il disponible pour retrait ou livraison ?`;
-  const waTextAr = `السلام عليكم، أرغب في شراء هذا المنتج من موقع بوتيك بيدان:\n• الموديل : ${product.nameAr || product.name}\n• الثمن : ${product.price} درهم\nهل هو متوفر للاستلام أو التوصيل ؟`;
-  const waUrl = `https://wa.me/212712128124?text=${encodeURIComponent(lang === "ar" ? waTextAr : waTextFr)}`;
+  const directUrl = getProductDirectUrl(product.id);
+  const waUrl = buildProductWhatsAppUrl(product, lang, directUrl);
+
+  const handleCopyProductUrl = async () => {
+    const ok = await copyTextToClipboard(directUrl);
+    if (ok) {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
+    }
+  };
 
   return (
     <div
@@ -367,18 +379,42 @@ export default function QuickViewModal({
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => toggleWishlist(product.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
-                    isWishlisted(product.id)
-                      ? "bg-rose-50 border-rose-300 text-rose-600"
-                      : "bg-[#faf8f5] border-[#e2dcd3] text-[#574e46] hover:border-rose-300 hover:text-rose-500"
-                  }`}
-                >
-                  <Heart className={`w-3.5 h-3.5 ${isWishlisted(product.id) ? "fill-rose-500" : ""}`} />
-                  <span>{isWishlisted(product.id) ? (lang === "fr" ? "Favori" : "مفضلة") : (lang === "fr" ? "Sauver" : "حفظ")}</span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleCopyProductUrl}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                      copiedLink
+                        ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                        : "bg-[#faf8f5] border-[#e2dcd3] text-[#574e46] hover:border-[#9e7d47] hover:text-[#9e7d47]"
+                    }`}
+                    title={lang === "fr" ? "Copier le lien direct" : "نسخ الرابط المباشر"}
+                  >
+                    {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedLink ? (lang === "fr" ? "Copié" : "تم") : (lang === "fr" ? "Lien" : "الرابط")}</span>
+                  </button>
+
+                  <a
+                    href={`/p/${product.id}`}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#e2dcd3] bg-[#faf8f5] text-[#574e46] hover:border-[#9e7d47] hover:text-[#9e7d47] transition-all"
+                    title={lang === "fr" ? "Ouvrir la page du produit" : "فتح صفحة المنتج"}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                      isWishlisted(product.id)
+                        ? "bg-rose-50 border-rose-300 text-rose-600"
+                        : "bg-[#faf8f5] border-[#e2dcd3] text-[#574e46] hover:border-rose-300 hover:text-rose-500"
+                    }`}
+                  >
+                    <Heart className={`w-3.5 h-3.5 ${isWishlisted(product.id) ? "fill-rose-500" : ""}`} />
+                    <span>{isWishlisted(product.id) ? (lang === "fr" ? "Favori" : "مفضلة") : (lang === "fr" ? "Sauver" : "حفظ")}</span>
+                  </button>
+                </div>
               </div>
 
               {/* Description */}

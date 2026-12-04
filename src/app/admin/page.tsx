@@ -40,9 +40,11 @@ import {
   History,
   Images,
   KeyRound,
+  ExternalLink,
 } from "lucide-react";
 import { Product, Order, OrderStatus, FlashPromo, StockAlert, TrackingStep } from "@/types";
 import { getProductImage, parseProductImages } from "@/lib/images";
+import { getProductDirectUrl, copyTextToClipboard } from "@/lib/share";
 import ProductFormModal from "@/components/admin/ProductFormModal";
 import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import PromoFormModal from "@/components/admin/PromoFormModal";
@@ -360,16 +362,12 @@ export default function AdminPage() {
     }
   };
 
-  // Copy 1-Tap Instagram Story Link (?ref=X)
-  const handleCopyStoryLink = (product: Product) => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const url = `${origin}/?ref=${product.id}`;
-
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(url);
-    }
+  // Copy 1-Tap Direct Product Link for Instagram (/p/ID)
+  const handleCopyStoryLink = async (product: Product) => {
+    const url = getProductDirectUrl(product.id);
+    await copyTextToClipboard(url);
     setCopiedId(product.id);
-    setAdminToast(`تم نسخ رابط ستوري إنستغرام للسلعة #${product.id} (${product.nameAr || product.name}) !`);
+    setAdminToast(`تم نسخ رابط إنستغرام للسلعة #${product.id} (${product.nameAr || product.name}) !`);
 
     setTimeout(() => {
       setCopiedId(null);
@@ -1018,7 +1016,7 @@ export default function AdminPage() {
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        {/* 1-Tap Instagram Story Link Copy */}
+                        {/* 1-Tap Direct Instagram Link Copy */}
                         <button
                           onClick={() => handleCopyStoryLink(product)}
                           className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 transition-all cursor-pointer ${
@@ -1026,7 +1024,7 @@ export default function AdminPage() {
                               ? "bg-emerald-600 text-white border-emerald-500 shadow-md"
                               : "bg-purple-950/50 hover:bg-purple-900/70 text-purple-200 border-purple-500/40"
                           }`}
-                          title="نسخ رابط مباشر لـ Sticker ديال الستوري فـ Instagram"
+                          title="نسخ الرابط المباشر للسلعة لنشره في Instagram (Story / Post / Bio)"
                         >
                           {copiedId === product.id ? (
                             <>
@@ -1036,10 +1034,20 @@ export default function AdminPage() {
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5 text-purple-300" />
-                              <span className="text-[10px]">رابط ستوري</span>
+                              <span className="text-[10px]">رابط إنستغرام</span>
                             </>
                           )}
                         </button>
+
+                        <a
+                          href={`/p/${product.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-[#c5a880] border border-white/15 text-xs font-semibold"
+                          title="فتح صفحة السلعة فالموقع"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
 
                         <button
                           onClick={() => {

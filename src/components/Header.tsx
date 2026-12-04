@@ -57,8 +57,8 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { href: "#catalog", labelFr: "Collection", labelAr: "المجموعات" },
-    { href: "#catalog", labelFr: "Pièces Phares", labelAr: "المميز" },
+    { href: "/#catalog", labelFr: "Collection", labelAr: "المجموعات" },
+    { href: "/#catalog", labelFr: "Pièces Phares", labelAr: "المميز" },
     { href: "https://wa.me/212712128124", labelFr: "Livraison & Contact", labelAr: "التوصيل والتواصل" },
     { href: "https://www.instagram.com/boutiquebidan/", labelFr: "Instagram", labelAr: "إنستغرام" },
   ];
@@ -167,7 +167,11 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
               onClick={() => {
                 setOnlyFavorites(!onlyFavorites);
                 const el = document.getElementById("catalog");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth" });
+                } else {
+                  window.location.href = "/#catalog";
+                }
               }}
               className={`hidden sm:inline-flex relative items-center gap-1 p-2 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-semibold border transition-all shadow-sm cursor-pointer active:scale-95 ${
                 onlyFavorites
@@ -312,7 +316,11 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
                   setOnlyFavorites(!onlyFavorites);
                   setMobileMenuOpen(false);
                   const el = document.getElementById("catalog");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    window.location.href = "/#catalog";
+                  }
                 }}
                 className="w-full flex items-center justify-between p-3.5 rounded-2xl text-sm font-bold text-[#1a1614] hover:bg-[#faf5ee] transition-all cursor-pointer"
               >
@@ -326,11 +334,11 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
               </button>
 
               {[
-                { href: "#catalog", labelFr: "Collection Complète", labelAr: "كامل المعروضات", icon: "✨" },
-                { href: "#catalog", labelFr: "Sacs à Main", labelAr: "حقائب راقية", icon: "👜" },
-                { href: "#catalog", labelFr: "Souliers & Escarpins", labelAr: "أحذية وسهرات", icon: "👠" },
-                { href: "#catalog", labelFr: "Châles & Pashminas", labelAr: "شيلان وحرير", icon: "🧣" },
-                { href: "#catalog", labelFr: "Foulards & Sebniya", labelAr: "سباني وأوشحة", icon: "🧕" },
+                { href: "/#catalog", labelFr: "Collection Complète", labelAr: "كامل المعروضات", icon: "✨" },
+                { href: "/#catalog", labelFr: "Sacs à Main", labelAr: "حقائب راقية", icon: "👜" },
+                { href: "/#catalog", labelFr: "Souliers & Escarpins", labelAr: "أحذية وسهرات", icon: "👠" },
+                { href: "/#catalog", labelFr: "Châles & Pashminas", labelAr: "شيلان وحرير", icon: "🧣" },
+                { href: "/#catalog", labelFr: "Foulards & Sebniya", labelAr: "سباني وأوشحة", icon: "🧕" },
                 { href: "https://www.instagram.com/boutiquebidan/", external: true, labelFr: "📸 Instagram @boutiquebidan", labelAr: "📸 إنستغرام بوتيك بيدان @boutiquebidan", icon: "✨" },
                 { href: "https://wa.me/212712128124", external: true, labelFr: "🚚 Livraison Rapide Maroc", labelAr: "🚚 التوصيل السريع لجميع المدن", icon: "⚡" },
               ].map((link, idx) => (

@@ -17,9 +17,18 @@ import {
   ChevronLeft,
   ChevronRight,
   Link2,
+  Copy,
+  Check,
+  Share2,
+  ExternalLink,
 } from "lucide-react";
 import { Product, ProductCategory } from "@/types";
-import { parseProductImages } from "@/lib/images";
+import { parseProductImages, getProductImage } from "@/lib/images";
+import {
+  getProductDirectUrl,
+  copyTextToClipboard,
+  buildInstagramCaption,
+} from "@/lib/share";
 
 interface ProductFormModalProps {
   isOpen: boolean;
@@ -169,9 +178,27 @@ export default function ProductFormModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successToast, setSuccessToast] = useState("");
+  const [publishedProduct, setPublishedProduct] = useState<Product | null>(null);
+  const [lastSavedProduct, setLastSavedProduct] = useState<Product | null>(null);
+  const [linkCopied, setLinkCopied] = useState<"url" | "caption" | null>(null);
 
   const isEditing = Boolean(productToEdit);
   const isUploading = uploadProgress !== null;
+
+  const resetFormFields = () => {
+    setName("");
+    setNameAr("");
+    setCategory("SAC");
+    setPrice("");
+    setDescription("");
+    setDescriptionAr("");
+    setImages([]);
+    setInStock(true);
+    setFeatured(false);
+    setFormMode("express");
+    if (galleryInputRef.current) galleryInputRef.current.value = "";
+    if (cameraInputRef.current) cameraInputRef.current.value = "";
+  };
 
   useEffect(() => {
     if (productToEdit) {
@@ -186,22 +213,43 @@ export default function ProductFormModal({
       setFeatured(productToEdit.featured ?? false);
       setFormMode("detailed");
     } else {
-      setName("");
-      setNameAr("");
-      setCategory("SAC");
-      setPrice("");
-      setDescription("");
-      setDescriptionAr("");
-      setImages([]);
-      setInStock(true);
-      setFeatured(false);
-      setFormMode("express");
+      resetFormFields();
     }
     setErrorMsg("");
     setSuccessToast("");
+    setPublishedProduct(null);
+    setLastSavedProduct(null);
+    setLinkCopied(null);
     setShowUrlInput(false);
     setCustomUrlInput("");
   }, [productToEdit, isOpen]);
+
+  const handleCopyProductUrl = async (target: Product, withCaption: boolean = false) => {
+    const directUrl = getProductDirectUrl(target.id);
+    const payload = withCaption ? buildInstagramCaption(target, directUrl) : directUrl;
+    const ok = await copyTextToClipboard(payload);
+    if (ok) {
+      setLinkCopied(withCaption ? "caption" : "url");
+      setTimeout(() => setLinkCopied(null), 2500);
+    }
+  };
+
+  const handleShareDirectLink = async (target: Product) => {
+    const directUrl = getProductDirectUrl(target.id);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: `${target.nameAr || target.name} • Boutique Bidan`,
+          text: `${target.nameAr || target.name} (${target.price} DH)`,
+          url: directUrl,
+        });
+        return;
+      } catch {
+        // User cancelled native share sheet
+      }
+    }
+    await handleCopyProductUrl(target, false);
+  };
 
   if (!isOpen) return null;
 
@@ -391,7 +439,10 @@ export default function ProductFormModal({
 
       onSaved();
 
+      const savedRecord: Product | null = data.data && data.data.id ? (data.data as Product) : null;
+
       if (keepOpenForNext) {
+        setLastSavedProduct(savedRecord);
         setSuccessToast(`✅ تم نشر السلعة "${finalNameAr || finalName}" مع ${images.length} تصاور بنجاح !`);
         // Reset for next rapid entry
         setImages([]);
@@ -400,6 +451,8 @@ export default function ProductFormModal({
         setNameAr("");
         if (galleryInputRef.current) galleryInputRef.current.value = "";
         if (cameraInputRef.current) cameraInputRef.current.value = "";
+      } else if (!isEditing && savedRecord) {
+        setPublishedProduct(savedRecord);
       } else {
         onClose();
       }
@@ -418,13 +471,17 @@ export default function ProductFormModal({
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#d4af37] shrink-0" />
             <h3 className="font-bold text-xs sm:text-lg font-serif-luxury text-[#fbf8f3] tracking-wide truncate">
-              {isEditing ? "تعديل السلعة والتصاور" : "إضافة سلعة جديدة"}
+              {publishedProduct
+                ? "تم نشر السلعة بنجاح ✓"
+                : isEditing
+                ? "تعديل السلعة والتصاور"
+                : "إضافة سلعة جديدة"}
             </h3>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Mode Switcher Tabs */}
-          {!isEditing && (
+          {!isEditing && !publishedProduct && (
             <div className="flex items-center gap-0.5 sm:gap-1 bg-[#1c1510] p-0.5 sm:p-1 rounded-full border border-[#d4af37]/30 shrink-0">
               <button
                 type="button"
@@ -463,8 +520,199 @@ export default function ProductFormModal({
           </div>
         </div>
 
+        {/* Modal Content Form OR Direct Instagram Link Success Panel */}
+        {publishedProduct ? (
+          <>
+            <div className="p-4 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 space-y-4 min-w-0">
+              {/* Published Product Preview */}
+              <div className="p-3.5 rounded-2xl bg-[#120e0b] border border-emerald-500/35 flex items-center gap-3">
+                <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-black/50 border border-[#d4af37]/30 shrink-0">
+                  <Image
+                    src={getProductImage(publishedProduct.images)}
+                    alt={publishedProduct.nameAr || publishedProduct.name}
+                    fill
+                    unoptimized={getProductImage(publishedProduct.images).startsWith("data:")}
+                    className="object-contain p-1"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>منشورة فالموقع</span>
+                    </span>
+                    <span className="text-[10px] font-mono text-[#c5a880]/80">
+                      #{publishedProduct.id}
+                    </span>
+                  </div>
+                  <h4 className="font-bold text-sm text-[#fbf8f3] truncate">
+                    {publishedProduct.nameAr || publishedProduct.name}
+                  </h4>
+                  <p className="text-sm font-extrabold font-sans tabular-nums text-[#f5d67b] mt-0.5">
+                    {publishedProduct.price} درهم
+                  </p>
+                </div>
+              </div>
+
+              {/* Instagram Direct Link Box */}
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#1f1628] via-[#15101a] to-[#120e0b] border border-purple-500/40 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-purple-200 flex items-center gap-1.5">
+                    <Link2 className="w-4 h-4 text-purple-300 shrink-0" />
+                    <span>رابط المنتج المباشر لـ Instagram (Story / Bio / Post)</span>
+                  </span>
+                </div>
+
+                <p className="text-[11px] text-[#e8e0d5]/75 leading-relaxed">
+                  نسخي هاد الرابط وحطيه فـ Instagram: الكليان ملي يكليكي عليه غايدخل نيشان لهذ السلعة باش يشريها 👇
+                </p>
+
+                <input
+                  type="text"
+                  readOnly
+                  dir="ltr"
+                  value={getProductDirectUrl(publishedProduct.id)}
+                  onFocus={(e) => e.currentTarget.select()}
+                  onClick={(e) => e.currentTarget.select()}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0705] border border-[#d4af37]/40 text-xs sm:text-sm font-mono font-bold text-[#f5d67b] focus:outline-none focus:border-[#d4af37]"
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyProductUrl(publishedProduct, false)}
+                    className={`w-full py-3 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 ${
+                      linkCopied === "url"
+                        ? "bg-emerald-600 text-white shadow-md"
+                        : "bg-gold-metallic text-[#0d0a08] shadow-md hover:opacity-95"
+                    }`}
+                  >
+                    {linkCopied === "url" ? (
+                      <>
+                        <Check className="w-4 h-4 shrink-0" />
+                        <span>تم نسخ الرابط ✓</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 shrink-0" />
+                        <span>نسخ الرابط لإنستغرام</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyProductUrl(publishedProduct, true)}
+                    className={`w-full py-3 px-4 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 ${
+                      linkCopied === "caption"
+                        ? "bg-emerald-600 text-white border-emerald-500"
+                        : "bg-purple-950/60 hover:bg-purple-900/70 text-purple-100 border-purple-400/40"
+                    }`}
+                  >
+                    {linkCopied === "caption" ? (
+                      <>
+                        <Check className="w-4 h-4 shrink-0" />
+                        <span>تم نسخ الرابط + الوصف ✓</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4 text-purple-300 shrink-0" />
+                        <span>نسخ مع وصف جاهز لإنستغرام</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+                  <a
+                    href={`/p/${publishedProduct.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-[#fbf8f3] flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+                    <span>معاينة صفحة السلعة فالموقع</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleShareDirectLink(publishedProduct)}
+                    className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-[#fbf8f3] flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                  >
+                    <Share2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+                    <span>مشاركة الرابط مباشرة</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Post-Publish Action Bar */}
+            <div className="bg-[#120e0b] p-3 sm:p-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-[#d4af37]/25 flex flex-col sm:flex-row gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setPublishedProduct(null);
+                  setLinkCopied(null);
+                  setErrorMsg("");
+                  setSuccessToast("");
+                  resetFormFields();
+                }}
+                className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer active:scale-95"
+              >
+                <Zap className="w-4 h-4 fill-white" />
+                <span>إضافة سلعة جديدة ⚡</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-[#fbf8f3] border border-white/15 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              >
+                <span>إغلاق</span>
+              </button>
+            </div>
+          </>
+        ) : (
+        <>
         {/* Modal Content Form */}
         <div className="p-3 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 space-y-3.5 sm:space-y-4 min-w-0">
+          {/* Edit Mode Direct Instagram Link Strip */}
+          {isEditing && productToEdit && (
+            <div className="p-3 rounded-2xl bg-[#120e0b] border border-purple-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <span className="text-[10px] font-bold text-purple-300 uppercase tracking-wider block">
+                  🔗 رابط السلعة المباشر لإنستغرام
+                </span>
+                <span dir="ltr" className="text-xs font-mono text-[#f5d67b] truncate block mt-0.5">
+                  {getProductDirectUrl(productToEdit.id)}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleCopyProductUrl(productToEdit, false)}
+                  className={`px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all ${
+                    linkCopied === "url"
+                      ? "bg-emerald-600 text-white"
+                      : "bg-purple-950/60 hover:bg-purple-900/70 text-purple-100 border border-purple-400/40"
+                  }`}
+                >
+                  {linkCopied === "url" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{linkCopied === "url" ? "تم النسخ ✓" : "نسخ الرابط"}</span>
+                </button>
+                <a
+                  href={`/p/${productToEdit.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#d4af37] border border-[#d4af37]/30"
+                  title="معاينة صفحة السلعة"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          )}
+
           {/* Notification Messages */}
           {errorMsg && (
             <div className="p-3.5 rounded-2xl bg-rose-950/80 border border-rose-500/40 text-xs text-rose-200 flex items-center gap-2">
@@ -474,9 +722,37 @@ export default function ProductFormModal({
           )}
 
           {successToast && (
-            <div className="p-3.5 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-xs text-emerald-200 flex items-center gap-2 animate-fadeIn">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span className="font-semibold">{successToast}</span>
+            <div className="p-3.5 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-xs text-emerald-200 space-y-2 animate-fadeIn">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <span className="font-semibold">{successToast}</span>
+              </div>
+              {lastSavedProduct && (
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-emerald-500/25">
+                  <span dir="ltr" className="text-[11px] font-mono text-emerald-100 truncate">
+                    {getProductDirectUrl(lastSavedProduct.id)}
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleCopyProductUrl(lastSavedProduct, false)}
+                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      {linkCopied === "url" ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      <span>{linkCopied === "url" ? "تم ✓" : "نسخ رابط إنستغرام"}</span>
+                    </button>
+                    <a
+                      href={`/p/${lastSavedProduct.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+                      title="فتح الرابط"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1001,6 +1277,8 @@ export default function ProductFormModal({
             )}
           </button>
         </div>
+        </>
+        )}
       </div>
     </div>
   );
