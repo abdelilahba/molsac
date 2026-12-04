@@ -28,7 +28,7 @@ const inMemoryOrders: any[] = [
   },
 ];
 
-// GET /api/orders (Protected)
+// GET /api/orders (Protected - supports optional ?limit=24&offset=0&search=&summary=true)
 export async function GET(req: NextRequest) {
   try {
     if (!getRequestAdmin(req)) {
@@ -40,8 +40,32 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status");
+    const search = searchParams.get("search");
+    const limitParam = searchParams.get("limit");
+    const offsetParam = searchParams.get("offset");
+    const pageParam = searchParams.get("page");
+    const includeSummary = searchParams.get("summary") === "true";
+
+    const parsedLimit = limitParam ? parseInt(limitParam, 10) : NaN;
+    const isPaginated = !isNaN(parsedLimit) && parsedLimit > 0;
+    const limit = isPaginated ? Math.min(parsedLimit, 100) : undefined;
+    const parsedPage = pageParam ? Math.max(1, parseInt(pageParam, 10) || 1) : 1;
+    const parsedOffset = offsetParam ? Math.max(0, parseInt(offsetParam, 10) || 0) : (parsedPage - 1) * (limit || 0);
+    const offset = isPaginated ? parsedOffset : 0;
 
     let orders: any[] = [];
+    let totalMatching = 0;
+    let summary:
+      | {
+          total: number;
+          PENDING: number;
+          CONFIRMED: number;
+          SHIPPED: number;
+          DELIVERED: number;
+          CANCELLED: number;
+          deliveredRevenue: number;
+        }
+      | undefined;
     let dbSuccess = false;
 
     try {
@@ -49,38 +73,141 @@ export async function GET(req: NextRequest) {
       if (status && status !== "ALL") {
         where.status = status;
       }
+      if (search && search.trim() !== "") {
+        const q = search.trim();
+        where.OR = [
+          { customerName: { contains: q, mode: "insensitive" } },
+          { customerPhone: { contains: q } },
+          { notes: { contains: q, mode: "insensitive" } },
+          { product: { name: { contains: q, mode: "insensitive" } } },
+          { product: { nameAr: { contains: q, mode: "insensitive" } } },
+        ];
+      }
 
-      orders = await prisma.order.findMany({
-        where,
-        include: {
-          product: true,
-          trackingSteps: {
-            orderBy: {
-              createdAt: "asc",
-            },
+      const includeRelations = {
+        product: true,
+        trackingSteps: {
+          orderBy: {
+            createdAt: "asc" as const,
           },
         },
-        orderBy: {
-          createdAt: "desc",
-        },
-      });
+      };
+
+      if (isPaginated) {
+        const [rows, count] = await Promise.all([
+          prisma.order.findMany({
+            where,
+            include: includeRelations,
+            orderBy: { createdAt: "desc" },
+            take: limit,
+            skip: offset,
+          }),
+          prisma.order.count({ where }),
+        ]);
+        orders = rows;
+        totalMatching = count;
+      } else {
+        orders = await prisma.order.findMany({
+          where,
+          include: includeRelations,
+          orderBy: { createdAt: "desc" },
+        });
+        totalMatching = orders.length;
+      }
+
+      if (includeSummary || isPaginated) {
+        const [grouped, deliveredRows] = await Promise.all([
+          prisma.order.groupBy({
+            by: ["status"],
+            _count: { _all: true },
+          }),
+          prisma.order.findMany({
+            where: { status: "DELIVERED" },
+            select: {
+              quantity: true,
+              product: { select: { price: true } },
+            },
+          }),
+        ]);
+
+        const countsByStatus: Record<string, number> = {
+          PENDING: 0,
+          CONFIRMED: 0,
+          SHIPPED: 0,
+          DELIVERED: 0,
+          CANCELLED: 0,
+        };
+        let allTotal = 0;
+        for (const row of grouped) {
+          countsByStatus[row.status] = row._count._all;
+          allTotal += row._count._all;
+        }
+        const deliveredRevenue = deliveredRows.reduce(
+          (acc, o) => acc + (o.product?.price || 0) * (o.quantity || 1),
+          0
+        );
+
+        summary = {
+          total: allTotal,
+          PENDING: countsByStatus.PENDING,
+          CONFIRMED: countsByStatus.CONFIRMED,
+          SHIPPED: countsByStatus.SHIPPED,
+          DELIVERED: countsByStatus.DELIVERED,
+          CANCELLED: countsByStatus.CANCELLED,
+          deliveredRevenue,
+        };
+      }
+
       dbSuccess = true;
     } catch (dbErr) {
       console.warn("DB orders fetch failed, using fallback memory orders:", dbErr);
     }
 
-    if (!dbSuccess || orders.length === 0) {
+    const hasFilter = (status && status !== "ALL") || Boolean(search && search.trim() !== "");
+
+    if (!dbSuccess || (orders.length === 0 && !hasFilter && (!summary || summary.total === 0))) {
       let filtered = [...inMemoryOrders];
       if (status && status !== "ALL") {
         filtered = filtered.filter((o) => o.status === status);
       }
-      orders = filtered;
+      if (search && search.trim() !== "") {
+        const q = search.trim().toLowerCase();
+        filtered = filtered.filter(
+          (o) =>
+            o.customerName.toLowerCase().includes(q) ||
+            o.customerPhone.includes(q) ||
+            (o.notes && o.notes.toLowerCase().includes(q)) ||
+            (o.product?.name && o.product.name.toLowerCase().includes(q))
+        );
+      }
+      totalMatching = filtered.length;
+      orders = isPaginated ? filtered.slice(offset, offset + (limit || 24)) : filtered;
+
+      if (includeSummary || isPaginated) {
+        summary = {
+          total: inMemoryOrders.length,
+          PENDING: inMemoryOrders.filter((o) => o.status === "PENDING").length,
+          CONFIRMED: inMemoryOrders.filter((o) => o.status === "CONFIRMED").length,
+          SHIPPED: inMemoryOrders.filter((o) => o.status === "SHIPPED").length,
+          DELIVERED: inMemoryOrders.filter((o) => o.status === "DELIVERED").length,
+          CANCELLED: inMemoryOrders.filter((o) => o.status === "CANCELLED").length,
+          deliveredRevenue: inMemoryOrders
+            .filter((o) => o.status === "DELIVERED")
+            .reduce((acc, o) => acc + (o.product?.price || 0) * (o.quantity || 1), 0),
+        };
+      }
     }
 
     return NextResponse.json({
       success: true,
       data: orders,
-      total: orders.length,
+      total: totalMatching,
+      ...(isPaginated && {
+        limit,
+        offset,
+        hasMore: offset + orders.length < totalMatching,
+      }),
+      ...(summary && { summary }),
     });
   } catch (error: any) {
     console.error("Error fetching orders:", error);

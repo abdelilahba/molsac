@@ -22,6 +22,10 @@ model Product {
   updatedAt     DateTime @updatedAt
   orders        Order[]
   stockAlerts   StockAlert[]
+
+  @@index([category, createdAt])
+  @@index([featured, createdAt])
+  @@index([inStock, createdAt])
 }
 
 model Order {
@@ -37,6 +41,10 @@ model Order {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   trackingSteps TrackingStep[]
+
+  @@index([status, createdAt])
+  @@index([customerPhone])
+  @@index([productId])
 }
 
 model Admin {
@@ -64,6 +72,8 @@ model StockAlert {
   customerPhone String
   notified      Boolean  @default(false)
   createdAt     DateTime @default(now())
+
+  @@index([notified, createdAt])
 }
 
 // 3. بروموشنات وعروض فلاش

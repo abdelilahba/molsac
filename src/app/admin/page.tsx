@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -48,6 +48,24 @@ import PromoFormModal from "@/components/admin/PromoFormModal";
 
 type AdminTab = "dashboard" | "products" | "orders" | "promos" | "alerts";
 
+const ADMIN_PAGE_SIZE = 24;
+
+interface ProductSummary {
+  total: number;
+  inStock: number;
+  featured: number;
+}
+
+interface OrderSummary {
+  total: number;
+  PENDING: number;
+  CONFIRMED: number;
+  SHIPPED: number;
+  DELIVERED: number;
+  CANCELLED: number;
+  deliveredRevenue: number;
+}
+
 export default function AdminPage() {
   const router = useRouter();
 
@@ -57,11 +75,36 @@ export default function AdminPage() {
   // Active Tab for iPhone navigation
   const [activeTab, setActiveTab] = useState<AdminTab>("dashboard");
 
-  // Data
+  // Data & Pagination
   const [products, setProducts] = useState<Product[]>([]);
+  const [productSummary, setProductSummary] = useState<ProductSummary>({
+    total: 0,
+    inStock: 0,
+    featured: 0,
+  });
+  const [productsTotal, setProductsTotal] = useState(0);
+  const [productsHasMore, setProductsHasMore] = useState(false);
+  const [isLoadingMoreProducts, setIsLoadingMoreProducts] = useState(false);
+
   const [orders, setOrders] = useState<Order[]>([]);
+  const [recentPendingOrders, setRecentPendingOrders] = useState<Order[]>([]);
+  const [orderSummary, setOrderSummary] = useState<OrderSummary>({
+    total: 0,
+    PENDING: 0,
+    CONFIRMED: 0,
+    SHIPPED: 0,
+    DELIVERED: 0,
+    CANCELLED: 0,
+    deliveredRevenue: 0,
+  });
+  const [ordersTotal, setOrdersTotal] = useState(0);
+  const [ordersHasMore, setOrdersHasMore] = useState(false);
+  const [isLoadingMoreOrders, setIsLoadingMoreOrders] = useState(false);
+
   const [promos, setPromos] = useState<FlashPromo[]>([]);
   const [stockAlerts, setStockAlerts] = useState<StockAlert[]>([]);
+
+  const hasInitialLoadedRef = useRef(false);
 
   // Filters
   const [productSearch, setProductSearch] = useState("");
@@ -122,26 +165,98 @@ export default function AdminPage() {
     checkAuth();
   }, [router]);
 
+  const fetchProductsPage = useCallback(
+    async (offset: number, append: boolean, category: string, search: string) => {
+      try {
+        if (append) setIsLoadingMoreProducts(true);
+        const params = new URLSearchParams({
+          limit: String(ADMIN_PAGE_SIZE),
+          offset: String(offset),
+          summary: "true",
+        });
+        if (category && category !== "ALL") params.set("category", category);
+        if (search.trim()) params.set("search", search.trim());
+
+        const res = await fetch(`/api/products?${params.toString()}`);
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          setProducts((prev) => (append ? [...prev, ...json.data] : json.data));
+          setProductsTotal(typeof json.total === "number" ? json.total : json.data.length);
+          setProductsHasMore(Boolean(json.hasMore));
+          if (json.summary) {
+            setProductSummary(json.summary);
+          }
+        }
+      } catch (err) {
+        console.error("Error loading paginated products:", err);
+      } finally {
+        if (append) setIsLoadingMoreProducts(false);
+      }
+    },
+    []
+  );
+
+  const fetchOrdersPage = useCallback(
+    async (offset: number, append: boolean, status: string, search: string) => {
+      try {
+        if (append) setIsLoadingMoreOrders(true);
+        const params = new URLSearchParams({
+          limit: String(ADMIN_PAGE_SIZE),
+          offset: String(offset),
+          summary: "true",
+        });
+        if (status && status !== "ALL") params.set("status", status);
+        if (search.trim()) params.set("search", search.trim());
+
+        const res = await fetch(`/api/orders?${params.toString()}`);
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          setOrders((prev) => (append ? [...prev, ...json.data] : json.data));
+          setOrdersTotal(typeof json.total === "number" ? json.total : json.data.length);
+          setOrdersHasMore(Boolean(json.hasMore));
+          if (json.summary) {
+            setOrderSummary(json.summary);
+          }
+        }
+      } catch (err) {
+        console.error("Error loading paginated orders:", err);
+      } finally {
+        if (append) setIsLoadingMoreOrders(false);
+      }
+    },
+    []
+  );
+
+  const refreshOrderSummaries = useCallback(async () => {
+    try {
+      const res = await fetch("/api/orders?status=PENDING&limit=3&summary=true");
+      const json = await res.json();
+      if (json.success) {
+        if (Array.isArray(json.data)) setRecentPendingOrders(json.data);
+        if (json.summary) setOrderSummary(json.summary);
+      }
+    } catch (err) {
+      console.error("Error refreshing order summaries:", err);
+    }
+  }, []);
+
   // 2. Fetch Data
   const loadData = useCallback(async () => {
     try {
-      const [productsRes, ordersRes, promosRes, alertsRes] = await Promise.all([
-        fetch("/api/products"),
-        fetch("/api/orders"),
+      const [, , pendingRes, promosRes, alertsRes] = await Promise.all([
+        fetchProductsPage(0, false, productCategoryFilter, productSearch),
+        fetchOrdersPage(0, false, orderStatusFilter, orderSearch),
+        fetch("/api/orders?status=PENDING&limit=3"),
         fetch("/api/promos?all=true"),
         fetch("/api/stock-alerts"),
       ]);
 
-      const productsJson = await productsRes.json();
-      const ordersJson = await ordersRes.json();
+      const pendingJson = await pendingRes.json();
       const promosJson = await promosRes.json();
       const alertsJson = await alertsRes.json();
 
-      if (productsJson.success && Array.isArray(productsJson.data)) {
-        setProducts(productsJson.data);
-      }
-      if (ordersJson.success && Array.isArray(ordersJson.data)) {
-        setOrders(ordersJson.data);
+      if (pendingJson.success && Array.isArray(pendingJson.data)) {
+        setRecentPendingOrders(pendingJson.data);
       }
       if (promosJson.success && Array.isArray(promosJson.data)) {
         setPromos(promosJson.data);
@@ -152,13 +267,39 @@ export default function AdminPage() {
     } catch (err) {
       console.error("Error loading admin data:", err);
     }
-  }, []);
+  }, [
+    fetchProductsPage,
+    fetchOrdersPage,
+    productCategoryFilter,
+    productSearch,
+    orderStatusFilter,
+    orderSearch,
+  ]);
 
   useEffect(() => {
-    if (!isAuthLoading) {
+    if (!isAuthLoading && !hasInitialLoadedRef.current) {
+      hasInitialLoadedRef.current = true;
       loadData();
     }
   }, [isAuthLoading, loadData]);
+
+  // Server-side filtered reload for Products
+  useEffect(() => {
+    if (!hasInitialLoadedRef.current) return;
+    const timer = setTimeout(() => {
+      fetchProductsPage(0, false, productCategoryFilter, productSearch);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [productCategoryFilter, productSearch, fetchProductsPage]);
+
+  // Server-side filtered reload for Orders
+  useEffect(() => {
+    if (!hasInitialLoadedRef.current) return;
+    const timer = setTimeout(() => {
+      fetchOrdersPage(0, false, orderStatusFilter, orderSearch);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [orderStatusFilter, orderSearch, fetchOrdersPage]);
 
   // Handle Logout
   const handleLogout = async () => {
@@ -183,6 +324,10 @@ export default function AdminPage() {
         setProducts((prev) =>
           prev.map((p) => (p.id === product.id ? { ...p, inStock: newStockStatus } : p))
         );
+        setProductSummary((prev) => ({
+          ...prev,
+          inStock: Math.max(0, prev.inStock + (newStockStatus ? 1 : -1)),
+        }));
       }
     } catch (err) {
       console.error("Stock toggle error:", err);
@@ -202,6 +347,10 @@ export default function AdminPage() {
         setProducts((prev) =>
           prev.map((p) => (p.id === product.id ? { ...p, featured: newFacadeStatus } : p))
         );
+        setProductSummary((prev) => ({
+          ...prev,
+          featured: Math.max(0, prev.featured + (newFacadeStatus ? 1 : -1)),
+        }));
       }
     } catch (err) {
       console.error("Façade toggle error:", err);
@@ -260,6 +409,7 @@ export default function AdminPage() {
         };
         setAdminToast(statusMsg[newStatus] || "تم تحديث حالة الطلبية بنجاح");
         setTimeout(() => setAdminToast(null), 3000);
+        refreshOrderSummaries();
       }
     } catch (err) {
       console.error("Order update error:", err);
@@ -378,7 +528,14 @@ export default function AdminPage() {
         method: "DELETE",
       });
       if (res.ok) {
-        setProducts((prev) => prev.filter((p) => p.id !== productToDelete.id));
+        const deleted = productToDelete;
+        setProducts((prev) => prev.filter((p) => p.id !== deleted.id));
+        setProductsTotal((prev) => Math.max(0, prev - 1));
+        setProductSummary((prev) => ({
+          total: Math.max(0, prev.total - 1),
+          inStock: deleted.inStock ? Math.max(0, prev.inStock - 1) : prev.inStock,
+          featured: deleted.featured ? Math.max(0, prev.featured - 1) : prev.featured,
+        }));
         setProductToDelete(null);
       }
     } catch (err) {
@@ -395,11 +552,13 @@ export default function AdminPage() {
       const res = await fetch(`/api/orders/${orderId}`, { method: "DELETE" });
       if (res.ok) {
         setOrders((prev) => prev.filter((o) => o.id !== orderId));
+        setOrdersTotal((prev) => Math.max(0, prev - 1));
         if (selectedOrderDetails?.id === orderId) {
           setSelectedOrderDetails(null);
         }
         setAdminToast("تم مسح الطلبية من السيستيم بنجاح.");
         setTimeout(() => setAdminToast(null), 3000);
+        refreshOrderSummaries();
       }
     } catch (err) {
       console.error("Error deleting order:", err);
@@ -444,44 +603,7 @@ export default function AdminPage() {
     return `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
   };
 
-  // Computed values
-  const pendingOrders = orders.filter((o) => o.status === "PENDING");
-  const confirmedOrders = orders.filter((o) => o.status === "CONFIRMED");
-  const shippedOrders = orders.filter((o) => o.status === "SHIPPED");
-  const deliveredOrders = orders.filter((o) => o.status === "DELIVERED");
-  const cancelledOrders = orders.filter((o) => o.status === "CANCELLED");
-
-  const totalDeliveredRevenue = deliveredOrders.reduce(
-    (acc, o) => acc + (o.product?.price || 0) * (o.quantity || 1),
-    0
-  );
-
-  const filteredProducts = products.filter((p) => {
-    const matchesCat =
-      productCategoryFilter === "ALL"
-        ? true
-        : productCategoryFilter === "FACADE"
-        ? p.featured === true
-        : p.category === productCategoryFilter;
-    const matchesSearch =
-      !productSearch.trim() ||
-      p.name.toLowerCase().includes(productSearch.toLowerCase()) ||
-      (p.nameAr && p.nameAr.toLowerCase().includes(productSearch.toLowerCase()));
-    return matchesCat && matchesSearch;
-  });
-
-  const filteredOrders = orders.filter((o) => {
-    const matchesStatus = orderStatusFilter === "ALL" || o.status === orderStatusFilter;
-    const cleanSearch = orderSearch.trim().toLowerCase();
-    if (!cleanSearch) return matchesStatus;
-
-    const matchesClient = o.customerName.toLowerCase().includes(cleanSearch);
-    const matchesPhone = o.customerPhone.includes(cleanSearch);
-    const matchesProduct = o.product?.name.toLowerCase().includes(cleanSearch) || false;
-    const matchesNotes = o.notes ? o.notes.toLowerCase().includes(cleanSearch) : false;
-
-    return matchesStatus && (matchesClient || matchesPhone || matchesProduct || matchesNotes);
-  });
+  // Server-side filtered and paginated products/orders are stored directly in `products` and `orders`.
 
   if (isAuthLoading) {
     return (
@@ -588,10 +710,10 @@ export default function AdminPage() {
                   <ShoppingBag className="w-4 h-4 text-[#d4af37]" />
                 </div>
                 <div className="text-3xl font-bold font-serif-luxury text-[#fbf8f3]">
-                  {products.length}
+                  {productSummary.total}
                 </div>
                 <div className="text-[11px] text-emerald-400 font-semibold mt-1">
-                  {products.filter((p) => p.inStock).length} متوفر فالمحل
+                  {productSummary.inStock} متوفر أونلاين
                 </div>
               </div>
 
@@ -599,7 +721,7 @@ export default function AdminPage() {
                 onClick={() => setActiveTab("orders")}
                 className="bg-[#17120e] p-5 rounded-2xl border border-[#d4af37]/25 shadow-lg cursor-pointer hover:border-[#d4af37] transition-all relative overflow-hidden"
               >
-                {pendingOrders.length > 0 && (
+                {orderSummary.PENDING > 0 && (
                   <span className="absolute top-2.5 start-2.5 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" />
                 )}
                 <div className="flex items-center justify-between text-xs text-[#c5a880] font-bold mb-1">
@@ -607,7 +729,7 @@ export default function AdminPage() {
                   <Clock className="w-4 h-4 text-amber-400" />
                 </div>
                 <div className="text-3xl font-bold font-serif-luxury text-amber-400">
-                  {pendingOrders.length}
+                  {orderSummary.PENDING}
                 </div>
                 <div className="text-[11px] text-amber-300/80 font-semibold mt-1">
                   طلبيات جداد كيتسناو
@@ -623,10 +745,10 @@ export default function AdminPage() {
                   <ClipboardList className="w-4 h-4 text-[#d4af37]" />
                 </div>
                 <div className="text-3xl font-bold font-serif-luxury text-[#fbf8f3]">
-                  {orders.length}
+                  {orderSummary.total}
                 </div>
                 <div className="text-[11px] text-[#e8e0d5]/60 font-semibold mt-1">
-                  {orders.filter((o) => o.status === "DELIVERED").length} واصلة ومخلصة
+                  {orderSummary.DELIVERED} واصلة ومخلصة
                 </div>
               </div>
             </div>
@@ -648,13 +770,13 @@ export default function AdminPage() {
                 </button>
               </div>
 
-              {pendingOrders.length === 0 ? (
+              {recentPendingOrders.length === 0 ? (
                 <div className="text-center py-10 text-xs text-[#e8e0d5]/50">
                   ما كاين حتى شي طلبية جديدة كتسنى التأكيد دابا.
                 </div>
               ) : (
                 <div className="space-y-3.5">
-                  {pendingOrders.slice(0, 3).map((order) => {
+                  {recentPendingOrders.slice(0, 3).map((order) => {
                     return (
                       <div
                         key={order.id}
@@ -754,7 +876,7 @@ export default function AdminPage() {
                   title="عرض السلعة لي معروضة فالواجهة الرئيسية"
                 >
                   <Star className="w-3.5 h-3.5 fill-current" />
-                  <span>فالواجهة ({products.filter((p) => p.featured).length})</span>
+                  <span>فالواجهة ({productSummary.featured})</span>
                 </button>
 
                 <select
@@ -795,13 +917,14 @@ export default function AdminPage() {
             </div>
 
             {/* Products Grid */}
-            {filteredProducts.length === 0 ? (
+            {products.length === 0 ? (
               <div className="bg-[#17120e] rounded-3xl p-12 text-center text-xs text-[#e8e0d5]/60 border border-[#d4af37]/20">
                 ما لقينا حتى شي سلعة بهاد البحث.
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredProducts.map((product) => {
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {products.map((product) => {
                   const prodImages = parseProductImages(product.images);
                   const mainImg = prodImages[0] || "/images/logo-bidan.png";
 
@@ -927,7 +1050,35 @@ export default function AdminPage() {
                   </div>
                   );
                 })}
-              </div>
+                </div>
+
+                {productsHasMore && (
+                  <div className="pt-2 text-center">
+                    <button
+                      type="button"
+                      disabled={isLoadingMoreProducts}
+                      onClick={() =>
+                        fetchProductsPage(
+                          products.length,
+                          true,
+                          productCategoryFilter,
+                          productSearch
+                        )
+                      }
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#17120e] hover:bg-[#221912] border border-[#d4af37]/40 text-[#d4af37] font-bold text-xs shadow-md transition-all cursor-pointer disabled:opacity-60 active:scale-95"
+                    >
+                      {isLoadingMoreProducts ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Plus className="w-4 h-4" />
+                      )}
+                      <span>
+                        عرض المزيد من السلعة ({products.length} من أصل {productsTotal})
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         )}
@@ -945,7 +1096,7 @@ export default function AdminPage() {
                     : "bg-[#17120e] border-[#d4af37]/25 hover:border-amber-400/50"
                 }`}
               >
-                {pendingOrders.length > 0 && (
+                {orderSummary.PENDING > 0 && (
                   <span className="absolute top-2.5 start-2.5 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" />
                 )}
                 <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
@@ -953,7 +1104,7 @@ export default function AdminPage() {
                   <span>خاص التأكيد</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-bold font-serif-luxury text-amber-400">
-                  {pendingOrders.length}
+                  {orderSummary.PENDING}
                 </div>
                 <div className="text-[10px] text-[#e8e0d5]/60 mt-0.5">طلبيات جداد كيتسناو</div>
               </div>
@@ -971,9 +1122,9 @@ export default function AdminPage() {
                   <span>مأكدة للتوجاد</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-bold font-serif-luxury text-blue-400">
-                  {confirmedOrders.length}
+                  {orderSummary.CONFIRMED}
                 </div>
-                <div className="text-[10px] text-[#e8e0d5]/60 mt-0.5">واجدين فالمحل</div>
+                <div className="text-[10px] text-[#e8e0d5]/60 mt-0.5">قيد التجهيز</div>
               </div>
 
               <div
@@ -989,7 +1140,7 @@ export default function AdminPage() {
                   <span>مع الليفرور</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-bold font-serif-luxury text-purple-400">
-                  {shippedOrders.length}
+                  {orderSummary.SHIPPED}
                 </div>
                 <div className="text-[10px] text-[#e8e0d5]/60 mt-0.5">فالطريق للكليانات</div>
               </div>
@@ -1007,9 +1158,9 @@ export default function AdminPage() {
                   <span>المقبوض كاش</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-bold font-serif-luxury text-emerald-400">
-                  {totalDeliveredRevenue} درهم
+                  {orderSummary.deliveredRevenue} درهم
                 </div>
-                <div className="text-[10px] text-emerald-400/70 mt-0.5">{deliveredOrders.length} كوليات واصلين ومخلصين</div>
+                <div className="text-[10px] text-emerald-400/70 mt-0.5">{orderSummary.DELIVERED} كوليات واصلين ومخلصين</div>
               </div>
             </div>
 
@@ -1047,12 +1198,12 @@ export default function AdminPage() {
             {/* Status Filter Tabs with Counts */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
               {[
-                { key: "ALL", label: `جميع الطلبيات (${orders.length})` },
-                { key: "PENDING", label: `🟡 خاص التأكيد (${pendingOrders.length})` },
-                { key: "CONFIRMED", label: `🔵 مأكدة (${confirmedOrders.length})` },
-                { key: "SHIPPED", label: `🟣 عند الليفرور (${shippedOrders.length})` },
-                { key: "DELIVERED", label: `🟢 واصلة ومخلصة (${deliveredOrders.length})` },
-                { key: "CANCELLED", label: `🔴 ملغية (${cancelledOrders.length})` },
+                { key: "ALL", label: `جميع الطلبيات (${orderSummary.total})` },
+                { key: "PENDING", label: `🟡 خاص التأكيد (${orderSummary.PENDING})` },
+                { key: "CONFIRMED", label: `🔵 مأكدة (${orderSummary.CONFIRMED})` },
+                { key: "SHIPPED", label: `🟣 عند الليفرور (${orderSummary.SHIPPED})` },
+                { key: "DELIVERED", label: `🟢 واصلة ومخلصة (${orderSummary.DELIVERED})` },
+                { key: "CANCELLED", label: `🔴 ملغية (${orderSummary.CANCELLED})` },
               ].map((tab) => (
                 <button
                   key={tab.key}
@@ -1069,13 +1220,14 @@ export default function AdminPage() {
             </div>
 
             {/* Orders List */}
-            {filteredOrders.length === 0 ? (
+            {orders.length === 0 ? (
               <div className="bg-[#17120e] rounded-3xl p-12 text-center text-xs text-[#e8e0d5]/60 border border-[#d4af37]/20">
                 {orderSearch ? "ما كاين حتى شي طلبية فهاد البحث." : "ما كاين حتى شي طلبية فهاد القسم دابا."}
               </div>
             ) : (
-              <div className="space-y-4">
-                {filteredOrders.map((order) => {
+              <>
+                <div className="space-y-4">
+                  {orders.map((order) => {
                   const unitPrice = order.product?.price || 0;
                   const total = unitPrice * (order.quantity || 1);
                   const orderDate = formatDateAr(order.createdAt);
@@ -1291,7 +1443,30 @@ export default function AdminPage() {
                     </div>
                   );
                 })}
-              </div>
+                </div>
+
+                {ordersHasMore && (
+                  <div className="pt-2 text-center">
+                    <button
+                      type="button"
+                      disabled={isLoadingMoreOrders}
+                      onClick={() =>
+                        fetchOrdersPage(orders.length, true, orderStatusFilter, orderSearch)
+                      }
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#17120e] hover:bg-[#221912] border border-[#d4af37]/40 text-[#d4af37] font-bold text-xs shadow-md transition-all cursor-pointer disabled:opacity-60 active:scale-95"
+                    >
+                      {isLoadingMoreOrders ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Plus className="w-4 h-4" />
+                      )}
+                      <span>
+                        عرض المزيد من الطلبيات ({orders.length} من أصل {ordersTotal})
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         )}
@@ -1626,9 +1801,9 @@ export default function AdminPage() {
             activeTab === "orders" ? "text-[#d4af37]" : "text-[#e8e0d5]/50"
           }`}
         >
-          {pendingOrders.length > 0 && (
+          {orderSummary.PENDING > 0 && (
             <span className="absolute -top-1 right-1 bg-amber-400 text-black text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-black">
-              {pendingOrders.length}
+              {orderSummary.PENDING}
             </span>
           )}
           <ClipboardList className="w-5 h-5" />

@@ -55,10 +55,10 @@ async function uploadSingleFile(file: File): Promise<string> {
       console.warn("Cloudinary upload failed, trying local public/uploads fallback:", cloudErr);
     }
   } else {
-    console.warn("Cloudinary env vars missing; using local/data fallback.");
+    console.warn("Cloudinary env vars missing; trying local public/uploads fallback.");
   }
 
-  // 2. Secondary Fallback: Save to local public/uploads/products directory (compact URL path)
+  // 2. Local Disk Fallback (for local dev / VPS with persistent filesystem; never store Base64 in DB)
   try {
     const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
     await mkdir(uploadDir, { recursive: true });
@@ -68,11 +68,12 @@ async function uploadSingleFile(file: File): Promise<string> {
     await writeFile(fullPath, buffer);
     return `/uploads/products/${uniqueName}`;
   } catch (fsErr) {
-    console.warn("Local disk upload failed (serverless FS?), falling back to base64 data URI:", fsErr);
+    console.error("Local disk upload failed and Base64 DB fallback is disabled:", fsErr);
   }
 
-  // 3. Last-resort Fallback: Base64 Data URI
-  return fileUri;
+  throw new Error(
+    "Échec du téléchargement vers Cloudinary (et stockage local indisponible). Vérifiez les identifiants Cloudinary."
+  );
 }
 
 export async function POST(req: NextRequest) {
