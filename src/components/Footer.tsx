@@ -13,7 +13,7 @@ export default function Footer({ lang }: FooterProps) {
   const t = translations[lang];
 
   return (
-    <footer className="bg-[#14100d] text-[#f4efe8] border-t border-[#2d2520] pt-14 pb-14 px-4">
+    <footer className="bg-[#14100d] text-[#f4efe8] border-t border-[#2d2520] pt-12 sm:pt-14 pb-24 sm:pb-14 px-4">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
         {/* Brand Identity */}
         <div className="md:col-span-5 space-y-5">

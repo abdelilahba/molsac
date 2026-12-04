@@ -66,14 +66,14 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full shadow-sm">
       {/* 1. Top E-Commerce Announcement Bar (Sleek Charcoal & Warm Gold) */}
-      <div className="bg-[#1a1614] border-b border-[#2d2520] text-[#f7f3ed] text-[11px] sm:text-xs py-1.5 px-3">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 mx-auto sm:mx-0 font-medium tracking-wide">
-            <span className="flex items-center gap-1.5 text-[#dfc89d] font-bold">
-              <Truck className="w-3.5 h-3.5 text-[#dfc89d]" />
-              <span>
+      <div className="bg-[#1a1614] border-b border-[#2d2520] text-[#f7f3ed] text-[10px] sm:text-xs py-1.5 px-3">
+        <div className="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-2 text-center">
+          <div className="flex items-center justify-center sm:justify-start gap-2 font-medium tracking-wide min-w-0">
+            <span className="flex items-center gap-1.5 text-[#dfc89d] font-bold truncate">
+              <Truck className="w-3.5 h-3.5 text-[#dfc89d] shrink-0" />
+              <span className="truncate">
                 {lang === "fr"
-                  ? "Livraison Express Partout au Maroc (COD)"
+                  ? "Livraison Express Maroc (COD)"
                   : "توصيل سريع لجميع مدن المغرب • الدفع عند الاستلام"}
               </span>
             </span>
@@ -101,28 +101,28 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             : "bg-white/90 backdrop-blur-xl border-[#e8e2d8] shadow-sm"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* 1. Left / Start: Brand Identity (Original Logo + Typography) */}
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group flex-shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3.5 group min-w-0 flex-1 sm:flex-initial">
             {/* Original Store Logo */}
-            <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#9e7d47]/70 shadow-sm bg-[#faf8f5] flex-shrink-0 group-hover:border-[#9e7d47] group-hover:scale-105 transition-all duration-300">
+            <div className="relative w-9 h-9 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#9e7d47]/70 shadow-sm bg-[#faf8f5] flex-shrink-0 group-hover:border-[#9e7d47] group-hover:scale-105 transition-all duration-300">
               <Image
                 src="/images/logo-bidan.png"
                 alt="Boutique Bidan Logo"
                 fill
-                sizes="(max-width: 640px) 40px, 56px"
+                sizes="(max-width: 640px) 36px, 56px"
                 className="object-cover"
                 priority
               />
             </div>
 
             {/* Typography */}
-            <div className="flex flex-col">
-              <div className="flex items-baseline gap-1.5 sm:gap-2">
-                <span className="text-lg sm:text-2xl font-extrabold tracking-[0.12em] sm:tracking-[0.16em] font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors leading-none">
+            <div className="flex flex-col min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2 min-w-0">
+                <span className="text-[13px] sm:text-2xl font-extrabold tracking-[0.06em] sm:tracking-[0.16em] font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors leading-tight truncate">
                   BOUTIQUE BIDAN
                 </span>
-                <span className="text-xs sm:text-base font-bold text-[#9e7d47] font-arabic-luxury leading-none">
+                <span className="text-[11px] sm:text-base font-bold text-[#9e7d47] font-arabic-luxury leading-tight">
                   بوتيك بيدان
                 </span>
               </div>
@@ -147,7 +147,7 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
           </div>
 
           {/* 3. Right: Luxury Action Buttons */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Order Tracking Button */}
             <button
               type="button"
@@ -161,7 +161,7 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
               </span>
             </button>
 
-            {/* Wishlist Filter Button */}
+            {/* Wishlist Filter Button (on mobile, lives cleanly in drawer & catalog bar to keep top bar uncrowded) */}
             <button
               type="button"
               onClick={() => {
@@ -169,7 +169,7 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
                 const el = document.getElementById("catalog");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className={`relative inline-flex items-center gap-1 p-2 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-semibold border transition-all shadow-sm cursor-pointer active:scale-95 ${
+              className={`hidden sm:inline-flex relative items-center gap-1 p-2 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-semibold border transition-all shadow-sm cursor-pointer active:scale-95 ${
                 onlyFavorites
                   ? "bg-rose-50 text-rose-700 border-rose-300"
                   : "bg-[#faf7f2] hover:bg-[#f0ebe4] text-[#1a1614] border-[#e8e2d8]"
@@ -190,10 +190,10 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs font-bold bg-[#1a1614] hover:bg-black text-[#dfc89d] shadow-sm transition-all cursor-pointer active:scale-95"
+              className="relative inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-bold bg-[#1a1614] hover:bg-black text-[#dfc89d] shadow-sm transition-all cursor-pointer active:scale-95"
               title={lang === "fr" ? "Mon Panier" : "سلة التسوق"}
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden md:inline">{lang === "fr" ? "Panier" : "السلة"}</span>
               {cartCount > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full bg-[#d4af37] text-[#120d0a] text-[10px] font-black leading-none">
@@ -205,10 +205,10 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             {/* Language Switcher Button */}
             <button
               onClick={() => onLanguageChange(lang === "fr" ? "ar" : "fr")}
-              className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] hover:bg-[#f0ebe4] text-[#1a1614] border border-[#e8e2d8] transition-all shadow-sm cursor-pointer active:scale-95"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[#faf7f2] hover:bg-[#f0ebe4] text-[#1a1614] border border-[#e8e2d8] transition-all shadow-sm cursor-pointer active:scale-95"
               title="Changer de langue / تغيير اللغة"
             >
-              <Globe className="w-3.5 h-3.5 text-[#9e7d47]" />
+              <Globe className="w-3.5 h-3.5 text-[#9e7d47] shrink-0" />
               <span className="tracking-wider">{lang === "fr" ? "العربية" : "FR"}</span>
             </button>
 
@@ -250,13 +250,33 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
         </div>
       </nav>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu (full-screen safe container with own header bar) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[64px] sm:top-[80px] bottom-0 bg-[#fdfcfb]/98 backdrop-blur-2xl border-t border-[#e8e2d8] z-40 overflow-y-auto animate-in slide-in-from-top duration-300 flex flex-col justify-between p-5 sm:p-6 text-[#1a1614]">
-          <div className="space-y-6">
+        <div className="lg:hidden fixed inset-0 z-50 bg-[#fdfcfb] overflow-y-auto animate-in fade-in duration-200 flex flex-col justify-between p-4 pb-8 sm:p-6 text-[#1a1614]">
+          <div className="space-y-5">
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-[#e8e2d8]">
+              <div className="flex items-center gap-2.5">
+                <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#9e7d47]">
+                  <Image src="/images/logo-bidan.png" alt="Boutique Bidan" fill className="object-cover" />
+                </div>
+                <span className="font-serif-luxury font-bold text-sm tracking-wider text-[#1a1614]">
+                  BOUTIQUE BIDAN
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-xl bg-[#f5f2ec] border border-[#e8e2d8] text-[#1a1614] cursor-pointer"
+                aria-label="Fermer le menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
             {/* Online Store Info Card inside menu */}
             <div className="p-4 rounded-2xl bg-white border border-[#e8e2d8] shadow-sm flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#faf5ee] border border-[#9e7d47]/20 flex items-center justify-center text-[#9e7d47]">
+              <div className="w-10 h-10 rounded-xl bg-[#faf5ee] border border-[#9e7d47]/20 flex items-center justify-center text-[#9e7d47] shrink-0">
                 <Truck className="w-5 h-5" />
               </div>
               <div>
@@ -282,6 +302,25 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
                 <span className="flex items-center gap-3">
                   <span className="text-base">📦</span>
                   <span>{lang === "ar" ? "تتبع طلبيتي الآن" : "Suivre ma commande"}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#9e7d47]/50 rtl:rotate-180" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setOnlyFavorites(!onlyFavorites);
+                  setMobileMenuOpen(false);
+                  const el = document.getElementById("catalog");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="w-full flex items-center justify-between p-3.5 rounded-2xl text-sm font-bold text-[#1a1614] hover:bg-[#faf5ee] transition-all cursor-pointer"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="text-base">❤️</span>
+                  <span>
+                    {lang === "ar" ? `المفضلة (${wishlistCount})` : `Mes Favoris (${wishlistCount})`}
+                  </span>
                 </span>
                 <ChevronRight className="w-4 h-4 text-[#9e7d47]/50 rtl:rotate-180" />
               </button>

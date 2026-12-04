@@ -131,19 +131,19 @@ export default function ProductCard({
         />
 
         {/* Floating Top Badges */}
-        <div className="absolute top-2.5 start-2.5 end-2.5 flex items-start justify-between gap-1.5 pointer-events-none z-10">
-          {/* Department / Category Tag with Reference Code */}
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#1a1614] border border-[#e2dcd3] backdrop-blur-md shadow-sm group-hover:border-[#9e7d47]/40 transition-colors duration-300">
-            <span>{catMeta.icon}</span>
-            <span>{lang === "ar" ? catMeta.ar : catMeta.fr}</span>
-            <span className="text-[#9e7d47] font-mono font-semibold ms-0.5">#{product.id}</span>
+        <div className="absolute top-2 start-2 end-2 sm:top-2.5 sm:start-2.5 sm:end-2.5 flex items-start justify-between gap-1 pointer-events-none z-10">
+          {/* Department / Category Tag with Reference Code (compact on narrow mobile cards) */}
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#1a1614] border border-[#e2dcd3] backdrop-blur-md shadow-sm group-hover:border-[#9e7d47]/40 transition-colors duration-300 max-w-[60%] truncate">
+            <span className="shrink-0">{catMeta.icon}</span>
+            <span className="hidden sm:inline truncate">{lang === "ar" ? catMeta.ar : catMeta.fr}</span>
+            <span className="text-[#9e7d47] font-mono font-semibold shrink-0">#{product.id}</span>
           </span>
 
           {/* Multi-angle counter + Wishlist Heart */}
-          <div className="flex items-center gap-1.5 pointer-events-auto">
+          <div className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto shrink-0">
             {allImages.length > 1 && (
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold bg-[#1a1614]/85 text-[#dfc89d] border border-[#dfc89d]/30 backdrop-blur-md shadow-sm pointer-events-none">
-                <Images className="w-3 h-3" />
+              <span className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-xl text-[9px] sm:text-[10px] font-bold bg-[#1a1614]/85 text-[#dfc89d] border border-[#dfc89d]/30 backdrop-blur-md shadow-sm pointer-events-none">
+                <Images className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 <span>
                   {safeIdx + 1}/{allImages.length}
                 </span>
@@ -189,9 +189,9 @@ export default function ProductCard({
           </>
         )}
 
-        {/* Quick View Floating Button */}
+        {/* Quick View Floating Button (desktop hover; mobile taps image directly) */}
         {onQuickView && (
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-black/15 backdrop-blur-[1px]">
+          <div className="hidden md:flex absolute inset-0 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-black/15 backdrop-blur-[1px]">
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -212,24 +212,24 @@ export default function ProductCard({
         )}
 
         {/* Bottom row: Stock pill + interactive angle dots */}
-        <div className="absolute bottom-2.5 start-2.5 end-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none">
+        <div className="absolute bottom-2 start-2 end-2 sm:bottom-2.5 sm:start-2.5 sm:end-2.5 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
           <div>
             {product.inStock ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-white/95 text-emerald-800 border border-emerald-200/80 shadow-sm backdrop-blur-md">
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wide bg-white/95 text-emerald-800 border border-emerald-200/80 shadow-sm backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{t.inStock}</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-white/95 text-rose-800 border border-rose-200/80 shadow-sm backdrop-blur-md">
-                <AlertCircle className="w-3 h-3 text-rose-600" />
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wide bg-white/95 text-rose-800 border border-rose-200/80 shadow-sm backdrop-blur-md">
+                <AlertCircle className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-rose-600" />
                 <span>{t.outOfStock}</span>
               </span>
             )}
           </div>
 
-          {/* Clickable angle dots */}
+          {/* Clickable angle dots (hidden on tiny 2-col mobile cards to prevent overlap) */}
           {allImages.length > 1 && (
-            <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 border border-[#e2dcd3] backdrop-blur-md shadow-sm pointer-events-auto">
+            <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 border border-[#e2dcd3] backdrop-blur-md shadow-sm pointer-events-auto">
               {allImages.slice(0, 6).map((_, dotIdx) => (
                 <button
                   key={dotIdx}
@@ -258,7 +258,7 @@ export default function ProductCard({
 
       {/* Content Section */}
       <div
-        className={`p-3.5 sm:p-4 flex-1 flex flex-col justify-between ${
+        className={`p-2.5 sm:p-4 flex-1 flex flex-col justify-between ${
           isEditorial ? "sm:col-span-6 sm:p-7" : ""
         }`}
       >
@@ -267,20 +267,20 @@ export default function ProductCard({
           className={onQuickView ? "cursor-pointer" : ""}
         >
           {/* Main Title */}
-          <h3 className="font-serif-luxury font-bold text-sm sm:text-base text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300 line-clamp-1">
+          <h3 className="font-serif-luxury font-bold text-xs sm:text-base text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300 line-clamp-1">
             {displayName}
           </h3>
 
           {/* Bilingual Subtitle */}
           {secondaryName && (
-            <p className="text-xs text-[#786e64] line-clamp-1 mt-0.5 font-light">
+            <p className="text-[11px] sm:text-xs text-[#786e64] line-clamp-1 mt-0.5 font-light">
               {secondaryName}
             </p>
           )}
 
           {/* Short Description */}
           {description && (
-            <p className="text-xs text-[#6b6259] line-clamp-2 mt-1.5 leading-relaxed font-light">
+            <p className="hidden sm:line-clamp-2 text-xs text-[#6b6259] mt-1.5 leading-relaxed font-light">
               {description}
             </p>
           )}
@@ -293,80 +293,80 @@ export default function ProductCard({
                 e.stopPropagation();
                 onQuickView(product);
               }}
-              className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#faf5ee] hover:bg-[#1a1614] text-[#8a6833] hover:text-[#dfc89d] border border-[#d6c4a8] text-[10px] font-bold transition-colors cursor-pointer"
+              className="mt-1.5 sm:mt-2 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-[#faf5ee] hover:bg-[#1a1614] text-[#8a6833] hover:text-[#dfc89d] border border-[#d6c4a8] text-[9px] sm:text-[10px] font-bold transition-colors cursor-pointer max-w-full"
             >
-              <Images className="w-3 h-3" />
-              <span>
+              <Images className="w-3 h-3 shrink-0" />
+              <span className="truncate">
                 {lang === "fr"
-                  ? `Voir toutes les ${allImages.length} photos`
-                  : `شوف جميع الصور (${allImages.length})`}
+                  ? `${allImages.length} photos`
+                  : `جميع الصور (${allImages.length})`}
               </span>
             </button>
           )}
         </div>
 
         {/* Pricing & CTA Section */}
-        <div className="mt-3.5 pt-3 border-t border-[#ebe5dc] space-y-2.5">
+        <div className="mt-2.5 sm:mt-3.5 pt-2 sm:pt-3 border-t border-[#ebe5dc] space-y-2 sm:space-y-2.5">
           {/* Price Bar */}
-          <div className="flex items-baseline justify-between">
+          <div className="flex items-baseline justify-between gap-1">
             <span className="text-[10px] uppercase tracking-wider text-[#786e64] font-medium">
               {lang === "fr" ? "Prix" : "السعر"}
             </span>
             <div className="flex items-baseline transform group-hover:scale-105 origin-left rtl:origin-right transition-transform duration-300">
-              <span className="text-xl sm:text-2xl font-bold font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300">
+              <span className="text-base sm:text-2xl font-bold font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300">
                 {product.price}
               </span>
-              <span className="text-xs font-bold text-[#9e7d47] ms-1">
+              <span className="text-[11px] sm:text-xs font-bold text-[#9e7d47] ms-1">
                 {t.dh}
               </span>
             </div>
           </div>
 
-          {/* Action Buttons */}
+          {/* Action Buttons (mobile-first full-width primary CTA + 2 compact secondary buttons) */}
           {product.inStock ? (
             <div className="space-y-1.5 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onReserve(product)}
+                className="w-full group/cmd flex items-center justify-center gap-1.5 px-2.5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold sm:uppercase sm:tracking-wider bg-[#1a1614] hover:bg-[#9e7d47] text-white shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
+                title={lang === "fr" ? "Commander maintenant (COD)" : "اطلبي الآن"}
+              >
+                <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>{lang === "fr" ? "Commander" : "اطلبي الآن 🚚"}</span>
+              </button>
+
               <div className="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onClick={() => addToCart(product, 1)}
-                  className="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold bg-[#faf5ee] hover:bg-[#f0e6d6] text-[#8a6833] border border-[#d6c4a8] transition-all cursor-pointer active:scale-95"
+                  className="flex items-center justify-center gap-1 px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-bold bg-[#faf5ee] hover:bg-[#f0e6d6] text-[#8a6833] border border-[#d6c4a8] transition-all cursor-pointer active:scale-95"
                   title={lang === "fr" ? "Ajouter au panier" : "أضف للسلة"}
                 >
-                  <Plus className="w-3.5 h-3.5 shrink-0" />
+                  <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                   <span className="truncate">{lang === "fr" ? "Panier" : "للسلة"}</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onReserve(product)}
-                  className="group/cmd flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#1a1614] hover:bg-[#9e7d47] text-white shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
-                  title={lang === "fr" ? "Commander maintenant (COD)" : "اطلبي الآن"}
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/wa flex items-center justify-center gap-1 px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
+                  title="Commander sur WhatsApp"
                 >
-                  <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span className="truncate">{lang === "fr" ? "Commander" : "اطلبي 🚚"}</span>
-                </button>
+                  <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white flex-shrink-0" />
+                  <span className="truncate">WhatsApp</span>
+                </a>
               </div>
-
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full group/wa flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
-                title="Commander sur WhatsApp"
-              >
-                <MessageCircle className="w-3.5 h-3.5 fill-white flex-shrink-0" />
-                <span>WhatsApp</span>
-              </a>
             </div>
           ) : (
             <div className="space-y-1.5 pt-0.5">
               <button
                 type="button"
                 onClick={() => onQuickView?.(product)}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition-all cursor-pointer active:scale-95"
+                className="w-full flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition-all cursor-pointer active:scale-95 text-center leading-tight"
               >
-                <BellRing className="w-3.5 h-3.5" />
-                <span>{lang === "fr" ? "Prévenez-moi du retour" : "خبّرني منين يرجع 🔔"}</span>
+                <BellRing className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === "fr" ? "Prévenez-moi" : "خبّرني منين يرجع 🔔"}</span>
               </button>
             </div>
           )}

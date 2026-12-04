@@ -103,11 +103,11 @@ export default function QuickViewModal({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto animate-in fade-in duration-200 text-[#1a1614]"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto animate-in fade-in duration-200 text-[#1a1614]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-white border border-[#e8e2d8] rounded-[28px] overflow-hidden shadow-[0_25px_70px_rgba(26,22,20,0.22)] my-auto max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-5xl bg-white border border-[#e8e2d8] rounded-t-[24px] sm:rounded-[28px] overflow-hidden shadow-[0_25px_70px_rgba(26,22,20,0.22)] sm:my-auto max-h-[95dvh] sm:max-h-[92dvh] flex flex-col"
       >
         {/* Close button */}
         <button
@@ -144,7 +144,7 @@ export default function QuickViewModal({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 max-h-[62vh] overflow-y-auto pe-1">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3 max-h-[50dvh] sm:max-h-[62vh] overflow-y-auto pe-1">
                   {images.map((imgUrl, idx) => (
                     <button
                       key={`${imgUrl.slice(0, 30)}-${idx}`}
@@ -176,7 +176,7 @@ export default function QuickViewModal({
             ) : (
               /* MODE A: HERO CAROUSEL + WRAPPING ALL-THUMBNAILS GRID */
               <>
-                <div className="relative aspect-[4/3.6] sm:min-h-[380px] w-full overflow-hidden flex items-center justify-center group">
+                <div className="relative aspect-square sm:aspect-[4/3.6] min-h-[250px] sm:min-h-[380px] w-full overflow-hidden flex items-center justify-center group">
                   <div
                     onClick={() => setIsZoomed((z) => !z)}
                     className="relative w-full h-full cursor-zoom-in"
@@ -334,7 +334,7 @@ export default function QuickViewModal({
           </div>
 
           {/* Product Details Column (5 cols on desktop) */}
-          <div className="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between space-y-5 bg-white">
+          <div className="md:col-span-5 p-4 pb-7 sm:p-7 flex flex-col justify-between space-y-4 sm:space-y-5 bg-white">
             <div className="space-y-4">
               <div className="pe-8">
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -482,14 +482,14 @@ export default function QuickViewModal({
                           setAlertSending(false);
                         }
                       }}
-                      className="flex gap-2"
+                      className="flex flex-col sm:flex-row gap-2"
                     >
                       <input
                         type="tel"
                         value={alertPhone}
                         onChange={(e) => setAlertPhone(e.target.value)}
                         placeholder="06 XX XX XX XX"
-                        className="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
+                        className="flex-1 min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-amber-300 bg-white text-xs text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
                       />
                       <button
                         type="submit"

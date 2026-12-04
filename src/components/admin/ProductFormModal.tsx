@@ -412,23 +412,24 @@ export default function ProductFormModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md" dir="rtl">
-      <div className="relative w-full max-w-2xl bg-[#17120e] border-t sm:border border-[#d4af37]/40 rounded-t-[32px] sm:rounded-[32px] shadow-[0_0_50px_rgba(212,175,55,0.25)] overflow-hidden text-[#f6f3ee] max-h-[94vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#17120e] border-t sm:border border-[#d4af37]/40 rounded-t-[28px] sm:rounded-[32px] shadow-[0_0_50px_rgba(212,175,55,0.25)] overflow-hidden text-[#f6f3ee] max-h-[95dvh] flex flex-col">
         {/* Modal Header */}
-        <div className="bg-[#120e0b] text-[#f6f3ee] px-5 py-4 flex items-center justify-between border-b border-[#d4af37]/25">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#d4af37]" />
-            <h3 className="font-bold text-base sm:text-lg font-serif-luxury text-[#fbf8f3] tracking-wide">
+        <div className="bg-[#120e0b] text-[#f6f3ee] px-3.5 sm:px-5 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af37]/25">
+          <div className="flex items-center gap-2 min-w-0">
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#d4af37] shrink-0" />
+            <h3 className="font-bold text-sm sm:text-lg font-serif-luxury text-[#fbf8f3] tracking-wide truncate">
               {isEditing ? "تعديل معلومات وتصاور السلعة" : "إضافة سلعة جديدة"}
             </h3>
           </div>
 
+          <div className="flex items-center gap-2 ms-auto">
           {/* Mode Switcher Tabs */}
           {!isEditing && (
-            <div className="flex items-center gap-1 bg-[#1c1510] p-1 rounded-full border border-[#d4af37]/30">
+            <div className="flex items-center gap-1 bg-[#1c1510] p-1 rounded-full border border-[#d4af37]/30 shrink-0">
               <button
                 type="button"
                 onClick={() => setFormMode("express")}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                   formMode === "express"
                     ? "bg-gold-metallic text-[#0d0a08] shadow-sm"
                     : "text-[#c5a880] hover:text-white"
@@ -440,7 +441,7 @@ export default function ProductFormModal({
               <button
                 type="button"
                 onClick={() => setFormMode("detailed")}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
                   formMode === "detailed"
                     ? "bg-gold-metallic text-[#0d0a08] shadow-sm"
                     : "text-[#c5a880] hover:text-white"
@@ -453,11 +454,12 @@ export default function ProductFormModal({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#c5a880] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-[#c5a880] hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             title="إغلاق"
           >
             <X className="w-5 h-5" />
           </button>
+          </div>
         </div>
 
         {/* Modal Content Form */}
@@ -812,7 +814,7 @@ export default function ProductFormModal({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="مثال: 280"
-                className="flex-1 px-4 py-3 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xl font-bold font-serif-luxury text-gold-gradient placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
+                className="flex-1 min-w-0 px-3 sm:px-4 py-3 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xl font-bold font-serif-luxury text-gold-gradient placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
               <span className="text-sm font-bold text-[#d4af37] px-3 py-2 bg-[#1c1510] rounded-xl border border-[#d4af37]/30">
                 درهم

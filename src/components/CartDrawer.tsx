@@ -184,10 +184,10 @@ export default function CartDrawer({ lang }: CartDrawerProps) {
       <aside
         onClick={(e) => e.stopPropagation()}
         dir={lang === "ar" ? "rtl" : "ltr"}
-        className="w-full max-w-md bg-white text-[#1a1614] h-full shadow-2xl border-s border-[#e8e2d8] flex flex-col"
+        className="w-full max-w-md bg-white text-[#1a1614] h-[100dvh] sm:h-full shadow-2xl border-s border-[#e8e2d8] flex flex-col"
       >
         {/* Drawer Header */}
-        <div className="px-5 py-4 bg-[#faf8f5] border-b border-[#e8e2d8] flex items-center justify-between">
+        <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#faf8f5] border-b border-[#e8e2d8] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-full bg-[#1a1614] text-[#d4af37] flex items-center justify-center">
               <ShoppingBag className="w-4 h-4" />
@@ -237,7 +237,7 @@ export default function CartDrawer({ lang }: CartDrawerProps) {
         )}
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        <div className="flex-1 overflow-y-auto p-4 pb-8 sm:p-5 space-y-4 sm:space-y-5">
           {submittedSummary ? (
             <div className="py-8 text-center space-y-5">
               <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600">
@@ -385,7 +385,7 @@ export default function CartDrawer({ lang }: CartDrawerProps) {
                     onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                     placeholder="BIDAN30"
                     dir="ltr"
-                    className="flex-1 px-3 py-2 rounded-xl border border-[#e2dcd3] bg-white text-xs font-mono uppercase text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#e2dcd3] bg-white text-xs font-mono uppercase text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
                   />
                   <button
                     type="button"

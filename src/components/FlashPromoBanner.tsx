@@ -55,16 +55,16 @@ export default function FlashPromoBanner({ lang }: FlashPromoBannerProps) {
     <div className="mb-5 rounded-2xl bg-gradient-to-r from-[#17120e] via-[#261b12] to-[#17120e] border border-[#d4af37]/45 p-3.5 sm:p-4 text-[#fbf8f3] shadow-lg relative overflow-hidden">
       <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Left: Offer Title & Discount Badge */}
-        <div className="flex items-center gap-3 text-center sm:text-start">
+        <div className="flex items-center gap-2.5 sm:gap-3 text-start w-full sm:w-auto min-w-0">
           <div className="w-10 h-10 rounded-xl bg-gold-metallic text-[#120d0a] font-black text-xs flex items-center justify-center shrink-0 shadow-md">
             {badgeText}
           </div>
-          <div>
-            <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[10px] uppercase tracking-widest text-[#d4af37] font-bold">
-              <Flame className="w-3.5 h-3.5 text-amber-400" />
-              <span>{lang === "fr" ? "Offre Flash Exclusive" : "عرض فلاش حصري"}</span>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#d4af37] font-bold">
+              <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="truncate">{lang === "fr" ? "Offre Flash Exclusive" : "عرض فلاش حصري"}</span>
             </div>
-            <p className="text-xs sm:text-sm font-serif-luxury font-bold text-white mt-0.5">
+            <p className="text-xs sm:text-sm font-serif-luxury font-bold text-white mt-0.5 break-words">
               {title}
               {promo.minOrder ? (
                 <span className="text-[11px] font-sans font-normal text-[#dfc89d] ms-2">

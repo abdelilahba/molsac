@@ -142,10 +142,10 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg bg-white border border-[#e8e2d8] rounded-[32px] shadow-2xl overflow-hidden text-[#1a1614] max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm">
+      <div className="relative w-full max-w-lg bg-white border border-[#e8e2d8] rounded-t-[28px] sm:rounded-[32px] shadow-2xl overflow-hidden text-[#1a1614] max-h-[94dvh] flex flex-col">
         {/* Modal Header */}
-        <div className="bg-[#faf8f5] text-[#1a1614] p-5 sm:p-6 flex items-center justify-between border-b border-[#e8e2d8]">
+        <div className="bg-[#faf8f5] text-[#1a1614] p-4 sm:p-6 flex items-center justify-between border-b border-[#e8e2d8]">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-full bg-[#9e7d47]/10 flex items-center justify-center text-[#9e7d47]">
               <ShoppingBag className="w-4 h-4" />
@@ -168,7 +168,7 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-7 overflow-y-auto flex-1 space-y-5">
+        <div className="p-4 pb-8 sm:p-7 overflow-y-auto flex-1 space-y-4 sm:space-y-5">
           {isSuccess ? (
             <div className="text-center py-4 space-y-6">
               <div className="w-20 h-20 rounded-full bg-emerald-50 border-2 border-emerald-500 text-emerald-600 flex items-center justify-center mx-auto shadow-md">
@@ -363,7 +363,7 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                       onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                       placeholder="BIDAN30"
                       dir="ltr"
-                      className="flex-1 px-3 py-2 rounded-xl border border-[#e2dcd3] bg-white text-xs font-mono uppercase text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
+                      className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#e2dcd3] bg-white text-xs font-mono uppercase text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
                     />
                     <button
                       type="button"

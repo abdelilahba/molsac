@@ -119,15 +119,15 @@ export default function OrderTrackingModal({ lang }: OrderTrackingModalProps) {
   return (
     <div
       onClick={closeTrackingModal}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto animate-in fade-in duration-200"
     >
       <div
         onClick={(e) => e.stopPropagation()}
         dir={lang === "ar" ? "rtl" : "ltr"}
-        className="w-full max-w-2xl bg-white text-[#1a1614] rounded-[28px] border border-[#e8e2d8] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="w-full max-w-2xl bg-white text-[#1a1614] rounded-t-[24px] sm:rounded-[28px] border border-[#e8e2d8] shadow-2xl overflow-hidden sm:my-auto max-h-[94dvh] flex flex-col"
       >
         {/* Modal Header */}
-        <div className="px-6 py-5 bg-[#14100d] text-[#fbf8f3] flex items-center justify-between border-b border-[#d4af37]/30">
+        <div className="px-4 py-4 sm:px-6 sm:py-5 bg-[#14100d] text-[#fbf8f3] flex items-center justify-between border-b border-[#d4af37]/30">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center">
               <PackageSearch className="w-5 h-5" />
@@ -153,7 +153,7 @@ export default function OrderTrackingModal({ lang }: OrderTrackingModalProps) {
         </div>
 
         {/* Search Input */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-4 pb-8 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 flex-1">
           <form
             onSubmit={(e) => {
               e.preventDefault();

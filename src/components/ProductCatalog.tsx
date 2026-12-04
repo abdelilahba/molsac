@@ -165,7 +165,7 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
   };
 
   return (
-    <section id="catalog" className="pt-4 sm:pt-6 pb-16 bg-[#faf8f5] text-[#1a1614] px-4 relative border-b border-[#e8e2d8]">
+    <section id="catalog" className="pt-4 sm:pt-6 pb-16 bg-[#faf8f5] text-[#1a1614] px-3 sm:px-4 relative border-b border-[#e8e2d8] overflow-x-clip">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Quick Top Bar right under Header */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pb-3 mb-4 border-b border-[#e8e2d8]">
@@ -283,7 +283,7 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
         {/* Filters & Search Toolbar */}
         <div className="space-y-4 mb-8 sm:mb-10">
           {/* Category Tabs */}
-          <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto pb-2 -mx-3 px-3 sm:mx-0 sm:px-0 scrollbar-none">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat.key;
               const label = lang === "ar" ? cat.labelAr : cat.labelFr;
@@ -338,26 +338,26 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
               )}
             </div>
 
-            {/* Sort Selector */}
-            <div className="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
-              <div className="relative flex-1 md:flex-none">
+            {/* Sort Selector & Quick Filters */}
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-between md:justify-end">
+              <div className="relative flex-1 min-w-[140px] sm:flex-none">
                 <select
                   value={sortBy}
                   onChange={(e: any) => setSortBy(e.target.value)}
-                  className="w-full md:w-auto appearance-none bg-white border border-[#e2dcd3] rounded-2xl ps-4 pe-9 py-3 text-xs font-semibold text-[#1a1614] shadow-sm focus:outline-none focus:border-[#1a1614] cursor-pointer"
+                  className="w-full md:w-auto appearance-none bg-white border border-[#e2dcd3] rounded-2xl ps-3.5 sm:ps-4 pe-8 sm:pe-9 py-2.5 sm:py-3 text-xs font-semibold text-[#1a1614] shadow-sm focus:outline-none focus:border-[#1a1614] cursor-pointer"
                 >
                   <option value="newest">🕒 {t.sortNewest || "Nouveautés"}</option>
                   <option value="priceAsc">📈 {t.sortPriceAsc || "Prix : Moins cher"}</option>
                   <option value="priceDesc">📉 {t.sortPriceDesc || "Prix : Plus cher"}</option>
                 </select>
-                <ArrowUpDown className="w-3.5 h-3.5 text-[#9e7d47] absolute end-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ArrowUpDown className="w-3.5 h-3.5 text-[#9e7d47] absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
 
               {/* Quick E-Commerce Pills: Favorites & In Stock Only */}
               <button
                 type="button"
                 onClick={() => setOnlyFavorites(!onlyFavorites)}
-                className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
+                className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
                   onlyFavorites
                     ? "bg-rose-50 text-rose-700 border-rose-300 shadow-sm"
                     : "bg-white text-[#5c554b] border-[#e2dcd3] hover:border-rose-300"
@@ -371,14 +371,14 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
               <button
                 type="button"
                 onClick={() => setOnlyInStock(!onlyInStock)}
-                className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
+                className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
                   onlyInStock
                     ? "bg-emerald-50 text-emerald-800 border-emerald-300 shadow-sm"
                     : "bg-white text-[#5c554b] border-[#e2dcd3] hover:border-emerald-300"
                 }`}
               >
                 <CheckCircle2 className={`w-3.5 h-3.5 ${onlyInStock ? "text-emerald-600" : "text-[#9e7d47]"}`} />
-                <span className="hidden sm:inline">{lang === "fr" ? "En stock" : "متوفر"}</span>
+                <span>{lang === "fr" ? "En stock" : "متوفر"}</span>
               </button>
 
               {/* Layout Switcher (Grid vs Editorial) */}
@@ -466,8 +466,8 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
               key={`${selectedCategory}-${sortBy}`}
               className={
                 layoutMode === "editorial"
-                  ? "grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 animate-fade-in-up"
-                  : "grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6 animate-fade-in-up"
+                  ? "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 animate-fade-in-up"
+                  : "grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-6 animate-fade-in-up"
               }
             >
               {filteredProducts.slice(0, visibleCount).map((product, idx) => (

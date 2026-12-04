@@ -1540,7 +1540,7 @@ export default function AdminPage() {
                     >
                       {/* Card Header */}
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
                           <span
                             className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 ${
                               !promo.isActive
@@ -1697,8 +1697,8 @@ export default function AdminPage() {
                         />
                       </div>
 
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h4 className="font-bold text-sm text-[#fbf8f3] font-serif-luxury">
                             {alert.product?.nameAr || alert.product?.name || "سلعة بوتيك بيدان"}
                           </h4>
@@ -1774,73 +1774,73 @@ export default function AdminPage() {
       </button>
 
       {/* Fixed iPhone Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#120e0b]/95 backdrop-blur-xl border-t border-[#d4af37]/25 px-4 py-2 flex items-center justify-around shadow-2xl">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#120e0b]/95 backdrop-blur-xl border-t border-[#d4af37]/25 px-1 sm:px-4 py-1.5 sm:py-2 flex items-center justify-around shadow-2xl">
         <button
           onClick={() => setActiveTab("dashboard")}
-          className={`flex flex-col items-center gap-1 py-1.5 px-4 rounded-xl transition-all cursor-pointer ${
+          className={`flex-1 flex flex-col items-center gap-0.5 sm:gap-1 py-1.5 px-1 sm:px-4 rounded-xl transition-all cursor-pointer min-w-0 ${
             activeTab === "dashboard" ? "text-[#d4af37]" : "text-[#e8e0d5]/50"
           }`}
         >
           <LayoutDashboard className="w-5 h-5" />
-          <span className="text-[10px] font-bold tracking-wider">نظرة عامة</span>
+          <span className="text-[10px] font-bold tracking-tight sm:tracking-wider truncate">نظرة عامة</span>
         </button>
 
         <button
           onClick={() => setActiveTab("products")}
-          className={`flex flex-col items-center gap-1 py-1.5 px-4 rounded-xl transition-all cursor-pointer ${
+          className={`flex-1 flex flex-col items-center gap-0.5 sm:gap-1 py-1.5 px-1 sm:px-4 rounded-xl transition-all cursor-pointer min-w-0 ${
             activeTab === "products" ? "text-[#d4af37]" : "text-[#e8e0d5]/50"
           }`}
         >
           <ShoppingBag className="w-5 h-5" />
-          <span className="text-[10px] font-bold tracking-wider">السلعة</span>
+          <span className="text-[10px] font-bold tracking-tight sm:tracking-wider truncate">السلعة</span>
         </button>
 
         <button
           onClick={() => setActiveTab("orders")}
-          className={`flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all relative cursor-pointer ${
+          className={`flex-1 flex flex-col items-center gap-0.5 sm:gap-1 py-1.5 px-1 sm:px-3 rounded-xl transition-all relative cursor-pointer min-w-0 ${
             activeTab === "orders" ? "text-[#d4af37]" : "text-[#e8e0d5]/50"
           }`}
         >
           {orderSummary.PENDING > 0 && (
-            <span className="absolute -top-1 right-1 bg-amber-400 text-black text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-black">
+            <span className="absolute top-0.5 end-2 sm:end-3 bg-amber-400 text-black text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-black">
               {orderSummary.PENDING}
             </span>
           )}
           <ClipboardList className="w-5 h-5" />
-          <span className="text-[10px] font-bold tracking-wider">الطلبيات</span>
+          <span className="text-[10px] font-bold tracking-tight sm:tracking-wider truncate">الطلبيات</span>
         </button>
 
         <button
           onClick={() => setActiveTab("promos")}
-          className={`flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all cursor-pointer ${
+          className={`flex-1 flex flex-col items-center gap-0.5 sm:gap-1 py-1.5 px-1 sm:px-3 rounded-xl transition-all cursor-pointer min-w-0 ${
             activeTab === "promos" ? "text-[#d4af37]" : "text-[#e8e0d5]/50"
           }`}
         >
           <Flame className="w-5 h-5" />
-          <span className="text-[10px] font-bold tracking-wider">عروض 🔥</span>
+          <span className="text-[10px] font-bold tracking-tight sm:tracking-wider truncate">عروض 🔥</span>
         </button>
 
         <button
           onClick={() => setActiveTab("alerts")}
-          className={`flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all relative cursor-pointer ${
+          className={`flex-1 flex flex-col items-center gap-0.5 sm:gap-1 py-1.5 px-1 sm:px-3 rounded-xl transition-all relative cursor-pointer min-w-0 ${
             activeTab === "alerts" ? "text-[#d4af37]" : "text-[#e8e0d5]/50"
           }`}
         >
           {stockAlerts.filter((a) => !a.notified).length > 0 && (
-            <span className="absolute -top-1 right-1 bg-amber-400 text-black text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-black">
+            <span className="absolute top-0.5 end-2 sm:end-3 bg-amber-400 text-black text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-black">
               {stockAlerts.filter((a) => !a.notified).length}
             </span>
           )}
           <Bell className="w-5 h-5" />
-          <span className="text-[10px] font-bold tracking-wider">تنبيهات 🔔</span>
+          <span className="text-[10px] font-bold tracking-tight sm:tracking-wider truncate">تنبيهات 🔔</span>
         </button>
       </nav>
 
       {/* Toast Notification */}
       {adminToast && (
-        <div className="fixed bottom-20 sm:bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-700 text-white font-bold text-xs shadow-2xl flex items-center gap-2 border border-emerald-400 animate-in fade-in slide-in-from-bottom-3 duration-200">
-          <Check className="w-4 h-4 text-white" />
-          <span>{adminToast}</span>
+        <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] px-4 sm:px-5 py-3 rounded-2xl bg-emerald-700 text-white font-bold text-xs shadow-2xl flex items-center gap-2 border border-emerald-400 animate-in fade-in slide-in-from-bottom-3 duration-200">
+          <Check className="w-4 h-4 text-white shrink-0" />
+          <span className="truncate sm:whitespace-normal">{adminToast}</span>
         </div>
       )}
 
@@ -1850,7 +1850,7 @@ export default function AdminPage() {
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200"
           dir="rtl"
         >
-          <div className="bg-[#17120e] border border-[#d4af37]/40 w-full sm:max-w-xl max-h-[90vh] overflow-y-auto rounded-t-[32px] sm:rounded-[32px] shadow-[0_0_50px_rgba(0,0,0,0.9)] p-5 sm:p-6 space-y-5 text-[#f6f3ee]">
+          <div className="bg-[#17120e] border border-[#d4af37]/40 w-full sm:max-w-xl max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[32px] shadow-[0_0_50px_rgba(0,0,0,0.9)] p-4 pb-8 sm:p-6 space-y-5 text-[#f6f3ee]">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-[#d4af37]/20">
               <div className="flex items-center gap-2.5">
