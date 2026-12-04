@@ -1,15 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { verifyToken, TokenPayload } from "@/lib/auth";
+import { getRequestAdmin } from "@/lib/auth";
 
 // GET /api/stock-alerts (Protected - Admin)
 export async function GET(req: NextRequest) {
   try {
-    const token = req.cookies.get("molsac_token")?.value;
-    const authHeader = req.headers.get("authorization")?.replace("Bearer ", "");
-    const activeToken = token || authHeader;
-
-    if (!activeToken || !verifyToken<TokenPayload>(activeToken)) {
+    if (!getRequestAdmin(req)) {
       return NextResponse.json(
         { success: false, error: "Non autorisé." },
         { status: 401 }

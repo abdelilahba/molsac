@@ -33,11 +33,11 @@ export function parseProductImages(imagesInput: any): string[] {
  */
 export function getProductImage(imagesInput: any): string {
   const list = parseProductImages(imagesInput);
-  return list.length > 0 ? list[0] : "/images/logo.png";
+  return list.length > 0 ? list[0] : "/images/logo-bidan.png";
 }
 
 export function getAllProductImages(imagesInput: any): string[] {
   const list = parseProductImages(imagesInput);
-  return list.length > 0 ? list : ["/images/logo.png"];
+  return list.length > 0 ? list : ["/images/logo-bidan.png"];
 }
 

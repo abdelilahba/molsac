@@ -1,13 +1,33 @@
+import type { NextRequest } from "next/server";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 
-const JWT_SECRET = process.env.JWT_SECRET || "molsac-secret-key-2026";
+const JWT_SECRET = process.env.JWT_SECRET || "boutique-bidan-secret-key-2026";
+export const ADMIN_COOKIE_NAME = "bidan_token";
 
 export interface TokenPayload {
   id: number;
   username: string;
   role?: string;
   [key: string]: any;
+}
+
+/**
+ * Extract JWT token from request cookie or Bearer header
+ */
+export function getRequestToken(req: NextRequest): string | undefined {
+  const cookieToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
+  const authHeader = req.headers.get("authorization")?.replace("Bearer ", "");
+  return cookieToken || authHeader || undefined;
+}
+
+/**
+ * Verify admin authentication from incoming NextRequest
+ */
+export function getRequestAdmin(req: NextRequest): TokenPayload | null {
+  const token = getRequestToken(req);
+  if (!token) return null;
+  return verifyToken<TokenPayload>(token);
 }
 
 /**

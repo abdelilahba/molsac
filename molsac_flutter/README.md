@@ -1,6 +1,6 @@
-# 📱 Application Mobile Mol Sac (مول الصاك) - Flutter
+# 📱 Application Mobile Boutique Bidan (بوتيك بيدان) - Flutter
 
-Application mobile officielle de **Mol Sac (مول الصاك)** — Maroquinerie de luxe & accessoires à **Tétouan, Maroc** (قيسارية الحمامة، محل رقم 6).
+Application mobile officielle de **Boutique Bidan (بوتيك بيدان)** — Boutique 100% en ligne de maroquinerie de luxe & accessoires au **Maroc** (stock virtuel & livraison nationale).
 
 ---
 
@@ -23,12 +23,11 @@ Application mobile officielle de **Mol Sac (مول الصاك)** — Maroquineri
    - **Formulaire de commande dans l'app** : Nom complet, numéro marocain (06/07...), ville & adresse de livraison, paiement à la livraison (Cash on Delivery).
    - Envoi direct vers l'API Next.js `/api/orders` visible dans l'espace Admin.
 
-4. **Localisation GPS & Boutique Physique** :
-   - Adresse physique : Kissaria Al Hamama, Magasin N°6, Tétouan.
-   - Coordonnées GPS exactes : `35.569764597671984, -5.385411343500036`.
-   - Bouton direct **Google Maps** (calcul d'itinéraire).
-   - Bouton direct **Waze**.
-   - Appel direct (`0712-128124`) et lien Instagram (`@mol_sac44`).
+4. **Livraison Maroc & Contact Direct** :
+   - Boutique 100% en ligne (stock virtuel géré depuis l'interface Admin).
+   - Livraison partout au Maroc (24h-48h, Paiement à la livraison COD).
+   - Bouton direct **WhatsApp**.
+   - Appel direct (`0712-128124`) et lien Instagram (`@boutique.bidan`).
 
 ---
 

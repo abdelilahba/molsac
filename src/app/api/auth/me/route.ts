@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { verifyToken, TokenPayload } from "@/lib/auth";
+import { ADMIN_COOKIE_NAME, verifyToken, TokenPayload } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
   try {
-    const token = req.cookies.get("molsac_token")?.value;
+    const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
 
     if (!token) {
       return NextResponse.json(

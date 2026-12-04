@@ -1,27 +1,20 @@
 class AppStrings {
   // Store Branding
-  static const String appName = 'Mol Sac';
-  static const String appNameAr = 'مول الصاك';
-  static const String storeTagline = 'Maroquinerie & Accessoires de Luxe';
-  static const String storeTaglineAr = 'الحقائب والأكسسوارات الفاخرة بتطوان';
+  static const String appName = 'Boutique Bidan';
+  static const String appNameAr = 'بوتيك بيدان';
+  static const String storeTagline = 'Maroquinerie & Luxe En Ligne';
+  static const String storeTaglineAr = 'الحقائب والأكسسوارات الفاخرة • متجر إلكتروني';
 
   // Contact & Social
   static const String storePhone = '0712-128124';
   static const String storePhoneRaw = '+212712128124';
   static const String whatsappNumber = '212712128124';
-  static const String instagramHandle = '@mol_sac44';
-  static const String instagramUrl = 'https://instagram.com/mol_sac44';
+  static const String instagramHandle = '@boutique.bidan';
+  static const String instagramUrl = 'https://instagram.com/boutique.bidan';
 
-  // Store Address & Coordinates (Exact GPS)
-  static const String storeAddress = 'Kissaria Al Hamama, Magasin N°6, Tétouan, Maroc';
-  static const String storeAddressAr = 'قيسارية الحمامة، محل رقم 6، تطوان، المغرب';
-  static const double storeLatitude = 35.569764597671984;
-  static const double storeLongitude = -5.385411343500036;
-
-  static const String googleMapsDirectionsUrl =
-      'https://www.google.com/maps/dir/?api=1&destination=35.569764597671984,-5.385411343500036';
-  static const String wazeUrl =
-      'https://waze.com/ul?ll=35.569764597671984,-5.385411343500036&navigate=yes';
+  // Store Mode (100% Online / Virtual Stock)
+  static const String storeMode = 'Boutique 100% En Ligne • Livraison Maroc';
+  static const String storeModeAr = 'متجر إلكتروني 100% • توصيل لجميع مدن المغرب';
 
   // API Configuration
   // Default to localhost for web/iOS emulator; 10.0.2.2 for Android emulator

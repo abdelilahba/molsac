@@ -2,34 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { X, CheckCircle, MessageCircle, ShoppingBag, Loader2, Phone, Sparkles, Truck, MapPin } from "lucide-react";
+import { X, CheckCircle, MessageCircle, ShoppingBag, Loader2, Phone, Truck, Tag, PackageSearch } from "lucide-react";
 import { Product } from "@/types";
 import { Language, translations } from "@/lib/translations";
 import { getProductImage } from "@/lib/images";
-
-const MOROCCAN_CITIES = [
-  "Tétouan (تطوان)",
-  "Tanger (طنجة)",
-  "Casablanca (الدار البيضاء)",
-  "Rabat (الرباط)",
-  "Fès (فاس)",
-  "Marrakech (مراكش)",
-  "Agadir (أكادير)",
-  "Oujda (وجدة)",
-  "Meknès (مكناس)",
-  "Kénitra (القنيطرة)",
-  "Salé (سلا)",
-  "Nador (الناظور)",
-  "Al Hoceima (الحسيمة)",
-  "Larache (العرائش)",
-  "Martil (مرتيل)",
-  "M'diq (المضيق)",
-  "Fnideq (الفنيدق)",
-  "Mohammedia (المحمدية)",
-  "El Jadida (الجديدة)",
-  "Béni Mellal (بني ملال)",
-  "Autre ville (مدينة أخرى)",
-];
+import { MOROCCAN_CITIES } from "@/lib/cities";
+import { useStore } from "@/context/StoreContext";
 
 interface OrderModalProps {
   product: Product | null;
@@ -39,12 +17,16 @@ interface OrderModalProps {
 }
 
 export default function OrderModal({ product, isOpen, onClose, lang }: OrderModalProps) {
+  const { validatePromoCode, openTrackingModal } = useStore();
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
-  const [city, setCity] = useState("Tétouan (تطوان)");
+  const [city, setCity] = useState(MOROCCAN_CITIES[0]);
   const [address, setAddress] = useState("");
-  const [deliveryType, setDeliveryType] = useState<"delivery" | "pickup">("delivery");
   const [notes, setNotes] = useState("");
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const [promoMsg, setPromoMsg] = useState<string | null>(null);
+  const [discountAmount, setDiscountAmount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -54,6 +36,24 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
   const t = translations[lang];
   const productName = lang === "ar" && product.nameAr ? product.nameAr : product.name;
   const imageUrl = getProductImage(product.images);
+  const finalPrice = Math.max(0, product.price - discountAmount);
+
+  const handleApplyPromo = () => {
+    const res = validatePromoCode(promoCode, product.price);
+    if (res.valid && res.promo?.code) {
+      setAppliedPromo(res.promo.code);
+      setDiscountAmount(res.discountAmount);
+      setPromoMsg(
+        lang === "fr"
+          ? `Code ${res.promo.code} appliqué (-${res.discountAmount} DH)`
+          : `تم تطبيق الكود ${res.promo.code} (-${res.discountAmount} درهم)`
+      );
+    } else {
+      setAppliedPromo(null);
+      setDiscountAmount(0);
+      setPromoMsg(lang === "ar" ? res.errorAr || null : res.errorFr || null);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,10 +69,9 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
     }
 
     const fullNotes = [
-      deliveryType === "delivery"
-        ? `🚚 Livraison COD - Ville: ${city}`
-        : `🏬 Retrait Boutique (Kissaria Al Hamama N°6, Tétouan)`,
+      `🚚 Livraison COD - Ville: ${city}`,
       address.trim() ? `Adresse: ${address.trim()}` : null,
+      appliedPromo && discountAmount > 0 ? `Promo: ${appliedPromo} (-${discountAmount} DH)` : null,
       notes.trim() ? `Note: ${notes.trim()}` : null,
     ]
       .filter(Boolean)
@@ -117,26 +116,25 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
     setCustomerPhone("");
     setAddress("");
     setNotes("");
-    setDeliveryType("delivery");
+    setPromoCode("");
+    setAppliedPromo(null);
+    setPromoMsg(null);
+    setDiscountAmount(0);
     onClose();
   };
 
   const getWhatsAppConfirmationUrl = () => {
-    const destination =
-      deliveryType === "delivery"
-        ? `Livraison à domicile à ${city} (${address || "Adresse confirmée"})`
-        : `Retrait au magasin (Kissaria Al Hamama N°6, Tétouan)`;
-    const destinationAr =
-      deliveryType === "delivery"
-        ? `توصيل لباب الدار بـ ${city} (${address || "العنوان"})`
-        : `استلام من المحل (قيسارية الحمامة رقم 6، تطوان)`;
+    const destination = `Livraison à domicile à ${city} (${address || "Adresse confirmée"})`;
+    const destinationAr = `توصيل لباب الدار بـ ${city} (${address || "العنوان"})`;
 
-    const textFr = `Salam, je viens de passer commande pour l'article "${product.name}" (${product.price} DH) chez Mol Sac Tétouan.\n• Nom : ${customerName}\n• Tél : ${customerPhone}\n• Mode : ${destination}${
+    const textFr = `Salam, je viens de passer commande pour l'article "${product.name}" (${finalPrice} DH${
+      appliedPromo ? ` avec code ${appliedPromo}` : ""
+    }) chez Boutique Bidan.\n• Nom : ${customerName}\n• Tél : ${customerPhone}\n• Mode : ${destination}${
       notes ? `\n• Remarque : ${notes}` : ""
     }\nMerci de me confirmer la disponibilité et l'expédition !`;
     const textAr = `السلام عليكم، قمت للتو بطلب "${
       product.nameAr || product.name
-    }" (${product.price} درهم) من مول الصاك بتطوان.\n• الاسم : ${customerName}\n• الهاتف : ${customerPhone}\n• التوصيل : ${destinationAr}${
+    }" (${finalPrice} درهم${appliedPromo ? ` مع كود ${appliedPromo}` : ""}) من بوتيك بيدان.\n• الاسم : ${customerName}\n• الهاتف : ${customerPhone}\n• التوصيل : ${destinationAr}${
       notes ? `\n• ملاحظة : ${notes}` : ""
     }\nيرجى تأكيد تجهيز الطلب، شكراً !`;
     const message = lang === "ar" ? textAr : textFr;
@@ -157,7 +155,7 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                 {isSuccess ? t.reservationSuccessTitle : t.orderModalTitle}
               </h3>
               <p className="text-[11px] text-[#9e7d47] tracking-wider uppercase font-semibold">
-                Mol Sac • Kissaria Al Hamama N°6
+                Boutique Bidan • Livraison Maroc 🇲🇦
               </p>
             </div>
           </div>
@@ -179,7 +177,7 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
 
               <div>
                 <h4 className="text-2xl font-bold font-serif-luxury text-[#1a1614] mb-2">
-                  {lang === "fr" ? "Réservation Enregistrée !" : "تم تسجيل حجزك بنجاح !"}
+                  {t.reservationSuccessTitle}
                 </h4>
                 <p className="text-sm text-[#5c554b] leading-relaxed max-w-md mx-auto font-light">
                   {t.reservationSuccessDesc}
@@ -193,7 +191,7 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                 </div>
                 <div className="flex-1 min-w-0">
                   <h5 className="font-bold text-sm text-[#1a1614] truncate font-serif-luxury">{productName}</h5>
-                  <p className="text-xs text-[#9e7d47] font-bold mt-0.5">{product.price} {t.dh}</p>
+                  <p className="text-xs text-[#9e7d47] font-bold mt-0.5">{finalPrice} {t.dh}</p>
                   <p className="text-[11px] text-[#7a7267] mt-0.5 truncate">
                     Client: {customerName} ({customerPhone})
                   </p>
@@ -201,7 +199,7 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
               </div>
 
               {/* Action buttons */}
-              <div className="pt-2 space-y-3">
+              <div className="pt-2 space-y-2.5">
                 <a
                   href={getWhatsAppConfirmationUrl()}
                   target="_blank"
@@ -213,8 +211,21 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                 </a>
 
                 <button
+                  type="button"
+                  onClick={() => {
+                    const phone = customerPhone.trim();
+                    resetAndClose();
+                    openTrackingModal(phone);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#1a1614] hover:bg-black text-[#dfc89d] transition-all cursor-pointer"
+                >
+                  <PackageSearch className="w-4 h-4" />
+                  <span>{lang === "fr" ? "Suivre ma commande" : "تتبع طلبيتي الآن 📦"}</span>
+                </button>
+
+                <button
                   onClick={resetAndClose}
-                  className="w-full px-4 py-2.5 rounded-full text-xs font-semibold text-[#7a7267] hover:text-[#1a1614] transition-colors cursor-pointer"
+                  className="w-full px-4 py-2 rounded-full text-xs font-semibold text-[#7a7267] hover:text-[#1a1614] transition-colors cursor-pointer"
                 >
                   {t.close}
                 </button>
@@ -232,9 +243,14 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                     {product.category}
                   </span>
                   <h5 className="font-bold text-sm text-[#1a1614] truncate font-serif-luxury">{productName}</h5>
-                  <span className="text-base font-bold font-serif-luxury text-[#1a1614]">
-                    {product.price} {t.dh}
-                  </span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-base font-bold font-serif-luxury text-[#1a1614]">
+                      {finalPrice} {t.dh}
+                    </span>
+                    {discountAmount > 0 && (
+                      <span className="text-xs line-through text-[#998f85]">{product.price} {t.dh}</span>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -247,47 +263,22 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
               {/* Form inputs */}
               <div className="space-y-3.5">
                 {/* 1. Mode de réception (Delivery vs In-store Pickup) */}
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c554b] mb-2">
-                    {lang === "fr" ? "Mode de réception" : "طريقة الاستلام"}
-                  </label>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setDeliveryType("delivery")}
-                      className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1.5 ${
-                        deliveryType === "delivery"
-                          ? "bg-[#1a1614] text-white font-bold border-[#1a1614] shadow-md scale-[1.02]"
-                          : "bg-[#faf8f5] border-[#e8e2d8] text-[#5c554b] hover:bg-white hover:border-[#9e7d47]/40"
-                      }`}
-                    >
-                      <Truck className={`w-4 h-4 ${deliveryType === "delivery" ? "text-[#e8e2d8]" : "text-[#9e7d47]"}`} />
-                      <span className="text-xs font-bold">
-                        {lang === "fr" ? "Livraison à domicile" : "توصيل لباب الدار"}
+                {/* 1. Delivery Banner (100% Online / COD Delivery) */}
+                <div className="p-3.5 rounded-2xl bg-[#1a1614] text-white flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Truck className="w-4 h-4 text-[#dfc89d] shrink-0" />
+                    <div>
+                      <span className="text-xs font-bold block">
+                        {lang === "fr" ? "Livraison à domicile (Maroc)" : "توصيل لباب الدار (جميع المدن)"}
                       </span>
-                      <span className="text-[10px] opacity-80">
-                        {lang === "fr" ? "Paiement à la livraison" : "الدفع عند الاستلام"}
+                      <span className="text-[10px] text-[#e8e0d5]/80">
+                        {lang === "fr" ? "Paiement à la livraison • Stock en ligne" : "الدفع عند الاستلام • متجر إلكتروني"}
                       </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setDeliveryType("pickup")}
-                      className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1.5 ${
-                        deliveryType === "pickup"
-                          ? "bg-[#1a1614] text-white font-bold border-[#1a1614] shadow-md scale-[1.02]"
-                          : "bg-[#faf8f5] border-[#e8e2d8] text-[#5c554b] hover:bg-white hover:border-[#9e7d47]/40"
-                      }`}
-                    >
-                      <MapPin className={`w-4 h-4 ${deliveryType === "pickup" ? "text-[#e8e2d8]" : "text-[#9e7d47]"}`} />
-                      <span className="text-xs font-bold">
-                        {lang === "fr" ? "Retrait en boutique" : "استلام من المحل"}
-                      </span>
-                      <span className="text-[10px] opacity-80">
-                        {lang === "fr" ? "Kissaria Al Hamama N°6" : "قيسارية الحمامة"}
-                      </span>
-                    </button>
+                    </div>
                   </div>
+                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-white/10 text-[#dfc89d] font-bold">
+                    COD 🇲🇦
+                  </span>
                 </div>
 
                 {/* 2. Customer Name */}
@@ -322,46 +313,74 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                   />
                 </div>
 
-                {/* 4. City & Address (If Delivery is selected) */}
-                {deliveryType === "delivery" && (
-                  <div className="space-y-3 p-3.5 rounded-2xl bg-[#faf8f5] border border-[#e8e2d8] animate-in fade-in duration-200">
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c554b] mb-1.5">
-                        {lang === "fr" ? "Ville de livraison" : "مدينة التوصيل"}
-                      </label>
-                      <select
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        className="w-full px-4 py-3 rounded-2xl border border-[#e8e2d8] bg-white text-xs font-bold text-[#1a1614] focus:outline-none focus:border-[#9e7d47] cursor-pointer"
-                      >
-                        {MOROCCAN_CITIES.map((c) => (
-                          <option key={c} value={c} className="bg-white text-[#1a1614]">
-                            {c}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c554b] mb-1.5">
-                        {lang === "fr" ? "Adresse ou quartier" : "العنوان أو الحي"}
-                      </label>
-                      <input
-                        type="text"
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        placeholder={
-                          lang === "fr"
-                            ? "Ex: Quartier Wilaya, Rue 4, Imm 12..."
-                            : "مثال: حي الولاية، قرب المسجد..."
-                        }
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#e8e2d8] bg-white text-xs text-[#1a1614] placeholder-[#a0988c] focus:outline-none focus:border-[#9e7d47]"
-                      />
-                    </div>
+                {/* 4. City & Address */}
+                <div className="space-y-3 p-3.5 rounded-2xl bg-[#faf8f5] border border-[#e8e2d8] animate-in fade-in duration-200">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c554b] mb-1.5">
+                      {lang === "fr" ? "Ville de livraison" : "مدينة التوصيل"}
+                    </label>
+                    <select
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="w-full px-4 py-3 rounded-2xl border border-[#e8e2d8] bg-white text-xs font-bold text-[#1a1614] focus:outline-none focus:border-[#9e7d47] cursor-pointer"
+                    >
+                      {MOROCCAN_CITIES.map((c) => (
+                        <option key={c} value={c} className="bg-white text-[#1a1614]">
+                          {c}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                )}
 
-                {/* 5. Notes */}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c554b] mb-1.5">
+                      {lang === "fr" ? "Adresse ou quartier" : "العنوان أو الحي"}
+                    </label>
+                    <input
+                      type="text"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder={
+                        lang === "fr"
+                          ? "Ex: Quartier Wilaya, Rue 4, Imm 12..."
+                          : "مثال: حي الولاية، قرب المسجد..."
+                      }
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#e8e2d8] bg-white text-xs text-[#1a1614] placeholder-[#a0988c] focus:outline-none focus:border-[#9e7d47]"
+                    />
+                  </div>
+                </div>
+
+                {/* 5. Promo Code */}
+                <div className="p-3 rounded-2xl bg-[#faf8f5] border border-[#e8e2d8] space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#8a6833] flex items-center gap-1.5">
+                    <Tag className="w-3.5 h-3.5" />
+                    <span>{lang === "fr" ? "Code Promo (optionnel)" : "كود التخفيض (اختياري)"}</span>
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={promoCode}
+                      onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                      placeholder="BIDAN30"
+                      dir="ltr"
+                      className="flex-1 px-3 py-2 rounded-xl border border-[#e2dcd3] bg-white text-xs font-mono uppercase text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleApplyPromo}
+                      className="px-3.5 py-2 rounded-xl bg-[#1a1614] text-[#dfc89d] text-xs font-bold cursor-pointer"
+                    >
+                      {lang === "fr" ? "OK" : "تطبيق"}
+                    </button>
+                  </div>
+                  {promoMsg && (
+                    <p className={`text-[11px] font-semibold ${appliedPromo ? "text-emerald-700" : "text-rose-600"}`}>
+                      {promoMsg}
+                    </p>
+                  )}
+                </div>
+
+                {/* 6. Notes */}
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c554b] mb-1.5">
                     {t.notes}
@@ -394,13 +413,9 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                     </>
                   ) : (
                     <span>
-                      {deliveryType === "delivery"
-                        ? lang === "fr"
-                          ? "Confirmer la commande (Paiement à la livraison)"
-                          : "تأكيد الطلب (الدفع عند الاستلام)"
-                        : lang === "fr"
-                        ? "Réserver pour retrait au magasin"
-                        : "حجز للاستلام من المحل"}
+                      {lang === "fr"
+                        ? "Confirmer la commande (Paiement à la livraison)"
+                        : "تأكيد الطلب (الدفع عند الاستلام)"}
                     </span>
                   )}
                 </button>
@@ -408,13 +423,9 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
                 <p className="text-[11px] text-center text-[#7a7267] flex items-center justify-center gap-1.5">
                   <Truck className="w-3.5 h-3.5 text-[#9e7d47]" />
                   <span>
-                    {deliveryType === "delivery"
-                      ? lang === "fr"
-                        ? "🚚 Livraison rapide et paiement en espèces à la réception de votre colis."
-                        : "🚚 توصيل سريع والدفع نقداً عند معاينة واستلام طلبيتك."
-                      : lang === "fr"
-                      ? "📍 Votre article sera mis de côté à Kissaria Al Hamama N°6, Tétouan."
-                      : "📍 سيتم تجهيز وحجز طلبك بقيسارية الحمامة رقم 6، تطوان."}
+                    {lang === "fr"
+                      ? "🚚 Livraison rapide et paiement en espèces à la réception de votre colis."
+                      : "🚚 توصيل سريع والدفع نقداً عند معاينة واستلام طلبيتك."}
                   </span>
                 </p>
               </div>

@@ -7,6 +7,7 @@ import '../screens/order_tracking_screen.dart';
 import '../services/api_service.dart';
 import '../services/whatsapp_service.dart';
 import 'gold_button.dart';
+import 'smart_product_image.dart';
 
 class OrderBottomSheet extends StatefulWidget {
   final Product product;
@@ -202,16 +203,12 @@ class _OrderBottomSheetState extends State<OrderBottomSheet> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.network(
-                      widget.product.primaryImage,
+                    child: SizedBox(
                       width: 60,
                       height: 60,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        width: 60,
-                        height: 60,
-                        color: Colors.grey[900],
-                        child: const Icon(Icons.image, color: Colors.white24),
+                      child: SmartProductImage(
+                        imageUrl: widget.product.primaryImage,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),

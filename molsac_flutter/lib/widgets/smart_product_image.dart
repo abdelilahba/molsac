@@ -82,7 +82,7 @@ class SmartProductImage extends StatelessWidget {
       );
     }
 
-    if (imageUrl == '/images/logo.png') {
+    if (imageUrl == '/images/logo.png' || imageUrl == '/images/logo-bidan.png') {
       return Image.asset(
         'assets/images/logo.png',
         fit: fit,

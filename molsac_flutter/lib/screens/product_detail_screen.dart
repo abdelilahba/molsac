@@ -34,7 +34,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final provider = Provider.of<ProductProvider>(context);
     final isFav = provider.isFavorite(widget.product.id);
-    final images = widget.product.images.isNotEmpty ? widget.product.images : [widget.product.primaryImage];
+    final images = widget.product.images.isNotEmpty
+        ? widget.product.images
+        : [widget.product.primaryImage];
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -50,7 +52,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               child: CircleAvatar(
                 backgroundColor: Colors.black.withValues(alpha: 0.6),
                 child: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
+                  icon: const Icon(Icons.arrow_back,
+                      color: Colors.white, size: 20),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
@@ -58,11 +61,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             actions: [
               // Share button
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4),
                 child: CircleAvatar(
                   backgroundColor: Colors.black.withValues(alpha: 0.6),
                   child: IconButton(
-                    icon: const FaIcon(FontAwesomeIcons.shareNodes, color: Colors.white, size: 16),
+                    icon: const FaIcon(FontAwesomeIcons.shareNodes,
+                        color: Colors.white, size: 16),
                     tooltip: 'Partager',
                     onPressed: () => WhatsAppService.orderProductViaWhatsApp(
                       product: widget.product,
@@ -96,10 +101,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     child: PageView.builder(
                       controller: _pageController,
                       itemCount: images.length,
-                      onPageChanged: (idx) => setState(() => _activeImageIndex = idx),
+                      onPageChanged: (idx) =>
+                          setState(() => _activeImageIndex = idx),
                       itemBuilder: (context, index) {
                         final imgWidget = GestureDetector(
-                          onTap: () => _openFullscreenGallery(context, images, index),
+                          onTap: () =>
+                              _openFullscreenGallery(context, images, index),
                           child: SmartProductImage(
                             imageUrl: images[index],
                             fit: BoxFit.contain,
@@ -127,16 +134,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       children: [
                         if (images.length > 1)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
                               color: Colors.black.withValues(alpha: 0.72),
                               borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: AppColors.gold.withValues(alpha: 0.45)),
+                              border: Border.all(
+                                  color:
+                                      AppColors.gold.withValues(alpha: 0.45)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.photo_library_outlined, size: 13, color: AppColors.gold),
+                                const Icon(Icons.photo_library_outlined,
+                                    size: 13, color: AppColors.gold),
                                 const SizedBox(width: 5),
                                 Text(
                                   '${_activeImageIndex + 1} / ${images.length}',
@@ -151,15 +162,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           ),
                         const SizedBox(width: 6),
                         GestureDetector(
-                          onTap: () => _openFullscreenGallery(context, images, _activeImageIndex),
+                          onTap: () => _openFullscreenGallery(
+                              context, images, _activeImageIndex),
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
                               color: Colors.black.withValues(alpha: 0.72),
                               shape: BoxShape.circle,
-                              border: Border.all(color: AppColors.gold.withValues(alpha: 0.45)),
+                              border: Border.all(
+                                  color:
+                                      AppColors.gold.withValues(alpha: 0.45)),
                             ),
-                            child: const Icon(Icons.zoom_in, size: 16, color: AppColors.gold),
+                            child: const Icon(Icons.zoom_in,
+                                size: 16, color: AppColors.gold),
                           ),
                         ),
                       ],
@@ -180,7 +195,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             width: _activeImageIndex == idx ? 18 : 6,
                             height: 6,
                             decoration: BoxDecoration(
-                              color: _activeImageIndex == idx ? AppColors.gold : Colors.white38,
+                              color: _activeImageIndex == idx
+                                  ? AppColors.gold
+                                  : Colors.white38,
                               borderRadius: BorderRadius.circular(3),
                             ),
                           ),
@@ -234,7 +251,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           boxShadow: isActive
                               ? [
                                   BoxShadow(
-                                    color: AppColors.gold.withValues(alpha: 0.25),
+                                    color:
+                                        AppColors.gold.withValues(alpha: 0.25),
                                     blurRadius: 8,
                                   ),
                                 ]
@@ -254,7 +272,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               bottom: 2,
                               right: 2,
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 4, vertical: 1),
                                 decoration: BoxDecoration(
                                   color: Colors.black.withValues(alpha: 0.72),
                                   borderRadius: BorderRadius.circular(4),
@@ -290,7 +309,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppColors.card,
                           borderRadius: BorderRadius.circular(6),
@@ -307,20 +327,27 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: widget.product.inStock
                               ? AppColors.success.withValues(alpha: 0.2)
                               : AppColors.error.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: widget.product.inStock ? AppColors.success : AppColors.error,
+                            color: widget.product.inStock
+                                ? AppColors.success
+                                : AppColors.error,
                           ),
                         ),
                         child: Text(
-                          widget.product.inStock ? 'متوفر بالمحل / En stock' : 'نفذ من المخزون',
+                          widget.product.inStock
+                              ? 'متوفر بالمحل / En stock'
+                              : 'نفذ من المخزون',
                           style: TextStyle(
-                            color: widget.product.inStock ? Colors.green[300] : Colors.red[300],
+                            color: widget.product.inStock
+                                ? Colors.green[300]
+                                : Colors.red[300],
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
                           ),
@@ -331,7 +358,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   const SizedBox(height: 12),
 
                   // Product Title (Arabic & French)
-                  if (widget.product.nameAr != null && widget.product.nameAr!.isNotEmpty)
+                  if (widget.product.nameAr != null &&
+                      widget.product.nameAr!.isNotEmpty)
                     Text(
                       widget.product.nameAr!,
                       style: const TextStyle(
@@ -343,7 +371,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Text(
                     widget.product.name,
                     style: TextStyle(
-                      color: widget.product.nameAr != null ? AppColors.textSecondary : AppColors.textPrimary,
+                      color: widget.product.nameAr != null
+                          ? AppColors.textSecondary
+                          : AppColors.textPrimary,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
@@ -352,7 +382,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
                   // Price & Quick Quantity Selector
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
                       color: AppColors.card,
                       borderRadius: BorderRadius.circular(12),
@@ -366,7 +397,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           children: [
                             const Text(
                               'Prix / الثمن',
-                              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                              style: TextStyle(
+                                  color: AppColors.textSecondary, fontSize: 12),
                             ),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -404,8 +436,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           child: Row(
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.remove, size: 18, color: AppColors.textPrimary),
-                                onPressed: _quantity > 1 ? () => setState(() => _quantity--) : null,
+                                icon: const Icon(Icons.remove,
+                                    size: 18, color: AppColors.textPrimary),
+                                onPressed: _quantity > 1
+                                    ? () => setState(() => _quantity--)
+                                    : null,
                               ),
                               Text(
                                 '$_quantity',
@@ -416,7 +451,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.add, size: 18, color: AppColors.textPrimary),
+                                icon: const Icon(Icons.add,
+                                    size: 18, color: AppColors.textPrimary),
                                 onPressed: () => setState(() => _quantity++),
                               ),
                             ],
@@ -440,7 +476,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Text(
                     widget.product.displayDescription.isNotEmpty
                         ? widget.product.displayDescription
-                        : 'منتج عالي الجودة متوفر بمحل مول الصاك بتطوان.',
+                        : 'منتج عالي الجودة متوفر حصرياً في بوتيك بيدان أونلاين.',
                     style: const TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 14,
@@ -449,7 +485,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                   const SizedBox(height: 24),
 
-                  // Boutique Info Shortcut (Tetouan)
+                  // Online Delivery Shortcut
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
@@ -459,26 +495,33 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.storefront, color: AppColors.gold, size: 28),
+                        const Icon(Icons.local_shipping_outlined,
+                            color: AppColors.gold, size: 28),
                         const SizedBox(width: 12),
                         const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'مول الصاك - تطوان',
-                                style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 13),
+                                'بوتيك بيدان • متجر إلكتروني 100%',
+                                style: TextStyle(
+                                    color: AppColors.textPrimary,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13),
                               ),
                               Text(
-                                'قيسارية الحمامة، محل رقم 6',
-                                style: TextStyle(color: AppColors.textMuted, fontSize: 11),
+                                'توصيل سريع لجميع مدن المغرب والدفع عند الاستلام',
+                                style: TextStyle(
+                                    color: AppColors.textMuted, fontSize: 11),
                               ),
                             ],
                           ),
                         ),
                         TextButton(
-                          onPressed: () => WhatsAppService.openGoogleMaps(),
-                          child: const Text('GPS الخريطة', style: TextStyle(color: AppColors.gold, fontSize: 12)),
+                          onPressed: () => WhatsAppService.openWhatsApp(),
+                          child: const Text('واتساب 💬',
+                              style: TextStyle(
+                                  color: AppColors.gold, fontSize: 12)),
                         ),
                       ],
                     ),
@@ -510,12 +553,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         _TrustItem(
                           icon: Icons.verified_outlined,
                           title: 'Qualité Garantie / جودة ممتازة',
-                          subtitle: 'محل مول الصاك - قيسارية الحمامة تطوان',
+                          subtitle: 'بوتيك بيدان - متجر إلكتروني 100% بالمغرب',
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 110), // Spacing for bottom floating bar
+                  const SizedBox(
+                      height: 110), // Spacing for bottom floating bar
                 ],
               ),
             ),
@@ -552,7 +596,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     backgroundColor: AppColors.whatsapp,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 18),
                   label: const Text(
@@ -568,23 +613,31 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 flex: 3,
                 child: widget.product.inStock
                     ? GoldButton(
-                        text: 'طلب الآن (${(widget.product.price * _quantity).toStringAsFixed(0)} MAD)',
+                        text:
+                            'طلب الآن (${(widget.product.price * _quantity).toStringAsFixed(0)} MAD)',
                         icon: Icons.shopping_bag_outlined,
-                        onPressed: () => OrderBottomSheet.show(context, widget.product),
+                        onPressed: () =>
+                            OrderBottomSheet.show(context, widget.product),
                       )
                     : ElevatedButton.icon(
                         onPressed: () => _showStockAlertModal(context),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.gold.withValues(alpha: 0.15),
+                          backgroundColor:
+                              AppColors.gold.withValues(alpha: 0.15),
                           foregroundColor: AppColors.gold,
                           side: const BorderSide(color: AppColors.gold),
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
                         ),
-                        icon: const Icon(Icons.notifications_active_outlined, size: 18),
+                        icon: const Icon(Icons.notifications_active_outlined,
+                            size: 18),
                         label: const Text(
                           'خبّرني منين يرجع 🔔',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, fontFamily: 'Cairo'),
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              fontFamily: 'Cairo'),
                         ),
                       ),
               ),
@@ -615,7 +668,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             decoration: const BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-              border: Border(top: BorderSide(color: AppColors.gold, width: 1.5)),
+              border:
+                  Border(top: BorderSide(color: AppColors.gold, width: 1.5)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -669,19 +723,26 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     hintStyle: const TextStyle(color: Colors.white30),
                     prefixIcon: const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text('🇲🇦 +212', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold)),
+                      child: Text('🇲🇦 +212',
+                          style: TextStyle(
+                              color: AppColors.gold,
+                              fontWeight: FontWeight.bold)),
                     ),
-                    prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+                    prefixIconConstraints:
+                        const BoxConstraints(minWidth: 0, minHeight: 0),
                     filled: true,
                     fillColor: Colors.black.withValues(alpha: 0.4),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: AppColors.gold.withValues(alpha: 0.3)),
+                      borderSide: BorderSide(
+                          color: AppColors.gold.withValues(alpha: 0.3)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: AppColors.gold.withValues(alpha: 0.3)),
+                      borderSide: BorderSide(
+                          color: AppColors.gold.withValues(alpha: 0.3)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -708,7 +769,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             Navigator.pop(context);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(res['message'] ?? 'تم تسجيل طلبك بنجاح!'),
+                                content: Text(
+                                    res['message'] ?? 'تم تسجيل طلبك بنجاح!'),
                                 backgroundColor: AppColors.card,
                               ),
                             );
@@ -718,17 +780,22 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     backgroundColor: AppColors.gold,
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
                   ),
                   child: isSubmitting
                       ? const SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.black),
                         )
                       : const Text(
                           'خبّروني ملي يرجع 🔔',
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, fontFamily: 'Cairo'),
+                          style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'Cairo'),
                         ),
                 ),
               ],
@@ -739,7 +806,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  void _openFullscreenGallery(BuildContext context, List<String> images, int initialIndex) {
+  void _openFullscreenGallery(
+      BuildContext context, List<String> images, int initialIndex) {
     Navigator.of(context).push(
       MaterialPageRoute(
         fullscreenDialog: true,
@@ -880,7 +948,8 @@ class _TrustItem extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const _TrustItem({required this.icon, required this.title, required this.subtitle});
+  const _TrustItem(
+      {required this.icon, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -896,11 +965,15 @@ class _TrustItem extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 13),
+                  style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13),
                 ),
                 Text(
                   subtitle,
-                  style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
+                  style:
+                      const TextStyle(color: AppColors.textMuted, fontSize: 11),
                 ),
               ],
             ),

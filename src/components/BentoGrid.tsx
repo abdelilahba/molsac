@@ -22,14 +22,14 @@ export default function BentoGrid({ lang }: BentoGridProps) {
               <span>{lang === "fr" ? "Curations & Savoir-Faire" : "مختارات حصرية"}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold font-serif-luxury text-[#1a1614] tracking-tight">
-              {lang === "fr" ? "L'Expérience Mol Sac" : "عالم مول الصاك الفاخر"}
+              {lang === "fr" ? "L'Expérience Boutique Bidan" : "عالم بوتيك بيدان الفاخر"}
             </h2>
           </div>
 
           <p className="text-xs sm:text-sm text-[#6b6259] max-w-md font-light leading-relaxed">
             {lang === "fr"
-              ? "Plus qu'une boutique, une signature de style tétouanaise alliant matières nobles, service attentionné et élégance moderne."
-              : "أكثر من مجرد محل، عنوان للأناقة والذوق الرفيع بتطوان يجمع بين جودة المواد والخدمة الشخصية المميزة."}
+              ? "Plus qu'une boutique en ligne, une signature de style alliant matières nobles, service attentionné et élégance moderne partout au Maroc."
+              : "أكثر من مجرد متجر إلكتروني، عنوان للأناقة والذوق الرفيع بالمغرب يجمع بين جودة المواد والخدمة الشخصية المميزة."}
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export default function BentoGrid({ lang }: BentoGridProps) {
             {/* Background Image */}
             <Image
               src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85"
-              alt="Pièce Maîtresse Mol Sac"
+              alt="Pièce Maîtresse Boutique Bidan"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
@@ -53,7 +53,7 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                 <span>{lang === "fr" ? "Pièce Maîtresse 2026" : "تحفة الموسم 2026"}</span>
               </span>
               <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white/90 border border-white/20 backdrop-blur-md">
-                {lang === "fr" ? "Kissaria Al Hamama N°6" : "قيسارية الحمامة رقم 6"}
+                {lang === "fr" ? "Boutique 100% En Ligne" : "متجر إلكتروني 100%"}
               </span>
             </div>
 
@@ -128,8 +128,8 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5c554b] font-light mt-2 leading-relaxed">
                   {lang === "fr"
-                    ? "Besoin d'une photo sous un autre angle, d'une courte vidéo de l'article en boutique ou d'un conseil ? Notre équipe à Kissaria Al Hamama vous répond immédiatement."
-                    : "هل تريدين رؤية تفاصيل إضافية أو فيديو للموديلات المتوفرة بالمحل؟ فريقنا في قيسارية الحمامة في خدمتكم طيلة اليوم."}
+                    ? "Besoin d'une photo sous un autre angle, d'une courte vidéo du produit ou d'un conseil ? Notre équipe vous répond immédiatement."
+                    : "هل تريدين رؤية تفاصيل إضافية أو فيديو للموديلات المتوفرة؟ فريقنا في خدمتكم طيلة اليوم."}
                 </p>
               </div>
 
@@ -138,8 +138,8 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                 <a
                   href={`https://wa.me/212712128124?text=${encodeURIComponent(
                     lang === "ar"
-                      ? "السلام عليكم، هل يمكنكم إرسال فيديو للحقائب المتوفرة حالياً بالمحل ؟"
-                      : "Salam, pouvez-vous m'envoyer une courte vidéo des sacs disponibles en boutique ?"
+                      ? "السلام عليكم، هل يمكنكم إرسال فيديو للحقائب المتوفرة حالياً للتوصيل ؟"
+                      : "Salam, pouvez-vous m'envoyer une courte vidéo des sacs disponibles en stock ?"
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -233,12 +233,12 @@ export default function BentoGrid({ lang }: BentoGridProps) {
                 <MapPin className="w-6 h-6" />
               </div>
               <h3 className="font-serif-luxury text-xl font-bold text-[#1a1614]">
-                {lang === "fr" ? "Boutique Kissaria Al Hamama" : "محل قيسارية الحمامة"}
+                {lang === "fr" ? "Stock Virtuel & Service Express" : "مخزون متجدد وتجهيز فوري"}
               </h3>
               <p className="text-xs text-[#5c554b] font-light leading-relaxed">
                 {lang === "fr"
-                  ? "Magasin N°6, au cœur de la Médina de Tétouan. Venez essayer nos pièces et profiter d'un accueil chaleureux."
-                  : "محل رقم 6 في قلب تطوان. تفضلوا بزيارتنا لتجربة الموديلات والاستمتاع بحسن الاستقبال."}
+                  ? "Commandez facilement en ligne depuis n'importe quelle ville du Maroc. Chaque pièce est préparée avec soin pour votre livraison."
+                  : "اطلبي مباشرة عبر الموقع أو التطبيق من أي مدينة مغربية، يتم تجهيز طلبيتك بعناية وإرسالها لباب الدار."}
               </p>
             </div>
 

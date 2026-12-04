@@ -208,7 +208,7 @@ export default function AdminPage() {
     }
   };
 
-  // Copy 1-Tap Instagram Story Link (molsac.com/?ref=X)
+  // Copy 1-Tap Instagram Story Link (?ref=X)
   const handleCopyStoryLink = (product: Product) => {
     const origin = typeof window !== "undefined" ? window.location.origin : "";
     const url = `${origin}/?ref=${product.id}`;
@@ -365,7 +365,7 @@ export default function AdminPage() {
   const getStockAlertWhatsAppUrl = (alert: StockAlert) => {
     const rawPhone = alert.customerPhone.replace(/^0/, "212").replace(/[^0-9]/g, "");
     const prodName = alert.product?.nameAr || alert.product?.name || "الموديل";
-    const msg = `السلام عليكم لالة 🌸\n\nبشرى سارة من *مول الصاك* قيسارية الحمامة تطوان ✨\nالموديل اللي كنتي طلبتي منا إشعار عليه: *${prodName}* رجع متوفر دابا فالمحل !\n\nمرحباً بك تزورينا فـ قيسارية الحمامة محل رقم 6 أو تطلبي مباشرة عبر التيليفون/التطبيق.`;
+    const msg = `السلام عليكم لالة 🌸\n\nبشرى سارة من *بوتيك بيدان* ✨\nالموديل اللي كنتي طلبتي منا إشعار عليه: *${prodName}* رجع متوفر دابا فالمخزون !\n\nمرحباً بك تطلبي مباشرة عبر الموقع أو التطبيق مع التوصيل السريع لجميع المدن.`;
     return `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -410,16 +410,16 @@ export default function AdminPage() {
   const handleCopyCourierSlip = (order: Order) => {
     const total = (order.product?.price || 0) * (order.quantity || 1);
     const prodName = order.product?.nameAr || order.product?.name || "صاك / حذاء";
-    const text = `📦 ورقة التوصيل (BON DE LIVRAISON) - مول الصاك تطوان
+    const text = `📦 ورقة التوصيل (BON DE LIVRAISON) - بوتيك بيدان
 ━━━━━━━━━━━━━━━━━━━━
 • رقم الطلبية : #CMD-${order.id}
 • الكليانة : ${order.customerName}
 • نمرة التيليفون : ${order.customerPhone}
-• المدينة والعنوان : ${order.notes || "تطوان ونواحيها"}
+• المدينة والعنوان : ${order.notes || "المغرب"}
 • السلعة المطلوبة : ${prodName} (الكمية: ${order.quantity})
 • المبلغ الواجب استخلاصه : ${total} درهم (الدفع نقداً كاش عند الاستلام COD)
 ━━━━━━━━━━━━━━━━━━━━
-بوتيك مول الصاك • تطوان - قيسارية الحمامة محل رقم 6 (0712-128124)`;
+بوتيك بيدان • متجر إلكتروني 100% للتوصيل بالمغرب (0712-128124)`;
 
     if (navigator?.clipboard?.writeText) {
       navigator.clipboard.writeText(text);
@@ -439,7 +439,7 @@ export default function AdminPage() {
 
     const total = (order.product?.price || 0) * (order.quantity || 1);
     const prodTitle = order.product?.nameAr || order.product?.name || "السلعة المختارة";
-    const msg = `السلام عليكم أختي ${order.customerName}، معاك محل مول الصاك بتطوان (قيسارية الحمامة محل رقم 6).\n\nكنتواصلو معاك بخصوص الطلبية ديالك رقم #${order.id} :\n• الموديل : ${prodTitle}\n• الثمن : ${total} درهم\n• ${order.notes ? `العنوان/المدينة : ${order.notes}` : ""}\n\nواش نأكدو ليك الإرسال دابا مع الليفرور إن شاء الله ؟ وشكراً بزاف على ثقتك فينا !`;
+    const msg = `السلام عليكم أختي ${order.customerName}، معاك بوتيك بيدان ✨\n\nكنتواصلو معاك بخصوص الطلبية ديالك رقم #${order.id} :\n• الموديل : ${prodTitle}\n• الثمن : ${total} درهم\n• ${order.notes ? `العنوان/المدينة : ${order.notes}` : ""}\n\nواش نأكدو ليك الإرسال دابا مع الليفرور إن شاء الله ؟ وشكراً بزاف على ثقتك فينا !`;
 
     return `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
   };
@@ -488,7 +488,7 @@ export default function AdminPage() {
       <div className="min-h-screen bg-[#0d0a08] flex flex-col items-center justify-center text-[#d4af37]">
         <Loader2 className="w-10 h-10 animate-spin mb-4" />
         <p className="text-sm font-semibold tracking-widest">
-          جاري تحميل فضاء إدارة مول الصاك تطوان...
+          جاري تحميل فضاء إدارة بوتيك بيدان...
         </p>
       </div>
     );
@@ -501,19 +501,19 @@ export default function AdminPage() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#d4af37] bg-black/40 shrink-0">
-              <Image src="/images/logo.png" alt="Logo" fill className="object-cover" />
+              <Image src="/images/logo-bidan.png" alt="Logo" fill className="object-cover" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-serif-luxury font-bold text-base sm:text-lg text-[#fbf8f3] tracking-wider">
-                  إدارة مول الصاك
+                  إدارة بوتيك بيدان
                 </h1>
                 <span className="text-[10px] bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/35 px-2 py-0.5 rounded-full font-bold">
-                  تطوان 🇲🇦
+                  المغرب 🇲🇦
                 </span>
               </div>
               <p className="text-[11px] text-[#c5a880]/80">
-                قيسارية الحمامة محل رقم 6، تطوان
+                متجر إلكتروني 100% • مخزون افتراضي
               </p>
             </div>
           </div>
@@ -552,10 +552,10 @@ export default function AdminPage() {
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-[#d4af37]/35 text-[#d4af37] text-xs font-semibold mb-3">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>لوحة التحكم المباشرة • تطوان</span>
+                  <span>لوحة التحكم المباشرة • مخزون أونلاين</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold font-serif-luxury text-[#fbf8f3] tracking-wide">
-                  السلام عليكم ! مرحباً بك في فضاء إدارة مول الصاك
+                  السلام عليكم ! مرحباً بك في فضاء إدارة بوتيك بيدان
                 </h2>
                 <p className="text-xs sm:text-sm text-[#e8e0d5]/80 mt-1 max-w-xl font-light leading-relaxed">
                   زيد الصاك ولا الصباط الجديد نيشان بتصويرة التيليفون وتبّع طلبيات الكليانات أول بأول.
@@ -803,7 +803,7 @@ export default function AdminPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredProducts.map((product) => {
                   const prodImages = parseProductImages(product.images);
-                  const mainImg = prodImages[0] || "/images/logo.png";
+                  const mainImg = prodImages[0] || "/images/logo-bidan.png";
 
                   return (
                   <div
@@ -1021,7 +1021,7 @@ export default function AdminPage() {
                   type="text"
                   value={orderSearch}
                   onChange={(e) => setOrderSearch(e.target.value)}
-                  placeholder="قلّب بالسمية، نمرة التيليفون، المدينة (تطوان، طنجة...)، السلعة..."
+                  placeholder="قلّب بالسمية، نمرة التيليفون، المدينة (الدار البيضاء، الرباط، طنجة...)، السلعة..."
                   className="w-full ps-11 pe-10 py-3 rounded-2xl bg-[#17120e] border border-[#d4af37]/30 text-xs sm:text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/40 focus:outline-none focus:border-[#d4af37]"
                 />
                 {orderSearch && (
@@ -1080,18 +1080,6 @@ export default function AdminPage() {
                   const total = unitPrice * (order.quantity || 1);
                   const orderDate = formatDateAr(order.createdAt);
 
-                  // Delivery destination detection
-                  const isTetouan =
-                    order.notes?.toLowerCase().includes("tétouan") ||
-                    order.notes?.toLowerCase().includes("tetouan") ||
-                    order.notes?.includes("تطوان");
-                  const isMagasin =
-                    order.notes?.toLowerCase().includes("magasin") ||
-                    order.notes?.toLowerCase().includes("sur place") ||
-                    order.notes?.toLowerCase().includes("boutique") ||
-                    order.notes?.includes("محل") ||
-                    order.notes?.includes("قيسارية");
-
                   return (
                     <div
                       key={order.id}
@@ -1107,19 +1095,9 @@ export default function AdminPage() {
                             <Clock className="w-3 h-3 text-[#d4af37]/70" />
                             {orderDate}
                           </span>
-                          {isMagasin ? (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                              🛍️ استلام فالمحل (قيسارية الحمامة)
-                            </span>
-                          ) : isTetouan ? (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/30">
-                              🛵 توصيل تطوان
-                            </span>
-                          ) : (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/30">
-                              📦 إرسال خارج تطوان
-                            </span>
-                          )}
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/30">
+                            🚚 توصيل المغرب (COD)
+                          </span>
                         </div>
 
                         {/* Status Badge */}
@@ -1201,7 +1179,7 @@ export default function AdminPage() {
                               {order.product?.category || "صاك / حذاء"}
                             </div>
                             <div className="font-bold text-xs sm:text-sm text-[#fbf8f3] truncate font-serif-luxury">
-                              {order.product?.nameAr || order.product?.name || "سلعة مول الصاك"}
+                              {order.product?.nameAr || order.product?.name || "سلعة بوتيك بيدان"}
                             </div>
                             <div className="text-xs text-[#e8e0d5]/80 mt-0.5 flex items-center justify-between">
                               <span>الكمية: <strong className="text-white">{order.quantity}</strong></span>
@@ -1547,7 +1525,7 @@ export default function AdminPage() {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <h4 className="font-bold text-sm text-[#fbf8f3] font-serif-luxury">
-                            {alert.product?.nameAr || alert.product?.name || "سلعة مول الصاك"}
+                            {alert.product?.nameAr || alert.product?.name || "سلعة بوتيك بيدان"}
                           </h4>
                           <span
                             className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
@@ -1795,7 +1773,7 @@ export default function AdminPage() {
                 <div className="bg-[#120e0b] p-3 rounded-xl border border-[#d4af37]/15 text-[#e8e0d5] flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
                   <span className="font-medium leading-relaxed">
-                    {selectedOrderDetails.notes || "تطوان (استلام من قيسارية الحمامة أو توصيل عادي)"}
+                    {selectedOrderDetails.notes || "توصيل عبر المغرب (الدفع عند الاستلام)"}
                   </span>
                 </div>
               </div>
@@ -1823,7 +1801,7 @@ export default function AdminPage() {
                     الصنف : {selectedOrderDetails.product?.category || "صاك / حذاء"}
                   </div>
                   <h4 className="font-bold text-sm text-[#fbf8f3] font-serif-luxury truncate">
-                    {selectedOrderDetails.product?.nameAr || selectedOrderDetails.product?.name || "سلعة مول الصاك"}
+                    {selectedOrderDetails.product?.nameAr || selectedOrderDetails.product?.name || "سلعة بوتيك بيدان"}
                   </h4>
                   {selectedOrderDetails.product?.nameAr && selectedOrderDetails.product?.name && (
                     <div className="text-[11px] text-[#e8e0d5]/70 truncate font-mono">
@@ -2013,7 +1991,7 @@ export default function AdminPage() {
                     type="text"
                     value={newStepMessage}
                     onChange={(e) => setNewStepMessage(e.target.value)}
-                    placeholder="مثال: تم تسليم الطرد لأمانة تطوان - N° 12345"
+                    placeholder="مثال: تم تسليم الطرد لشركة التوصيل - N° 12345"
                     className="sm:col-span-2 bg-black/50 border border-[#d4af37]/30 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>

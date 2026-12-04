@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, Shield, Lock, Eye, Phone, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: "Politique de Confidentialité | Mol Sac Tétouan",
-  description: "Politique de confidentialité et protection des données personnelles de la boutique Mol Sac à Tétouan.",
+  title: "Politique de Confidentialité | Boutique Bidan",
+  description: "Politique de confidentialité et protection des données personnelles de la boutique en ligne Boutique Bidan au Maroc.",
 };
 
 export default function PrivacyPage() {
@@ -44,10 +44,10 @@ export default function PrivacyPage() {
               1. Engagement de confidentialité / التزام الخصوصية
             </h2>
             <p className="mb-3">
-              La boutique <strong>Mol Sac (مول الصاك)</strong>, située à Kissaria Al Hamama N°6, Tétouan, Maroc, s&apos;engage à protéger la vie privée de ses clients et des utilisateurs de son site web et de son application mobile.
+              La boutique en ligne <strong>Boutique Bidan (بوتيك بيدان)</strong>, opérant au Maroc avec livraison nationale, s&apos;engage à protéger la vie privée de ses clients et des utilisateurs de son site web et de son application mobile.
             </p>
             <p dir="rtl" className="text-right text-[#baa998] font-arabic">
-              تلتزم بوتيك <strong>مول الصاك</strong> بحماية خصوصية زبائنها ومستخدمي موقعها وتطبيقها الهاتفي، واحترام المعطيات الشخصية وفقاً لأعلى معايير الأمان والشفافية.
+              تلتزم <strong>بوتيك بيدان</strong> بحماية خصوصية زبائنها ومستخدمي موقعها وتطبيقها الهاتفي، واحترام المعطيات الشخصية وفقاً لأعلى معايير الأمان والشفافية.
             </p>
           </section>
 
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
               <li><strong>Adresse de livraison approximative ou ville</strong> (si livraison demandée)</li>
             </ul>
             <p className="text-xs text-[#e8b25c] bg-[#221a14] p-3 rounded-lg border border-[#e8b25c]/20">
-              💳 <strong>Aucune donnée bancaire :</strong> Notre application ne collecte et ne stocke aucun numéro de carte bancaire. Les règlements s&apos;effectuent en espèces ou par virement lors du retrait en boutique ou à la livraison.
+              💳 <strong>Aucune donnée bancaire :</strong> Notre application ne collecte et ne stocke aucun numéro de carte bancaire. Les règlements s&apos;effectuent en espèces (Cash on Delivery) lors de la livraison de votre colis.
             </p>
           </section>
 
@@ -76,10 +76,9 @@ export default function PrivacyPage() {
               3. Autorisations de l&apos;application mobile (App Store & Google Play)
             </h2>
             <p className="mb-3">
-              L&apos;application mobile Mol Sac peut demander les accès suivants :
+              L&apos;application mobile Boutique Bidan peut demander les accès suivants :
             </p>
             <ul className="list-disc list-inside space-y-1 text-[#baa998]">
-              <li><strong>Localisation (GPS) :</strong> Optionnelle, uniquement pour vous guider via Google Maps jusqu&apos;à notre boutique à Kissaria Al Hamama, Tétouan.</li>
               <li><strong>Appareil photo / Galerie photos :</strong> Utilisée exclusivement par l&apos;équipe de la boutique pour photographier et publier les nouveautés sacs et chaussures en vitrine.</li>
             </ul>
           </section>
@@ -90,7 +89,7 @@ export default function PrivacyPage() {
               4. Partage et protection des données / عدم مشاركة البيانات
             </h2>
             <p className="mb-3">
-              Vos informations personnelles <strong>ne sont jamais vendues, louées ou cédées</strong> à des tiers à des fins commerciales ou publicitaires. Elles sont stockées de façon sécurisée (Supabase PostgreSQL chiffré) et accessibles uniquement par la direction de Mol Sac.
+              Vos informations personnelles <strong>ne sont jamais vendues, louées ou cédées</strong> à des tiers à des fins commerciales ou publicitaires. Elles sont stockées de façon sécurisée (Supabase PostgreSQL chiffré) et accessibles uniquement par la direction de Boutique Bidan.
             </p>
             <p dir="rtl" className="text-right text-[#baa998] font-arabic">
               لا نقوم أبداً ببيع أو مشاركة أو تأجير بياناتكم الشخصية مع أي طرف ثالث لأغراض تسويقية أو تجارية.
@@ -109,7 +108,7 @@ export default function PrivacyPage() {
             <div className="space-y-2 mt-4 pt-4 border-t border-[#2a221b] text-sm">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#e8b25c]" />
-                <span>Kissaria Al Hamama N°6, Tétouan, Maroc</span>
+                <span>Boutique 100% En Ligne — Livraison Partout au Maroc 🇲🇦</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#e8b25c]" />
@@ -118,12 +117,12 @@ export default function PrivacyPage() {
               <div>
                 <span>Instagram : </span>
                 <a
-                  href="https://instagram.com/mol_sac44"
+                  href="https://www.instagram.com/boutiquebidan/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#e8b25c] hover:underline"
                 >
-                  @mol_sac44
+                  @boutiquebidan
                 </a>
               </div>
             </div>
@@ -132,7 +131,7 @@ export default function PrivacyPage() {
 
         {/* Footer */}
         <div className="mt-12 text-center text-xs text-[#baa998] border-t border-[#2a221b] pt-6">
-          <p>© {new Date().getFullYear()} Mol Sac (مول الصاك) — Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} Boutique Bidan (بوتيك بيدان) — Tous droits réservés.</p>
         </div>
       </div>
     </div>

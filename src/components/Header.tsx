@@ -5,17 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   MessageCircle,
-  MapPin,
   Globe,
   Shield,
   Menu,
   X,
-  Phone,
   ChevronRight,
   Sparkles,
   Truck,
+  ShoppingBag,
+  Heart,
+  PackageSearch,
 } from "lucide-react";
 import { Language, translations } from "@/lib/translations";
+import { useStore } from "@/context/StoreContext";
 
 interface HeaderProps {
   lang: Language;
@@ -24,6 +26,14 @@ interface HeaderProps {
 
 export default function Header({ lang, onLanguageChange }: HeaderProps) {
   const t = translations[lang];
+  const {
+    cartCount,
+    setIsCartOpen,
+    wishlistCount,
+    onlyFavorites,
+    setOnlyFavorites,
+    openTrackingModal,
+  } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -49,8 +59,8 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
   const navLinks = [
     { href: "#catalog", labelFr: "Collection", labelAr: "المجموعات" },
     { href: "#catalog", labelFr: "Pièces Phares", labelAr: "المميز" },
-    { href: "#location", labelFr: "La Boutique", labelAr: "المحل" },
-    { href: "#instagram", labelFr: "Instagram", labelAr: "إنستغرام" },
+    { href: "https://wa.me/212712128124", labelFr: "Livraison & Contact", labelAr: "التوصيل والتواصل" },
+    { href: "https://www.instagram.com/boutiquebidan/", labelFr: "Instagram", labelAr: "إنستغرام" },
   ];
 
   return (
@@ -73,7 +83,7 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             </span>
             <span className="hidden lg:inline text-white/20">•</span>
             <span className="hidden lg:inline text-[#c5a880]">
-              {lang === "fr" ? "📍 Boutique Kissaria Al Hamama N°6, Tétouan" : "📍 قيسارية الحمامة رقم 6، تطوان"}
+              {lang === "fr" ? "✨ Boutique 100% En Ligne • Paiement COD" : "✨ متجر إلكتروني 100% • مخزون متجدد"}
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-2 text-[11px] text-[#dfc89d] font-bold bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
@@ -97,8 +107,8 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             {/* Original Store Logo */}
             <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#9e7d47]/70 shadow-sm bg-[#faf8f5] flex-shrink-0 group-hover:border-[#9e7d47] group-hover:scale-105 transition-all duration-300">
               <Image
-                src="/images/logo.png"
-                alt="Mol Sac Logo"
+                src="/images/logo-bidan.png"
+                alt="Boutique Bidan Logo"
                 fill
                 sizes="(max-width: 640px) 40px, 56px"
                 className="object-cover"
@@ -109,15 +119,15 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             {/* Typography */}
             <div className="flex flex-col">
               <div className="flex items-baseline gap-1.5 sm:gap-2">
-                <span className="text-lg sm:text-2xl font-extrabold tracking-[0.15em] sm:tracking-[0.2em] font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors leading-none">
-                  MOL SAC
+                <span className="text-lg sm:text-2xl font-extrabold tracking-[0.12em] sm:tracking-[0.16em] font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors leading-none">
+                  BOUTIQUE BIDAN
                 </span>
                 <span className="text-xs sm:text-base font-bold text-[#9e7d47] font-arabic-luxury leading-none">
-                  مول الصاك
+                  بوتيك بيدان
                 </span>
               </div>
               <span className="text-[10px] text-[#786e64] tracking-[0.2em] uppercase font-light mt-1 hidden sm:block">
-                {lang === "fr" ? "Haute Maroquinerie • Tétouan" : "حقائب فاخرة • تطوان"}
+                {lang === "fr" ? "Haute Maroquinerie • Maroc" : "حقائب فاخرة • المغرب"}
               </span>
             </div>
           </Link>
@@ -137,7 +147,61 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
           </div>
 
           {/* 3. Right: Luxury Action Buttons */}
-          <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            {/* Order Tracking Button */}
+            <button
+              type="button"
+              onClick={() => openTrackingModal()}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] hover:bg-[#f0ebe4] text-[#1a1614] border border-[#e8e2d8] transition-all shadow-sm cursor-pointer active:scale-95"
+              title={lang === "fr" ? "Suivre ma commande" : "تتبع طلبيتي"}
+            >
+              <PackageSearch className="w-3.5 h-3.5 text-[#9e7d47]" />
+              <span className="hidden md:inline">
+                {lang === "fr" ? "Suivi" : "تتبع طلبي"}
+              </span>
+            </button>
+
+            {/* Wishlist Filter Button */}
+            <button
+              type="button"
+              onClick={() => {
+                setOnlyFavorites(!onlyFavorites);
+                const el = document.getElementById("catalog");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }}
+              className={`relative inline-flex items-center gap-1 p-2 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-semibold border transition-all shadow-sm cursor-pointer active:scale-95 ${
+                onlyFavorites
+                  ? "bg-rose-50 text-rose-700 border-rose-300"
+                  : "bg-[#faf7f2] hover:bg-[#f0ebe4] text-[#1a1614] border-[#e8e2d8]"
+              }`}
+              title={lang === "fr" ? "Mes Favoris" : "المفضلة"}
+            >
+              <Heart
+                className={`w-3.5 h-3.5 ${
+                  onlyFavorites || wishlistCount > 0 ? "text-rose-500 fill-rose-500" : "text-[#9e7d47]"
+                }`}
+              />
+              {wishlistCount > 0 && (
+                <span className="text-[10px] font-bold">{wishlistCount}</span>
+              )}
+            </button>
+
+            {/* Cart Drawer Button */}
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs font-bold bg-[#1a1614] hover:bg-black text-[#dfc89d] shadow-sm transition-all cursor-pointer active:scale-95"
+              title={lang === "fr" ? "Mon Panier" : "سلة التسوق"}
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">{lang === "fr" ? "Panier" : "السلة"}</span>
+              {cartCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-[#d4af37] text-[#120d0a] text-[10px] font-black leading-none">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
             {/* Language Switcher Button */}
             <button
               onClick={() => onLanguageChange(lang === "fr" ? "ar" : "fr")}
@@ -150,17 +214,17 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
 
             {/* Direct WhatsApp Concierge Button */}
             <a
-              href="https://wa.me/212712128124?text=Salam%2C%20je%20vous%20contacte%20depuis%20le%20site%20officiel%20Mol%20Sac%20T%C3%A9touan"
+              href="https://wa.me/212712128124?text=Salam%2C%20je%20vous%20contacte%20depuis%20le%20site%20officiel%20Boutique%20Bidan"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all cursor-pointer active:scale-95"
+              className="relative hidden md:inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all cursor-pointer active:scale-95"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
               </span>
               <MessageCircle className="w-4 h-4 fill-white flex-shrink-0" />
-              <span className="hidden sm:inline tracking-wider font-semibold">
+              <span className="tracking-wider font-semibold">
                 {lang === "fr" ? "0712-128124" : "واتساب"}
               </span>
             </a>
@@ -190,32 +254,46 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-[64px] sm:top-[80px] bottom-0 bg-[#fdfcfb]/98 backdrop-blur-2xl border-t border-[#e8e2d8] z-40 overflow-y-auto animate-in slide-in-from-top duration-300 flex flex-col justify-between p-5 sm:p-6 text-[#1a1614]">
           <div className="space-y-6">
-            {/* Boutique Location Card inside menu */}
+            {/* Online Store Info Card inside menu */}
             <div className="p-4 rounded-2xl bg-white border border-[#e8e2d8] shadow-sm flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#faf5ee] border border-[#9e7d47]/20 flex items-center justify-center text-[#9e7d47]">
-                <MapPin className="w-5 h-5" />
+                <Truck className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs font-bold text-[#1a1614] font-serif-luxury">
-                  Kissaria Al Hamama, Magasin N°6
+                  Boutique 100% En Ligne • Maroc 🇲🇦
                 </p>
                 <p className="text-[11px] text-[#786e64]">
-                  Tétouan 🇲🇦 • Ouvert 7j/7 (10h - 21h30)
+                  Livraison 24h-48h • Service client 7j/7 (10h - 21h30)
                 </p>
               </div>
             </div>
 
             {/* Navigation Links */}
             <div className="space-y-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openTrackingModal();
+                }}
+                className="w-full flex items-center justify-between p-3.5 rounded-2xl text-sm font-bold text-[#1a1614] bg-[#faf5ee] hover:text-[#9e7d47] transition-all cursor-pointer"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="text-base">📦</span>
+                  <span>{lang === "ar" ? "تتبع طلبيتي الآن" : "Suivre ma commande"}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#9e7d47]/50 rtl:rotate-180" />
+              </button>
+
               {[
                 { href: "#catalog", labelFr: "Collection Complète", labelAr: "كامل المعروضات", icon: "✨" },
                 { href: "#catalog", labelFr: "Sacs à Main", labelAr: "حقائب راقية", icon: "👜" },
                 { href: "#catalog", labelFr: "Souliers & Escarpins", labelAr: "أحذية وسهرات", icon: "👠" },
                 { href: "#catalog", labelFr: "Châles & Pashminas", labelAr: "شيلان وحرير", icon: "🧣" },
                 { href: "#catalog", labelFr: "Foulards & Sebniya", labelAr: "سباني وأوشحة", icon: "🧕" },
-                { href: "#location", labelFr: "Adresse & Horaires", labelAr: "الموقع ومواعيد العمل", icon: "📍" },
-                { href: "https://instagram.com/mol_sac44", external: true, labelFr: "📸 Boutique @mol_sac44", labelAr: "📸 إنستغرام المحل @mol_sac44", icon: "🏬" },
-                { href: "https://instagram.com/molsac.express", external: true, labelFr: "🚚 Livraison @molsac.express", labelAr: "🚚 إنستغرام التوصيل @molsac.express", icon: "⚡" },
+                { href: "https://www.instagram.com/boutiquebidan/", external: true, labelFr: "📸 Instagram @boutiquebidan", labelAr: "📸 إنستغرام بوتيك بيدان @boutiquebidan", icon: "✨" },
+                { href: "https://wa.me/212712128124", external: true, labelFr: "🚚 Livraison Rapide Maroc", labelAr: "🚚 التوصيل السريع لجميع المدن", icon: "⚡" },
               ].map((link, idx) => (
                 <a
                   key={idx}
@@ -239,7 +317,7 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
           <div className="pt-6 border-t border-[#e8e2d8] space-y-3">
             {/* Big WhatsApp CTA */}
             <a
-              href="https://wa.me/212712128124?text=Salam%2C%20je%20souhaite%20commander%20chez%20Mol%20Sac%20T%C3%A9touan"
+              href="https://wa.me/212712128124?text=Salam%2C%20je%20souhaite%20commander%20chez%20Boutique%20Bidan"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-md"
@@ -249,7 +327,7 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
             </a>
 
             <div className="flex items-center justify-between px-2 pt-2 text-[11px] text-[#786e64]">
-              <span>Mol Sac Tétouan</span>
+              <span>Boutique Bidan</span>
               <Link href="/admin" className="text-[#9e7d47] font-semibold hover:underline">
                 {t.adminAccess}
               </Link>

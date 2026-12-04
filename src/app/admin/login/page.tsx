@@ -9,7 +9,7 @@ import { Lock, User, Shield, ArrowLeft, Loader2, Sparkles, CheckCircle2 } from "
 export default function AdminLoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("molsac2026");
+  const [password, setPassword] = useState("bidan2026");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
           <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
           <span>الرجوع للمتجر</span>
         </Link>
-        <span className="text-[11px] text-[#c5a880]/70 uppercase tracking-widest font-serif-luxury">تطوان 🇲🇦</span>
+        <span className="text-[11px] text-[#c5a880]/70 uppercase tracking-widest font-serif-luxury">المغرب 🇲🇦</span>
       </div>
 
       {/* Main Login Card */}
@@ -67,8 +67,8 @@ export default function AdminLoginPage() {
           <div className="text-center mb-8 relative z-10">
             <div className="relative w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-[#d4af37] shadow-[0_0_25px_rgba(212,175,55,0.35)] bg-[#0d0a08] mb-4">
               <Image
-                src="/images/logo.png"
-                alt="Mol Sac Logo"
+                src="/images/logo-bidan.png"
+                alt="Boutique Bidan Logo"
                 fill
                 className="object-cover"
                 priority
@@ -76,13 +76,13 @@ export default function AdminLoginPage() {
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-[#d4af37]/35 text-[#d4af37] text-xs font-semibold mb-2">
               <Shield className="w-3.5 h-3.5 text-[#d4af37]" />
-              <span className="tracking-wider">فضاء الإدارة • تطوان</span>
+              <span className="tracking-wider">فضاء الإدارة • متجر أونلاين</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold font-serif-luxury text-[#fbf8f3] tracking-wider">
-              MOL SAC
+              BOUTIQUE BIDAN
             </h1>
             <p className="text-xs text-[#c5a880] font-arabic-luxury mt-1">
-              لوحة التحكم الخاصة بمحل قيسارية الحمامة رقم 6
+              لوحة التحكم الخاصة بالمخزون الإلكتروني والطلبيات
             </p>
           </div>
 
@@ -137,7 +137,7 @@ export default function AdminLoginPage() {
                 <span>معلومات الدخول المحفوظة :</span>
               </div>
               <p>اسم المستخدم : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">admin</code></p>
-              <p>كلمة السر : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">molsac2026</code></p>
+              <p>كلمة السر : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">bidan2026</code></p>
             </div>
 
             {/* Submit button */}
@@ -164,7 +164,7 @@ export default function AdminLoginPage() {
 
       {/* Footer info */}
       <div className="text-center text-xs text-[#e8e0d5]/40 pb-2 relative z-10">
-        <p>مول الصاك • قيسارية الحمامة محل 6 • تطوان 🇲🇦</p>
+        <p>بوتيك بيدان • متجر إلكتروني 100% • توصيل لجميع المدن 🇲🇦</p>
       </div>
     </div>
   );

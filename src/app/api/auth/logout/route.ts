@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ADMIN_COOKIE_NAME } from "@/lib/auth";
 
 export async function POST() {
   const response = NextResponse.json({
@@ -6,7 +7,7 @@ export async function POST() {
     message: "Déconnexion réussie.",
   });
 
-  response.cookies.set("molsac_token", "", {
+  response.cookies.set(ADMIN_COOKIE_NAME, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

@@ -10,10 +10,14 @@ import {
   Images,
   ChevronLeft,
   ChevronRight,
+  Heart,
+  Plus,
+  BellRing,
 } from "lucide-react";
 import { Product } from "@/types";
 import { Language, translations } from "@/lib/translations";
 import { getProductImage, getAllProductImages } from "@/lib/images";
+import { useStore } from "@/context/StoreContext";
 
 interface ProductCardProps {
   product: Product;
@@ -33,6 +37,8 @@ export default function ProductCard({
   layoutMode = "grid",
 }: ProductCardProps) {
   const t = translations[lang];
+  const { addToCart, isWishlisted, toggleWishlist } = useStore();
+  const liked = isWishlisted(product.id);
   const allImages = getAllProductImages(product.images);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
@@ -59,8 +65,8 @@ export default function ProductCard({
   };
 
   // Pre-filled WhatsApp Concierge Message
-  const waTextFr = `Salam, je souhaite commander cet article chez Mol Sac Tétouan :\n• Modèle : ${product.name}\n• Prix : ${product.price} DH\nEst-il disponible en boutique (Kissaria Al Hamama) ou pour livraison ?`;
-  const waTextAr = `السلام عليكم، أرغب في حجز هذا المنتج من محل مول الصاك بتطوان:\n• الموديل : ${product.nameAr || product.name}\n• الثمن : ${product.price} درهم\nهل هو متوفر حالياً في قيسارية الحمامة ؟`;
+  const waTextFr = `Salam, je souhaite commander cet article chez Boutique Bidan :\n• Modèle : ${product.name}\n• Prix : ${product.price} DH\nEst-il disponible pour livraison ?`;
+  const waTextAr = `السلام عليكم، أرغب في طلب هذا المنتج من بوتيك بيدان:\n• الموديل : ${product.nameAr || product.name}\n• الثمن : ${product.price} درهم\nهل هو متوفر حالياً للتوصيل ؟`;
   const waUrl = `https://wa.me/212712128124?text=${encodeURIComponent(lang === "ar" ? waTextAr : waTextFr)}`;
 
   const isEditorial = layoutMode === "editorial";
@@ -133,15 +139,32 @@ export default function ProductCard({
             <span className="text-[#9e7d47] font-mono font-semibold ms-0.5">#{product.id}</span>
           </span>
 
-          {/* Multi-angle counter badge */}
-          {allImages.length > 1 && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold bg-[#1a1614]/85 text-[#dfc89d] border border-[#dfc89d]/30 backdrop-blur-md shadow-sm">
-              <Images className="w-3 h-3" />
-              <span>
-                {safeIdx + 1}/{allImages.length}
+          {/* Multi-angle counter + Wishlist Heart */}
+          <div className="flex items-center gap-1.5 pointer-events-auto">
+            {allImages.length > 1 && (
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold bg-[#1a1614]/85 text-[#dfc89d] border border-[#dfc89d]/30 backdrop-blur-md shadow-sm pointer-events-none">
+                <Images className="w-3 h-3" />
+                <span>
+                  {safeIdx + 1}/{allImages.length}
+                </span>
               </span>
-            </span>
-          )}
+            )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleWishlist(product.id);
+              }}
+              aria-label={liked ? "Retirer des favoris" : "Ajouter aux favoris"}
+              className={`w-7 h-7 rounded-full flex items-center justify-center backdrop-blur-md border shadow-sm transition-all cursor-pointer active:scale-90 ${
+                liked
+                  ? "bg-rose-50 border-rose-300 text-rose-500"
+                  : "bg-white/90 hover:bg-white border-[#e2dcd3] text-[#786e64] hover:text-rose-500"
+              }`}
+            >
+              <Heart className={`w-3.5 h-3.5 ${liked ? "fill-rose-500" : ""}`} />
+            </button>
+          </div>
         </div>
 
         {/* Angle prev/next hover arrows */}
@@ -287,7 +310,7 @@ export default function ProductCard({
           {/* Price Bar */}
           <div className="flex items-baseline justify-between">
             <span className="text-[10px] uppercase tracking-wider text-[#786e64] font-medium">
-              {lang === "fr" ? "Prix Boutique" : "الثمن بالمحل"}
+              {lang === "fr" ? "Prix" : "السعر"}
             </span>
             <div className="flex items-baseline transform group-hover:scale-105 origin-left rtl:origin-right transition-transform duration-300">
               <span className="text-xl sm:text-2xl font-bold font-serif-luxury text-[#1a1614] group-hover:text-[#9e7d47] transition-colors duration-300">
@@ -300,28 +323,53 @@ export default function ProductCard({
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-2 pt-0.5">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/wa flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm hover:shadow-[0_4px_16px_rgba(16,185,129,0.35)] transition-all duration-200 cursor-pointer active:scale-95"
-              title="Commander sur WhatsApp"
-            >
-              <MessageCircle className="w-3.5 h-3.5 fill-white flex-shrink-0 group-hover/wa:scale-110 group-hover/wa:-rotate-6 transition-transform duration-200" />
-              <span className="truncate">WhatsApp</span>
-            </a>
+          {product.inStock ? (
+            <div className="space-y-1.5 pt-0.5">
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => addToCart(product, 1)}
+                  className="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold bg-[#faf5ee] hover:bg-[#f0e6d6] text-[#8a6833] border border-[#d6c4a8] transition-all cursor-pointer active:scale-95"
+                  title={lang === "fr" ? "Ajouter au panier" : "أضف للسلة"}
+                >
+                  <Plus className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{lang === "fr" ? "Panier" : "للسلة"}</span>
+                </button>
 
-            <button
-              onClick={() => onReserve(product)}
-              disabled={!product.inStock}
-              className="group/cmd flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#1a1614] hover:bg-[#9e7d47] text-white shadow-sm hover:shadow-[0_4px_16px_rgba(158,125,71,0.35)] transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
-              title="Commander avec paiement à la livraison"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0 group-hover/cmd:-translate-y-0.5 group-hover/cmd:scale-110 transition-transform duration-200" />
-              <span className="truncate">{lang === "fr" ? "Commander" : "طلب 🚚"}</span>
-            </button>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => onReserve(product)}
+                  className="group/cmd flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#1a1614] hover:bg-[#9e7d47] text-white shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
+                  title={lang === "fr" ? "Commander maintenant (COD)" : "اطلبي الآن"}
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span className="truncate">{lang === "fr" ? "Commander" : "اطلبي 🚚"}</span>
+                </button>
+              </div>
+
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full group/wa flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
+                title="Commander sur WhatsApp"
+              >
+                <MessageCircle className="w-3.5 h-3.5 fill-white flex-shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          ) : (
+            <div className="space-y-1.5 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onQuickView?.(product)}
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition-all cursor-pointer active:scale-95"
+              >
+                <BellRing className="w-3.5 h-3.5" />
+                <span>{lang === "fr" ? "Prévenez-moi du retour" : "خبّرني منين يرجع 🔔"}</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

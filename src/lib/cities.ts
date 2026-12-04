@@ -1,0 +1,25 @@
+export const MOROCCAN_CITIES = [
+  "Casablanca (الدار البيضاء)",
+  "Rabat (الرباط)",
+  "Tanger (طنجة)",
+  "Tétouan (تطوان)",
+  "Marrakech (مراكش)",
+  "Fès (فاس)",
+  "Agadir (أكادير)",
+  "Meknès (مكناس)",
+  "Oujda (وجدة)",
+  "Kénitra (القنيطرة)",
+  "Salé (سلا)",
+  "Nador (الناظور)",
+  "Al Hoceima (الحسيمة)",
+  "Larache (العرائش)",
+  "Martil (مرتيل)",
+  "M'diq (المضيق)",
+  "Fnideq (الفنيدق)",
+  "Mohammedia (المحمدية)",
+  "El Jadida (الجديدة)",
+  "Béni Mellal (بني ملال)",
+  "Autre ville (مدينة أخرى)",
+];
+
+export const FREE_SHIPPING_THRESHOLD = 500;

@@ -16,7 +16,7 @@ class StoreLocationScreen extends StatelessWidget {
         backgroundColor: AppColors.surface,
         elevation: 0,
         title: const Text(
-          'Notre Boutique / المحل بتطوان',
+          'التوصيل والتواصل / Contact',
           style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 18),
         ),
         centerTitle: true,
@@ -26,7 +26,7 @@ class StoreLocationScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Store Hero Card
+            // Online Boutique Hero Card
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -48,8 +48,8 @@ class StoreLocationScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    width: 80,
-                    height: 80,
+                    width: 84,
+                    height: 84,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(color: AppColors.gold, width: 2),
@@ -62,7 +62,7 @@ class StoreLocationScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    padding: const EdgeInsets.all(4),
+                    padding: const EdgeInsets.all(3),
                     child: ClipOval(
                       child: Image.asset(
                         'assets/images/logo.png',
@@ -89,17 +89,17 @@ class StoreLocationScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   const Text(
-                    'قيسارية الحمامة، محل رقم 6، تطوان، المغرب',
+                    AppStrings.storeModeAr,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 14,
                     ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'Kissaria Al Hamama, Magasin N°6, Tétouan',
+                    AppStrings.storeMode,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.textSecondary,
@@ -109,57 +109,53 @@ class StoreLocationScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
 
-            // Exact Coordinates Display
+            // Online Delivery Guarantees
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.cardBorder),
               ),
-              child: const Row(
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.gps_fixed, color: AppColors.gold, size: 20),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'الإحداثيات الدقيقة (GPS)',
-                          style: TextStyle(color: AppColors.textMuted, fontSize: 11),
+                  Row(
+                    children: [
+                      Icon(Icons.local_shipping_outlined, color: AppColors.gold, size: 20),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'توصيل سريع 24h - 48h لجميع المدن المغربية 🇲🇦',
+                          style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 13),
                         ),
-                        Text(
-                          '${AppStrings.storeLatitude}, ${AppStrings.storeLongitude}',
-                          style: TextStyle(
-                            color: AppColors.goldLight,
-                            fontFamily: 'monospace',
-                            fontSize: 13,
-                          ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Icon(Icons.payments_outlined, color: AppColors.goldLight, size: 20),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'الدفع نقداً عند الاستلام والمعاينة (Cash on Delivery)',
+                          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 20),
-
-            // GPS Navigation Buttons
-            GoldButton(
-              text: 'Ouvrir dans Google Maps / خريطة',
-              icon: Icons.map_outlined,
-              onPressed: () => WhatsAppService.openGoogleMaps(),
-            ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 18),
 
             GoldButton(
-              text: 'Naviguer avec Waze / إتجاهات Waze',
-              icon: Icons.navigation_outlined,
-              isOutlined: true,
-              onPressed: () => WhatsAppService.openWaze(),
+              text: 'Commander sur WhatsApp / طلب عبر واتساب',
+              icon: Icons.chat_bubble_outline,
+              onPressed: () => WhatsAppService.openWhatsApp(),
             ),
             const SizedBox(height: 24),
 
@@ -186,7 +182,7 @@ class StoreLocationScreen extends StatelessWidget {
             _ContactCard(
               icon: FontAwesomeIcons.whatsapp,
               iconColor: AppColors.whatsapp,
-              title: 'WhatsApp Boutique / واتساب المحل',
+              title: 'WhatsApp Service Client / واتساب',
               subtitle: AppStrings.storePhone,
               actionText: 'Discuter',
               onTap: () => WhatsAppService.openWhatsApp(),
@@ -203,7 +199,7 @@ class StoreLocationScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // Horaires d'ouverture
+            // Customer service hours
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -215,17 +211,17 @@ class StoreLocationScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'أوقات العمل / Horaires',
+                    'أوقات خدمة الزبناء / Service Client',
                     style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 14),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'مفتوح طيلة أيام الأسبوع من الساعة 10:00 صباحاً إلى 21:30 مساءً.',
+                    'متاحون طيلة أيام الأسبوع من الساعة 10:00 صباحاً إلى 21:30 مساءً لتأكيد طلبياتكم.',
                     style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
                   ),
                   SizedBox(height: 4),
                   Text(
-                    'Ouvert 7j/7 de 10h00 à 21h30.',
+                    'Disponible 7j/7 de 10h00 à 21h30.',
                     style: TextStyle(color: AppColors.textMuted, fontSize: 12),
                   ),
                 ],
@@ -258,36 +254,56 @@ class _ContactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: ListTile(
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.black26,
-            shape: BoxShape.circle,
-            border: Border.all(color: (iconColor ?? AppColors.gold).withValues(alpha: 0.4)),
-          ),
-          child: Icon(icon, color: iconColor ?? AppColors.gold, size: 20),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.cardBorder),
         ),
-        title: Text(
-          title,
-          style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 13),
-        ),
-        subtitle: Text(
-          subtitle,
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
-        ),
-        trailing: TextButton(
-          onPressed: onTap,
-          child: Text(
-            actionText,
-            style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold),
-          ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: (iconColor ?? AppColors.gold).withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, color: iconColor ?? AppColors.gold, size: 22),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 13),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.gold.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColors.gold.withValues(alpha: 0.4)),
+              ),
+              child: Text(
+                actionText,
+                style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 11),
+              ),
+            ),
+          ],
         ),
       ),
     );

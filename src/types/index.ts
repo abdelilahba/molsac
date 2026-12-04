@@ -153,17 +153,12 @@ export interface ShopInfo {
 }
 
 export const SHOP_INFO: ShopInfo = {
-  name: "Mol Sac",
-  nameAr: "مول الصاك",
-  location: "Kissariat Al Hamama, Shop No. 6, Tétouan, Morocco",
-  locationAr: "قيسارية الحمامة، محل رقم 6، تطوان 🇲🇦",
-  coordinates: {
-    lat: 35.569764597671984,
-    lng: -5.385411343500036,
-  },
-  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=35.569764597671984,-5.385411343500036",
+  name: "Boutique Bidan",
+  nameAr: "بوتيك بيدان",
+  location: "Boutique 100% En Ligne • Livraison Maroc",
+  locationAr: "متجر إلكتروني 100% • توصيل لجميع المدن 🇲🇦",
   whatsapp: "0712-128124",
-  instagram: "@mol_sac44",
+  instagram: "@boutiquebidan",
   categories: [
     { key: "SAC", nameEn: "Bags", nameAr: "حقائب", icon: "👜" },
     { key: "CHAUSSURE", nameEn: "Shoes", nameAr: "أحذية", icon: "👠" },

@@ -23,7 +23,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchCtrl = TextEditingController();
-  final PageController _featuredPageCtrl = PageController(viewportFraction: 0.92);
+  final PageController _featuredPageCtrl =
+      PageController(viewportFraction: 0.92);
   final ScrollController _scrollCtrl = ScrollController();
   bool _showScrollToTop = false;
   List<FlashPromo> _promos = [];
@@ -248,7 +249,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: SafeArea(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,11 +263,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 height: 44,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  border: Border.all(color: AppColors.gold, width: 1.5),
+                                  border: Border.all(
+                                      color: AppColors.gold, width: 1.5),
                                   color: Colors.black38,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.gold.withValues(alpha: 0.2),
+                                      color:
+                                          AppColors.gold.withValues(alpha: 0.2),
                                       blurRadius: 8,
                                     ),
                                   ],
@@ -292,12 +296,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'MOL SAC • TÉTOUAN',
+                                    'BOUTIQUE BIDAN • MAROC',
                                     style: TextStyle(
                                       color: AppColors.goldLight,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w400,
-                                      letterSpacing: 2,
+                                      letterSpacing: 1.5,
                                     ),
                                   ),
                                 ],
@@ -305,28 +309,28 @@ class _HomeScreenState extends State<HomeScreen> {
                             ],
                           ),
 
-                          // Header Actions (Call, GPS & Order Tracking)
+                          // Header Actions (Call & Order Tracking)
                           Row(
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.local_shipping_outlined, color: AppColors.gold, size: 22),
+                                icon: const Icon(Icons.local_shipping_outlined,
+                                    color: AppColors.gold, size: 22),
                                 tooltip: 'تتبع الطلبية',
                                 onPressed: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (_) => const OrderTrackingScreen()),
+                                    MaterialPageRoute(
+                                        builder: (_) =>
+                                            const OrderTrackingScreen()),
                                   );
                                 },
                               ),
                               IconButton(
-                                icon: const Icon(Icons.phone_in_talk, color: AppColors.gold, size: 22),
+                                icon: const Icon(Icons.phone_in_talk,
+                                    color: AppColors.gold, size: 22),
                                 tooltip: 'Appeler',
-                                onPressed: () => WhatsAppService.makePhoneCall(),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.location_on_outlined, color: AppColors.goldLight, size: 22),
-                                tooltip: 'GPS Boutique',
-                                onPressed: () => WhatsAppService.openGoogleMaps(),
+                                onPressed: () =>
+                                    WhatsAppService.makePhoneCall(),
                               ),
                             ],
                           ),
@@ -339,7 +343,8 @@ class _HomeScreenState extends State<HomeScreen> {
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(60),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Row(
                     children: [
                       // Search bar
@@ -353,15 +358,20 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: TextField(
                             controller: _searchCtrl,
-                            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
+                            style: const TextStyle(
+                                color: AppColors.textPrimary, fontSize: 14),
                             onChanged: (val) => provider.setSearchQuery(val),
                             decoration: InputDecoration(
-                              hintText: 'Rechercher un sac, chaussures... / بحث',
-                              hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 13),
-                              prefixIcon: const Icon(Icons.search, color: AppColors.gold, size: 20),
+                              hintText:
+                                  'Rechercher un sac, chaussures... / بحث',
+                              hintStyle: const TextStyle(
+                                  color: AppColors.textMuted, fontSize: 13),
+                              prefixIcon: const Icon(Icons.search,
+                                  color: AppColors.gold, size: 20),
                               suffixIcon: _searchCtrl.text.isNotEmpty
                                   ? IconButton(
-                                      icon: const Icon(Icons.clear, color: AppColors.textMuted, size: 18),
+                                      icon: const Icon(Icons.clear,
+                                          color: AppColors.textMuted, size: 18),
                                       onPressed: () {
                                         _searchCtrl.clear();
                                         provider.setSearchQuery('');
@@ -369,7 +379,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     )
                                   : null,
                               border: InputBorder.none,
-                              contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                              contentPadding:
+                                  const EdgeInsets.symmetric(vertical: 10),
                             ),
                           ),
                         ),
@@ -385,7 +396,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           border: Border.all(color: AppColors.cardBorder),
                         ),
                         child: IconButton(
-                          icon: const Icon(Icons.tune, color: AppColors.gold, size: 20),
+                          icon: const Icon(Icons.tune,
+                              color: AppColors.gold, size: 20),
                           tooltip: 'Trier / تصفية',
                           onPressed: () => _showSortModal(context),
                         ),
@@ -403,7 +415,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
 
             // Featured Hero Carousel (Showcase VIP items)
-            if (provider.featuredProducts.isNotEmpty && provider.searchQuery.isEmpty)
+            if (provider.featuredProducts.isNotEmpty &&
+                provider.searchQuery.isEmpty)
               SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -412,7 +425,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
                       child: Row(
                         children: [
-                          Icon(Icons.auto_awesome, color: AppColors.gold, size: 18),
+                          Icon(Icons.auto_awesome,
+                              color: AppColors.gold, size: 18),
                           SizedBox(width: 8),
                           Text(
                             'المجموعة المميزة / Sélection VIP',
@@ -436,14 +450,18 @@ class _HomeScreenState extends State<HomeScreen> {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (_) => ProductDetailScreen(product: p)),
+                                MaterialPageRoute(
+                                    builder: (_) =>
+                                        ProductDetailScreen(product: p)),
                               );
                             },
                             child: Container(
                               margin: const EdgeInsets.symmetric(horizontal: 4),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: AppColors.gold.withValues(alpha: 0.4)),
+                                border: Border.all(
+                                    color:
+                                        AppColors.gold.withValues(alpha: 0.4)),
                               ),
                               clipBehavior: Clip.antiAlias,
                               child: Stack(
@@ -469,7 +487,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     padding: const EdgeInsets.all(14),
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.end,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           p.displayName,
@@ -483,7 +502,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                         const SizedBox(height: 2),
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
                                               '${p.price.toStringAsFixed(0)} MAD',
@@ -494,10 +514,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                               ),
                                             ),
                                             Container(
-                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 3),
                                               decoration: BoxDecoration(
-                                                gradient: AppColors.goldGradient,
-                                                borderRadius: BorderRadius.circular(6),
+                                                gradient:
+                                                    AppColors.goldGradient,
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
                                               ),
                                               child: Text(
                                                 p.images.length > 1
@@ -547,13 +572,17 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () => provider.setCategory(key),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
-                            gradient: isSelected ? AppColors.goldGradient : null,
+                            gradient:
+                                isSelected ? AppColors.goldGradient : null,
                             color: isSelected ? null : AppColors.card,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: isSelected ? Colors.transparent : AppColors.cardBorder,
+                              color: isSelected
+                                  ? Colors.transparent
+                                  : AppColors.cardBorder,
                             ),
                           ),
                           child: Row(
@@ -562,23 +591,33 @@ class _HomeScreenState extends State<HomeScreen> {
                               Text(
                                 label,
                                 style: TextStyle(
-                                  color: isSelected ? Colors.black : AppColors.textSecondary,
-                                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                  color: isSelected
+                                      ? Colors.black
+                                      : AppColors.textSecondary,
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.w500,
                                   fontSize: 12,
                                 ),
                               ),
                               if (count > 0) ...[
                                 const SizedBox(width: 6),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: isSelected ? Colors.black26 : AppColors.gold.withValues(alpha: 0.15),
+                                    color: isSelected
+                                        ? Colors.black26
+                                        : AppColors.gold
+                                            .withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(
                                     '$count',
                                     style: TextStyle(
-                                      color: isSelected ? Colors.black : AppColors.gold,
+                                      color: isSelected
+                                          ? Colors.black
+                                          : AppColors.gold,
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -598,30 +637,40 @@ class _HomeScreenState extends State<HomeScreen> {
             // Products Results Header
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       '${provider.products.length} منتجات معروضة',
-                      style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+                      style: const TextStyle(
+                          color: AppColors.textMuted, fontSize: 12),
                     ),
                     GestureDetector(
                       onTap: () => provider.toggleOnlyInStock(),
                       child: Row(
                         children: [
                           Icon(
-                            provider.onlyInStock ? Icons.check_box : Icons.check_box_outline_blank,
+                            provider.onlyInStock
+                                ? Icons.check_box
+                                : Icons.check_box_outline_blank,
                             size: 16,
-                            color: provider.onlyInStock ? AppColors.gold : AppColors.textMuted,
+                            color: provider.onlyInStock
+                                ? AppColors.gold
+                                : AppColors.textMuted,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             'المتوفر فقط',
                             style: TextStyle(
-                              color: provider.onlyInStock ? AppColors.gold : AppColors.textSecondary,
+                              color: provider.onlyInStock
+                                  ? AppColors.gold
+                                  : AppColors.textSecondary,
                               fontSize: 12,
-                              fontWeight: provider.onlyInStock ? FontWeight.bold : FontWeight.normal,
+                              fontWeight: provider.onlyInStock
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
                             ),
                           ),
                         ],
@@ -655,11 +704,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.inventory_2_outlined, color: AppColors.textMuted, size: 54),
+                      const Icon(Icons.inventory_2_outlined,
+                          color: AppColors.textMuted, size: 54),
                       const SizedBox(height: 16),
                       const Text(
                         'Aucun produit trouvé / لا توجد منتجات',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
+                        style: TextStyle(
+                            color: AppColors.textSecondary, fontSize: 15),
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
@@ -697,7 +748,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => ProductDetailScreen(product: product),
+                              builder: (_) =>
+                                  ProductDetailScreen(product: product),
                             ),
                           );
                         },

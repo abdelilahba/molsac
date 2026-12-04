@@ -21,11 +21,11 @@ void main() {
     ),
   );
 
-  runApp(const MolSacApp());
+  runApp(const BoutiqueBidanApp());
 }
 
-class MolSacApp extends StatelessWidget {
-  const MolSacApp({super.key});
+class BoutiqueBidanApp extends StatelessWidget {
+  const BoutiqueBidanApp({super.key});
 
   @override
   Widget build(BuildContext context) {

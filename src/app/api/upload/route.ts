@@ -3,14 +3,21 @@ import { v2 as cloudinary } from "cloudinary";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
+import { getRequestAdmin } from "@/lib/auth";
 
-// Configure Cloudinary
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || "c0tbmpml",
-  api_key: process.env.CLOUDINARY_API_KEY || "847881296782246",
-  api_secret: process.env.CLOUDINARY_API_SECRET || "7P0tj1mrmN4qWbD_Jkb9UhIpNj4",
-  secure: true,
-});
+const cloudinaryCloudName = process.env.CLOUDINARY_CLOUD_NAME;
+const cloudinaryApiKey = process.env.CLOUDINARY_API_KEY;
+const cloudinaryApiSecret = process.env.CLOUDINARY_API_SECRET;
+const hasCloudinaryConfig = Boolean(cloudinaryCloudName && cloudinaryApiKey && cloudinaryApiSecret);
+
+if (hasCloudinaryConfig) {
+  cloudinary.config({
+    cloud_name: cloudinaryCloudName,
+    api_key: cloudinaryApiKey,
+    api_secret: cloudinaryApiSecret,
+    secure: true,
+  });
+}
 
 function getExtFromMime(mimeType: string, originalName?: string): string {
   if (mimeType === "image/png") return ".png";
@@ -33,18 +40,22 @@ async function uploadSingleFile(file: File): Promise<string> {
   const base64Data = buffer.toString("base64");
   const fileUri = `data:${mimeType};base64,${base64Data}`;
 
-  // 1. Primary: Upload to Cloudinary with automatic WebP compression & CDN distribution
-  try {
-    const uploadResult = await cloudinary.uploader.upload(fileUri, {
-      folder: "molsac_products",
-      transformation: [{ quality: "auto", fetch_format: "auto" }],
-    });
+  // 1. Primary: Upload to Cloudinary when configured in .env
+  if (hasCloudinaryConfig) {
+    try {
+      const uploadResult = await cloudinary.uploader.upload(fileUri, {
+        folder: "boutique_bidan_products",
+        transformation: [{ quality: "auto", fetch_format: "auto" }],
+      });
 
-    if (uploadResult && uploadResult.secure_url) {
-      return uploadResult.secure_url;
+      if (uploadResult && uploadResult.secure_url) {
+        return uploadResult.secure_url;
+      }
+    } catch (cloudErr) {
+      console.warn("Cloudinary upload failed, trying local public/uploads fallback:", cloudErr);
     }
-  } catch (cloudErr) {
-    console.warn("Cloudinary upload failed, trying local public/uploads fallback:", cloudErr);
+  } else {
+    console.warn("Cloudinary env vars missing; using local/data fallback.");
   }
 
   // 2. Secondary Fallback: Save to local public/uploads/products directory (compact URL path)
@@ -66,6 +77,13 @@ async function uploadSingleFile(file: File): Promise<string> {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!getRequestAdmin(req)) {
+      return NextResponse.json(
+        { success: false, error: "Action non autorisée. Veuillez vous connecter." },
+        { status: 401 }
+      );
+    }
+
     const formData = await req.formData();
 
     // Collect either `files` (multi-upload) or single `file`

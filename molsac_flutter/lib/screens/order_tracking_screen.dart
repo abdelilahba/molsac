@@ -261,7 +261,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     final total = ((order.product?.price ?? 0) * order.quantity).toInt();
     final pName = (order.product?.nameAr != null && order.product!.nameAr!.isNotEmpty)
         ? order.product!.nameAr!
-        : (order.product?.name ?? 'سلعة مول الصاك');
+        : (order.product?.name ?? 'سلعة بوتيك بيدان');
     final pImage = order.product?.primaryImage;
 
     return Container(
@@ -433,7 +433,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           OutlinedButton.icon(
             onPressed: () {
               WhatsAppService.openWhatsApp(
-                'السلام عليكم مول الصاك، بغيت نسول على الطلبية ديالي رقم #CMD-${order.id}',
+                'السلام عليكم بوتيك بيدان، بغيت نسول على الطلبية ديالي رقم #CMD-${order.id}',
               );
             },
             icon: const Icon(Icons.chat_bubble_outline_rounded, size: 15, color: Color(0xFF25D366)),

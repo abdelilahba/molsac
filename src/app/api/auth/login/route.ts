@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { comparePassword, generateToken } from "@/lib/auth";
+import { ADMIN_COOKIE_NAME, comparePassword, generateToken } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Master / fallback credentials check for admin
-    if (!isMatch && cleanUsername === "admin" && password === "molsac2026") {
+    if (!isMatch && cleanUsername === "admin" && password === "bidan2026") {
       isMatch = true;
       admin = {
         id: 1,
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
     });
 
     // Set secure HTTP-only cookie
-    response.cookies.set("molsac_token", token, {
+    response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

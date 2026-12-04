@@ -6,7 +6,7 @@ import {
   X,
   MessageCircle,
   ShoppingBag,
-  MapPin,
+  ShieldCheck,
   Truck,
   ChevronLeft,
   ChevronRight,
@@ -15,10 +15,16 @@ import {
   ZoomOut,
   LayoutGrid,
   Maximize2,
+  Heart,
+  Plus,
+  BellRing,
+  CheckCircle2,
+  Loader2,
 } from "lucide-react";
 import { Product } from "@/types";
 import { Language, translations } from "@/lib/translations";
 import { getAllProductImages } from "@/lib/images";
+import { useStore } from "@/context/StoreContext";
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -35,9 +41,14 @@ export default function QuickViewModal({
   onClose,
   onReserve,
 }: QuickViewModalProps) {
+  const { addToCart, isWishlisted, toggleWishlist, markViewed } = useStore();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const [galleryMode, setGalleryMode] = useState<"carousel" | "allGrid">("carousel");
+  const [alertPhone, setAlertPhone] = useState("");
+  const [alertSending, setAlertSending] = useState(false);
+  const [alertSent, setAlertSent] = useState(false);
+  const [alertError, setAlertError] = useState("");
 
   const images = product ? getAllProductImages(product.images) : [];
   const totalImages = images.length;
@@ -46,7 +57,12 @@ export default function QuickViewModal({
     setActiveIndex(0);
     setIsZoomed(false);
     setGalleryMode("carousel");
-  }, [product?.id, isOpen]);
+    setAlertSent(false);
+    setAlertError("");
+    if (isOpen && product) {
+      markViewed(product.id);
+    }
+  }, [product?.id, isOpen, product, markViewed]);
 
   const handlePrev = useCallback(() => {
     if (totalImages <= 1) return;
@@ -75,13 +91,13 @@ export default function QuickViewModal({
 
   const t = translations[lang];
   const safeIdx = activeIndex < totalImages ? activeIndex : 0;
-  const currentImage = images[safeIdx] || images[0] || "/images/logo.png";
+  const currentImage = images[safeIdx] || images[0] || "/images/logo-bidan.png";
   const displayName = lang === "ar" && product.nameAr ? product.nameAr : product.name;
   const secondaryName = lang === "ar" ? product.name : product.nameAr;
   const description = lang === "ar" && product.descriptionAr ? product.descriptionAr : product.description;
 
-  const waTextFr = `Salam, je souhaite acheter cet article vu sur le site Mol Sac :\n• Modèle : ${product.name}\n• Prix : ${product.price} DH\nEst-il disponible pour retrait ou livraison ?`;
-  const waTextAr = `السلام عليكم، أرغب في شراء هذا المنتج من موقع مول الصاك:\n• الموديل : ${product.nameAr || product.name}\n• الثمن : ${product.price} درهم\nهل هو متوفر للاستلام أو التوصيل ؟`;
+  const waTextFr = `Salam, je souhaite acheter cet article vu sur le site Boutique Bidan :\n• Modèle : ${product.name}\n• Prix : ${product.price} DH\nEst-il disponible pour retrait ou livraison ?`;
+  const waTextAr = `السلام عليكم، أرغب في شراء هذا المنتج من موقع بوتيك بيدان:\n• الموديل : ${product.nameAr || product.name}\n• الثمن : ${product.price} درهم\nهل هو متوفر للاستلام أو التوصيل ؟`;
   const waUrl = `https://wa.me/212712128124?text=${encodeURIComponent(lang === "ar" ? waTextAr : waTextFr)}`;
 
   return (
@@ -245,7 +261,7 @@ export default function QuickViewModal({
                     {product.inStock ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50/95 text-emerald-800 border border-emerald-200 shadow-sm backdrop-blur-md">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>{lang === "fr" ? "Disponible au Magasin (Kissaria N°6)" : "متوفر في قيسارية الحمامة"}</span>
+                        <span>{lang === "fr" ? "Disponible en stock • Livraison Maroc" : "متوفر في المخزون • توصيل سريع"}</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50/95 text-rose-800 border border-rose-200 shadow-sm backdrop-blur-md">
@@ -323,7 +339,7 @@ export default function QuickViewModal({
               <div className="pe-8">
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="text-[11px] text-[#8a6833] uppercase tracking-[0.2em] font-semibold block">
-                    Maison Mol Sac Tétouan
+                    Boutique Bidan • En Ligne
                   </span>
                   <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#1a1614] text-[#dfc89d]">
                     Réf #{product.id}
@@ -339,15 +355,30 @@ export default function QuickViewModal({
                 )}
               </div>
 
-              {/* Price Tag */}
-              <div className="flex items-baseline gap-2 pt-1 pb-3 border-b border-[#e8e2d8]">
-                <span className="text-3xl sm:text-4xl font-extrabold font-serif-luxury text-[#1a1614]">
-                  {product.price}
-                </span>
-                <span className="text-base font-bold text-[#8a6833]">DH</span>
-                <span className="text-xs text-[#786e64] ms-2">
-                  {lang === "fr" ? "(Prix direct boutique)" : "(سعر المحل المباشر)"}
-                </span>
+              {/* Price Tag & Wishlist Toggle */}
+              <div className="flex items-center justify-between gap-2 pt-1 pb-3 border-b border-[#e8e2d8]">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-3xl sm:text-4xl font-extrabold font-serif-luxury text-[#1a1614]">
+                    {product.price}
+                  </span>
+                  <span className="text-base font-bold text-[#8a6833]">DH</span>
+                  <span className="text-xs text-[#786e64] ms-1">
+                    {lang === "fr" ? "(En ligne)" : "(متجر إلكتروني)"}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => toggleWishlist(product.id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                    isWishlisted(product.id)
+                      ? "bg-rose-50 border-rose-300 text-rose-600"
+                      : "bg-[#faf8f5] border-[#e2dcd3] text-[#574e46] hover:border-rose-300 hover:text-rose-500"
+                  }`}
+                >
+                  <Heart className={`w-3.5 h-3.5 ${isWishlisted(product.id) ? "fill-rose-500" : ""}`} />
+                  <span>{isWishlisted(product.id) ? (lang === "fr" ? "Favori" : "مفضلة") : (lang === "fr" ? "Sauver" : "حفظ")}</span>
+                </button>
               </div>
 
               {/* Description */}
@@ -394,31 +425,116 @@ export default function QuickViewModal({
                   </span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#faf8f5] border border-[#e8e2d8]">
-                  <MapPin className="w-4 h-4 text-[#9e7d47] flex-shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#9e7d47] flex-shrink-0" />
                   <span className="text-[11px] text-[#574e46]">
-                    {lang === "fr" ? "Retrait Tétouan Kissaria 6" : "استلام فوري بتطوان"}
+                    {lang === "fr" ? "Paiement à la livraison COD" : "الدفع عند الاستلام"}
                   </span>
                 </div>
               </div>
+
+              {/* Back-in-Stock Alert Box when Out of Stock */}
+              {!product.inStock && (
+                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
+                    <BellRing className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>
+                      {lang === "fr"
+                        ? "Rupture de stock — Soyez prévenu dès le retour !"
+                        : "نفذت الكمية — بغيتي نخبروك ملي يرجع متوفر ؟"}
+                    </span>
+                  </div>
+                  {alertSent ? (
+                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 bg-white/80 p-2.5 rounded-xl border border-emerald-200">
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <span>
+                        {lang === "fr"
+                          ? "Enregistré ! Nous vous contacterons dès son retour."
+                          : "تم تسجيل رقمك بنجاح ! غادي نراسلوك فـ الواتساب غير يرجع."}
+                      </span>
+                    </div>
+                  ) : (
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        setAlertError("");
+                        if (alertPhone.trim().length < 8) {
+                          setAlertError(lang === "fr" ? "Numéro invalide" : "رقم الهاتف غير صحيح");
+                          return;
+                        }
+                        setAlertSending(true);
+                        try {
+                          const res = await fetch("/api/stock-alerts", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              productId: product.id,
+                              customerPhone: alertPhone.trim(),
+                            }),
+                          });
+                          const json = await res.json();
+                          if (!res.ok || !json.success) {
+                            throw new Error(json.error || "Erreur");
+                          }
+                          setAlertSent(true);
+                        } catch {
+                          setAlertError(lang === "fr" ? "Erreur d'enregistrement" : "تعذر التسجيل، جرب مرة أخرى");
+                        } finally {
+                          setAlertSending(false);
+                        }
+                      }}
+                      className="flex gap-2"
+                    >
+                      <input
+                        type="tel"
+                        value={alertPhone}
+                        onChange={(e) => setAlertPhone(e.target.value)}
+                        placeholder="06 XX XX XX XX"
+                        className="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs text-[#1a1614] focus:outline-none focus:border-[#9e7d47]"
+                      />
+                      <button
+                        type="submit"
+                        disabled={alertSending}
+                        className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                      >
+                        {alertSending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                        <span>{lang === "fr" ? "Prévenir" : "أعلمني"}</span>
+                      </button>
+                    </form>
+                  )}
+                  {alertError && <p className="text-[11px] text-rose-600 font-semibold">{alertError}</p>}
+                </div>
+              )}
             </div>
 
             {/* CTAs */}
             <div className="space-y-2.5 pt-4 border-t border-[#e8e2d8]">
-              <button
-                onClick={() => {
-                  onClose();
-                  onReserve(product);
-                }}
-                disabled={!product.inStock}
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#1a1614] hover:bg-[#2d2724] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer active:scale-98 disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>
-                  {lang === "fr"
-                    ? "Commander (Paiement à la livraison)"
-                    : "طلب سريع (الدفع عند الاستلام)"}
-                </span>
-              </button>
+              {product.inStock && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(product, 1);
+                      onClose();
+                    }}
+                    className="py-3.5 px-4 rounded-2xl bg-[#faf5ee] hover:bg-[#f0e6d6] text-[#8a6833] border border-[#d6c4a8] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>{lang === "fr" ? "Ajouter au panier" : "أضف للسلة 🛍️"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onReserve(product);
+                    }}
+                    className="py-3.5 px-4 rounded-2xl bg-[#1a1614] hover:bg-[#2d2724] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer active:scale-98"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>{lang === "fr" ? "Commander (COD)" : "طلب سريع (كاش)"}</span>
+                  </button>
+                </div>
+              )}
 
               <a
                 href={waUrl}

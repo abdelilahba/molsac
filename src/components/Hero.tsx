@@ -96,7 +96,7 @@ export default function Hero({ lang }: HeroProps) {
 
   const current = spotlights[activeSpotlight] || spotlights[0] || FALLBACK_SPOTLIGHTS[0];
   const currentImages = getAllProductImages(current.images);
-  const currentImg = currentImages[0] || "/images/logo.png";
+  const currentImg = currentImages[0] || "/images/logo-bidan.png";
   const currentTitle = lang === "ar" && current.nameAr ? current.nameAr : current.name;
 
   return (
@@ -112,7 +112,7 @@ export default function Hero({ lang }: HeroProps) {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
               </span>
               <span className="tracking-wider uppercase font-semibold text-[#1a1614]">
-                {lang === "fr" ? "Kissaria Al Hamama N°6, Tétouan 🇲🇦" : "قيسارية الحمامة رقم 6، تطوان 🇲🇦"}
+                {lang === "fr" ? "Boutique 100% En Ligne • Maroc 🇲🇦" : "متجر إلكتروني 100% • توصيل سريع 🇲🇦"}
               </span>
               <span className="text-[#9e7d47] font-semibold hidden sm:inline">• {lang === "fr" ? "Ouvert 7j/7" : "مفتوح 7/7"}</span>
             </div>
@@ -120,10 +120,10 @@ export default function Hero({ lang }: HeroProps) {
             {/* Giant Editorial Title */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-3">
               <span className="block font-serif-luxury text-[#1a1614] tracking-wide">
-                MOL SAC
+                BOUTIQUE BIDAN
               </span>
               <span className="text-xl sm:text-3xl font-light text-[#9e7d47] tracking-wide mt-1 block">
-                {lang === "fr" ? "Haute Maroquinerie & Mode à Tétouan" : "أرقى الحقائب، الأحذية، الشيلان والسباني"}
+                {lang === "fr" ? "Haute Maroquinerie & Mode en Ligne" : "أرقى الحقائب، الأحذية، الشيلان والسباني"}
               </span>
             </h1>
 
@@ -145,7 +145,7 @@ export default function Hero({ lang }: HeroProps) {
               </a>
 
               <a
-                href="https://wa.me/212712128124?text=Salam%2C%20je%20souhaite%20d%C3%A9couvrir%20vos%20nouveaut%C3%A9s%20chez%20Mol%20Sac%20T%C3%A9touan"
+                href="https://wa.me/212712128124?text=Salam%2C%20je%20souhaite%20d%C3%A9couvrir%20vos%20nouveaut%C3%A9s%20chez%20Boutique%20Bidan"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all cursor-pointer active:scale-95"

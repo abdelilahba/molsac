@@ -331,7 +331,7 @@ export default function PromoFormModal({
                   type="text"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="MOLSAC30"
+                  placeholder="BIDAN30"
                   dir="ltr"
                   className="w-full bg-[#100c0a] border border-[#d4af37]/30 rounded-xl px-3.5 py-2.5 pl-9 text-white font-mono uppercase tracking-wider focus:outline-none focus:border-[#d4af37]"
                 />

@@ -7,7 +7,7 @@ async function main() {
   console.log("🌱 Starting seed via node...");
 
   // 1. Seed Admin
-  const adminPasswordHash = await bcrypt.hash("molsac2026", 10);
+  const adminPasswordHash = await bcrypt.hash("bidan2026", 10);
   const admin = await prisma.admin.upsert({
     where: { username: "admin" },
     update: { passwordHash: adminPasswordHash },
@@ -147,7 +147,7 @@ async function main() {
         productId: createdProducts[0].id,
         quantity: 1,
         status: "PENDING",
-        notes: "Livraison demandée sur Tétouan - Wilaya.",
+        notes: "Livraison demandée sur Casablanca.",
       },
     });
 
@@ -158,7 +158,7 @@ async function main() {
         productId: createdProducts[3].id,
         quantity: 1,
         status: "CONFIRMED",
-        notes: "Passage prévu au local n°6 pour récupération.",
+        notes: "Livraison express à domicile.",
       },
     });
     console.log("✅ Created 2 sample orders.");

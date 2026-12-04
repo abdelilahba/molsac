@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { verifyToken, TokenPayload } from "@/lib/auth";
+import { getRequestAdmin } from "@/lib/auth";
 import { DEFAULT_PRODUCTS } from "@/data/defaultProducts";
 
 const inMemoryOrders: any[] = [
@@ -11,7 +11,7 @@ const inMemoryOrders: any[] = [
     productId: 1,
     quantity: 1,
     status: "PENDING",
-    notes: "Livraison demandée sur Tétouan - Wilaya.",
+    notes: "Livraison demandée sur Casablanca.",
     createdAt: "2026-03-01T11:00:00.000Z",
     product: DEFAULT_PRODUCTS[0],
   },
@@ -31,11 +31,7 @@ const inMemoryOrders: any[] = [
 // GET /api/orders (Protected)
 export async function GET(req: NextRequest) {
   try {
-    const token = req.cookies.get("molsac_token")?.value;
-    const authHeader = req.headers.get("authorization")?.replace("Bearer ", "");
-    const activeToken = token || authHeader;
-
-    if (!activeToken || !verifyToken<TokenPayload>(activeToken)) {
+    if (!getRequestAdmin(req)) {
       return NextResponse.json(
         { success: false, error: "Non autorisé. Veuillez vous connecter." },
         { status: 401 }
@@ -123,7 +119,7 @@ export async function POST(req: NextRequest) {
     if (!product) {
       product = DEFAULT_PRODUCTS.find((p) => p.id === pId) || {
         id: pId,
-        name: "Article Mol Sac",
+        name: "Article Boutique Bidan",
         price: 250,
       };
     }

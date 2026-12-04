@@ -1,15 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { verifyToken, TokenPayload } from "@/lib/auth";
+import { getRequestAdmin } from "@/lib/auth";
 
 // POST /api/stock-alerts/notify (Protected)
 export async function POST(req: NextRequest) {
   try {
-    const token = req.cookies.get("molsac_token")?.value;
-    const authHeader = req.headers.get("authorization")?.replace("Bearer ", "");
-    const activeToken = token || authHeader;
-
-    if (!activeToken || !verifyToken<TokenPayload>(activeToken)) {
+    if (!getRequestAdmin(req)) {
       return NextResponse.json({ success: false, error: "Non autorisé." }, { status: 401 });
     }
 
@@ -56,7 +52,7 @@ export async function POST(req: NextRequest) {
       const pName = a.product?.nameAr || a.product?.name || "المنتج";
       const rawPhone = a.customerPhone.replace(/^0/, "212").replace(/[^0-9]/g, "");
       const msg = encodeURIComponent(
-        `السلام عليكم لالة 🌸\n\nبشرى سارة من *مول الصاك* (تطوان) ✨\nالموديل اللي كنتي طلبتي منا إشعار عليه: *${pName}* رجع متوفر فالمخزون!\n\nيمكن ليك تدوزي لـ قيسارية الحمامة محل 6 أو تطلبي مباشرة فالتطبيق/الموقع.\nمرحباً بك! 💕`
+        `السلام عليكم لالة 🌸\n\nبشرى سارة من *بوتيك بيدان* ✨\nالموديل اللي كنتي طلبتي منا إشعار عليه: *${pName}* رجع متوفر فالمخزون!\n\nيمكن ليك تطلبي مباشرة عبر الموقع أو التطبيق مع توصيل سريع لجميع مدن المغرب.\nمرحباً بك! 💕`
       );
       const whatsappUrl = `https://wa.me/${rawPhone}?text=${msg}`;
 

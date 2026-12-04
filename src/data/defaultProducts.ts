@@ -145,7 +145,7 @@ export const DEFAULT_PRODUCTS: StaticProduct[] = [
   },
   {
     id: 9,
-    name: "Châle Cachemire Royal Tétouan",
+    name: "Châle Cachemire Royal",
     nameAr: "شال كشمير راقي ناعم ودافئ",
     description: "Grand châle doux et soyeux en finition cachemire avec franges raffinées. Confort absolu pour toutes les saisons.",
     descriptionAr: "شال فاخر بقماش الكشمير الناعم بتطريز أنيق وأهداب راقية يمنحك دفئاً وأناقة في خرجاتك ومناسباتك.",

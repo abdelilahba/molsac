@@ -59,7 +59,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                   index: 0,
                   icon: Icons.storefront_outlined,
                   activeIcon: Icons.storefront,
-                  label: 'المحل',
+                  label: 'المتجر',
                 ),
                 _buildNavItem(
                   index: 1,
@@ -76,9 +76,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 ),
                 _buildNavItem(
                   index: 3,
-                  icon: Icons.location_on_outlined,
-                  activeIcon: Icons.location_on,
-                  label: 'GPS تطوان',
+                  icon: Icons.support_agent_outlined,
+                  activeIcon: Icons.support_agent,
+                  label: 'التواصل',
                 ),
               ],
             ),

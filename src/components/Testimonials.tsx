@@ -29,9 +29,9 @@ export default function Testimonials({ lang }: TestimonialsProps) {
       date: "Il y a 1 semaine",
       dateAr: "منذ أسبوع",
       textFr:
-        "Cliente fidèle de la boutique à Kissaria Al Hamama. Toujours les plus beaux modèles de Tétouan et un accueil irréprochable.",
+        "Cliente fidèle de Boutique Bidan en ligne. Toujours les plus beaux modèles et une livraison impeccable.",
       textAr:
-        "زبونة دائمة لمحل مول الصاك بقيسارية الحمامة. دائماً أفضل تشكيلات الحقائب في تطوان واستقبال في غاية اللطف.",
+        "زبونة دائمة لبوتيك بيدان أونلاين. دائماً أفضل تشكيلات الحقائب وتوصيل سريع وتعامل في غاية اللطف.",
       itemFr: "Cabas Cuir Caramel",
       itemAr: "حقيبة كاباس كاراميل",
     },
@@ -65,8 +65,8 @@ export default function Testimonials({ lang }: TestimonialsProps) {
           </h2>
           <p className="text-xs sm:text-sm text-[#6b6259] mt-2 font-light">
             {lang === "fr"
-              ? "Rejoignez des centaines de clientes satisfaites à Tétouan et dans tout le Royaume."
-              : "انضموا إلى مئات الزبونات الوفيات بتطوان وكافة المدن المغربية."}
+              ? "Rejoignez des centaines de clientes satisfaites partout au Maroc."
+              : "انضموا إلى مئات الزبونات الوفيات في كافة المدن المغربية."}
           </p>
         </div>
 

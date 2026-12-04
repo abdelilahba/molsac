@@ -68,13 +68,13 @@ export default function App() {
   const openWhatsApp = (productName?: string, price?: number) => {
     let msg =
       lang === "ar"
-        ? "السلام عليكم، أتواصل معكم عبر تطبيق مول الصاك بتطوان."
-        : "Salam, je vous contacte depuis l'application officielle Mol Sac Tétouan.";
+        ? "السلام عليكم، أتواصل معكم عبر تطبيق بوتيك بيدان بتطوان."
+        : "Salam, je vous contacte depuis l'application officielle Boutique Bidan Tétouan.";
     if (productName && price) {
       msg =
         lang === "ar"
-          ? `السلام عليكم، أرغب في طلب هذا الموديل من محل مول الصاك بتطوان:\n• الموديل : ${productName}\n• الثمن : ${price} درهم\nهل هو متوفر حالياً بقيسارية الحمامة ؟`
-          : `Salam, je souhaite commander cet article chez Mol Sac Tétouan :\n• Modèle : ${productName}\n• Prix : ${price} DH\nEst-il disponible à Kissaria Al Hamama ?`;
+          ? `السلام عليكم، أرغب في طلب هذا الموديل من بوتيك بيدان بتطوان:\n• الموديل : ${productName}\n• الثمن : ${price} درهم\nهل هو متوفر حالياً بقيسارية الحمامة ؟`
+          : `Salam, je souhaite commander cet article chez Boutique Bidan :\n• Modèle : ${productName}\n• Prix : ${price} DH\nEst-il disponible à Kissaria Al Hamama ?`;
     }
     const url = `whatsapp://send?phone=212712128124&text=${encodeURIComponent(msg)}`;
     Linking.canOpenURL(url).then((supported) => {
@@ -175,8 +175,8 @@ export default function App() {
           />
           <View>
             <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}>
-              <Text style={styles.brandTitle}>MOL SAC</Text>
-              <Text style={styles.brandArabic}>مول الصاك</Text>
+              <Text style={styles.brandTitle}>BOUTIQUE BIDAN</Text>
+              <Text style={styles.brandArabic}>بوتيك بيدان</Text>
             </View>
             <Text style={styles.brandSubtitle}>Kissaria Al Hamama N°6, Tétouan 🇲🇦</Text>
           </View>
@@ -508,7 +508,7 @@ export default function App() {
               style={styles.boutiqueImg}
             />
             <View style={styles.boutiqueHeroOverlay}>
-              <Text style={styles.boutiqueHeroTitle}>MOL SAC • مول الصاك</Text>
+              <Text style={styles.boutiqueHeroTitle}>BOUTIQUE BIDAN • بوتيك بيدان</Text>
               <Text style={styles.boutiqueHeroSub}>Kissaria Al Hamama, Magasin N°6, Tétouan 🇲🇦</Text>
             </View>
           </View>
@@ -551,9 +551,9 @@ export default function App() {
 
           <TouchableOpacity
             style={styles.instaBanner}
-            onPress={() => Linking.openURL("https://instagram.com/mol_sac44")}
+            onPress={() => Linking.openURL("https://instagram.com/boutique.bidan")}
           >
-            <Text style={styles.instaBannerText}>📸 Suivez-nous sur Instagram @mol_sac44</Text>
+            <Text style={styles.instaBannerText}>📸 Suivez-nous sur Instagram @boutique.bidan</Text>
           </TouchableOpacity>
           <View style={{ height: 40 }} />
         </ScrollView>

@@ -75,8 +75,8 @@ export const DEFAULT_STORIES: MobileStory[] = [
     tag: "Kissaria Al Hamama",
     tagAr: "قيسارية الحمامة",
     image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85",
-    caption: "Bienvenue chez Mol Sac ! Kissaria Al Hamama, Magasin N°6 à Tétouan. Ouvert 7j/7 de 10h à 21h30.",
-    captionAr: "مرحباً بكم في محلكم مول الصاك ! قيسارية الحمامة، محل رقم 6 بتطوان. مفتوح يومياً من 10:00 إلى 21:30.",
+    caption: "Bienvenue chez Boutique Bidan ! Kissaria Al Hamama, Magasin N°6 à Tétouan. Ouvert 7j/7 de 10h à 21h30.",
+    captionAr: "مرحباً بكم في بوتيك بيدان ! قيسارية الحمامة، محل رقم 6 بتطوان. مفتوح يومياً من 10:00 إلى 21:30.",
   },
 ];
 

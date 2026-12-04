@@ -2,10 +2,25 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Search, Sparkles, RefreshCw, ShoppingBag, MessageCircle, X, LayoutGrid, Columns, ArrowUpDown, Filter } from "lucide-react";
+import {
+  Search,
+  Sparkles,
+  RefreshCw,
+  ShoppingBag,
+  MessageCircle,
+  X,
+  LayoutGrid,
+  Columns,
+  ArrowUpDown,
+  Heart,
+  CheckCircle2,
+  History,
+} from "lucide-react";
 import { Product } from "@/types";
 import { Language, translations } from "@/lib/translations";
 import { getProductImage } from "@/lib/images";
+import { useStore } from "@/context/StoreContext";
+import FlashPromoBanner from "./FlashPromoBanner";
 import ProductCard from "./ProductCard";
 import OrderModal from "./OrderModal";
 import QuickViewModal from "./QuickViewModal";
@@ -16,11 +31,13 @@ interface ProductCatalogProps {
 
 export default function ProductCatalog({ lang }: ProductCatalogProps) {
   const t = translations[lang];
+  const { wishlistIds, wishlistCount, onlyFavorites, setOnlyFavorites, recentIds } = useStore();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [onlyInStock, setOnlyInStock] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<"priceAsc" | "priceDesc" | "newest">("newest");
   const [layoutMode, setLayoutMode] = useState<"grid" | "editorial">("grid");
@@ -122,7 +139,10 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
         (numQuery !== "" && String(p.id) === numQuery) ||
         String(p.id).includes(cleanQuery.replace("#", ""));
 
-      return matchesCategory && matchesSearch;
+      const matchesFavorite = !onlyFavorites || wishlistIds.includes(p.id);
+      const matchesStock = !onlyInStock || p.inStock;
+
+      return matchesCategory && matchesSearch && matchesFavorite && matchesStock;
     })
     .sort((a, b) => {
       if (sortBy === "priceAsc") {
@@ -155,8 +175,8 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
             </h1>
             <p className="text-xs text-[#786e64]">
               {lang === "fr"
-                ? "Kissaria Al Hamama N°6, Tétouan • Livraison Partout au Maroc (COD)"
-                : "قيسارية الحمامة رقم 6، تطوان • توصيل سريع والدفع عند الاستلام 🇲🇦"}
+                ? "Boutique 100% En Ligne • Livraison Partout au Maroc (COD)"
+                : "متجر إلكتروني 100% • توصيل سريع والدفع عند الاستلام 🇲🇦"}
             </p>
           </div>
 
@@ -167,6 +187,9 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
             </span>
           </div>
         </div>
+
+        {/* Flash Promo Banner (Live from /api/promos) */}
+        <FlashPromoBanner lang={lang} />
 
         {/* Instagram Matched Banner (if came from direct link) */}
         {instagramMatchedProduct && (
@@ -218,7 +241,7 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
             <div className="flex items-center justify-between px-1 pb-2.5 text-[11px] font-bold text-[#8a6833] uppercase tracking-wider">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>{lang === "fr" ? "Arrivage en Direct • Défilement Continu" : "جديد المحل المباشر • قيسارية الحمامة N°6"}</span>
+                <span>{lang === "fr" ? "Arrivage en Direct • Stock Virtuel" : "جديد المتجر المباشر • توصيل لجميع المدن"}</span>
               </div>
               <span className="text-[10px] text-[#998f85] font-normal hidden sm:inline">
                 {lang === "fr" ? "Cliquez sur un article pour voir les détails" : "اضغط على أي صاك لمعاينته والطلب"}
@@ -330,6 +353,34 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
                 <ArrowUpDown className="w-3.5 h-3.5 text-[#9e7d47] absolute end-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
 
+              {/* Quick E-Commerce Pills: Favorites & In Stock Only */}
+              <button
+                type="button"
+                onClick={() => setOnlyFavorites(!onlyFavorites)}
+                className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
+                  onlyFavorites
+                    ? "bg-rose-50 text-rose-700 border-rose-300 shadow-sm"
+                    : "bg-white text-[#5c554b] border-[#e2dcd3] hover:border-rose-300"
+                }`}
+              >
+                <Heart className={`w-3.5 h-3.5 ${onlyFavorites ? "fill-rose-500 text-rose-500" : "text-rose-400"}`} />
+                <span>{lang === "fr" ? "Favoris" : "المفضلة"}</span>
+                {wishlistCount > 0 && <span className="font-mono text-[10px]">({wishlistCount})</span>}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setOnlyInStock(!onlyInStock)}
+                className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
+                  onlyInStock
+                    ? "bg-emerald-50 text-emerald-800 border-emerald-300 shadow-sm"
+                    : "bg-white text-[#5c554b] border-[#e2dcd3] hover:border-emerald-300"
+                }`}
+              >
+                <CheckCircle2 className={`w-3.5 h-3.5 ${onlyInStock ? "text-emerald-600" : "text-[#9e7d47]"}`} />
+                <span className="hidden sm:inline">{lang === "fr" ? "En stock" : "متوفر"}</span>
+              </button>
+
               {/* Layout Switcher (Grid vs Editorial) */}
               <div className="hidden sm:flex items-center gap-1 p-1 rounded-2xl bg-white border border-[#e2dcd3] shadow-sm">
                 <button
@@ -358,7 +409,7 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
         {/* Results Counter */}
         <div className="flex items-center justify-between text-xs text-[#786e64] mb-6 px-2">
           <span>
-            {filteredProducts.length} {lang === "fr" ? "modèles disponibles à la boutique" : "قطعة متوفرة بالمحل"}
+            {filteredProducts.length} {lang === "fr" ? "modèles disponibles en ligne" : "قطعة متوفرة في المخزون"}
           </span>
           <button
             onClick={fetchProducts}
@@ -446,6 +497,47 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
                   </span>
                   <Sparkles className="w-4 h-4 text-[#dfc89d]" />
                 </button>
+              </div>
+            )}
+            {/* Recently Viewed Bar */}
+            {recentIds.length > 0 && (
+              <div className="mt-12 pt-8 border-t border-[#e8e2d8]">
+                <div className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-wider text-[#8a6833]">
+                  <History className="w-4 h-4 text-[#9e7d47]" />
+                  <span>{lang === "fr" ? "Récemment consultés" : "شوهد مؤخراً"}</span>
+                </div>
+                <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+                  {recentIds
+                    .map((id) => products.find((p) => p.id === id))
+                    .filter((p): p is Product => Boolean(p))
+                    .map((p) => {
+                      const img = getProductImage(p.images);
+                      return (
+                        <button
+                          key={`recent-${p.id}`}
+                          type="button"
+                          onClick={() => handleOpenQuickView(p)}
+                          className="flex items-center gap-2.5 p-2 rounded-2xl bg-white border border-[#e2dcd3] hover:border-[#9e7d47] shadow-sm transition-all shrink-0 cursor-pointer"
+                        >
+                          <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-[#faf8f5]">
+                            <Image
+                              src={img}
+                              alt={p.name}
+                              fill
+                              unoptimized={img.startsWith("data:")}
+                              className="object-contain p-1"
+                            />
+                          </div>
+                          <div className="text-start pe-2 max-w-[140px]">
+                            <p className="text-xs font-bold text-[#1a1614] truncate font-serif-luxury">
+                              {lang === "ar" && p.nameAr ? p.nameAr : p.name}
+                            </p>
+                            <p className="text-[11px] font-bold text-[#9e7d47]">{p.price} DH</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                </div>
               </div>
             )}
           </>

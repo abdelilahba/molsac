@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Mol Sac Tétouan",
-    "slug": "molsac-mobile",
+    "name": "Boutique Bidan",
+    "slug": "boutique-bidan-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,14 +13,14 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.molsac.app",
+      "bundleIdentifier": "com.boutiquebidan.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "Mol Sac a besoin d'accéder à l'appareil photo pour vous permettre de photographier et ajouter vos sacs et produits en boutique.",
-        "NSPhotoLibraryUsageDescription": "Mol Sac a besoin d'accéder à vos photos pour sélectionner les images de vos articles."
+        "NSCameraUsageDescription": "Boutique Bidan a besoin d'accéder à l'appareil photo pour vous permettre de photographier et ajouter vos sacs et produits en boutique.",
+        "NSPhotoLibraryUsageDescription": "Boutique Bidan a besoin d'accéder à vos photos pour sélectionner les images de vos articles."
       }
     },
     "android": {
-      "package": "com.molsac.app",
+      "package": "com.boutiquebidan.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0d0a08"

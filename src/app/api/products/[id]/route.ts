@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { verifyToken, TokenPayload } from "@/lib/auth";
+import { getRequestAdmin } from "@/lib/auth";
 import { DEFAULT_PRODUCTS } from "@/data/defaultProducts";
 
 interface RouteParams {
@@ -43,11 +43,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
 // PUT /api/products/[id] (Protected)
 export async function PUT(req: NextRequest, { params }: RouteParams) {
   try {
-    const token = req.cookies.get("molsac_token")?.value;
-    const authHeader = req.headers.get("authorization")?.replace("Bearer ", "");
-    const activeToken = token || authHeader;
-
-    if (!activeToken || !verifyToken<TokenPayload>(activeToken)) {
+    if (!getRequestAdmin(req)) {
       return NextResponse.json({ success: false, error: "Non autorisé." }, { status: 401 });
     }
 
@@ -106,11 +102,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
 // DELETE /api/products/[id] (Protected)
 export async function DELETE(req: NextRequest, { params }: RouteParams) {
   try {
-    const token = req.cookies.get("molsac_token")?.value;
-    const authHeader = req.headers.get("authorization")?.replace("Bearer ", "");
-    const activeToken = token || authHeader;
-
-    if (!activeToken || !verifyToken<TokenPayload>(activeToken)) {
+    if (!getRequestAdmin(req)) {
       return NextResponse.json({ success: false, error: "Non autorisé." }, { status: 401 });
     }
 

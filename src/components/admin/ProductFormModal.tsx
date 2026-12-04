@@ -351,15 +351,15 @@ export default function ProductFormModal({
 
     // Auto-generate name if empty in express mode
     const defaultNames: Record<ProductCategory, { fr: string; ar: string }> = {
-      SAC: { fr: "Sac de Luxe Mol Sac", ar: "حقيبة فاخرة مول الصاك" },
-      CHAUSSURE: { fr: "Soulier Élégant Mol Sac", ar: "حذاء أنيق مول الصاك" },
-      CHALE: { fr: "Châle Raffiné Mol Sac", ar: "شال راقي مول الصاك" },
-      FOULARD: { fr: "Foulard Satiné Mol Sac", ar: "وشاح حريري مول الصاك" },
-      ACCESSOIRE: { fr: "Accessoire de Prestige", ar: "إكسسوار راقي مول الصاك" },
+      SAC: { fr: "Sac de Luxe Boutique Bidan", ar: "حقيبة فاخرة بوتيك بيدان" },
+      CHAUSSURE: { fr: "Soulier Élégant Boutique Bidan", ar: "حذاء أنيق بوتيك بيدان" },
+      CHALE: { fr: "Châle Raffiné Boutique Bidan", ar: "شال راقي بوتيك بيدان" },
+      FOULARD: { fr: "Foulard Satiné Boutique Bidan", ar: "وشاح حريري بوتيك بيدان" },
+      ACCESSOIRE: { fr: "Accessoire de Prestige", ar: "إكسسوار راقي بوتيك بيدان" },
     };
 
-    const finalName = name.trim() || defaultNames[category]?.fr || "Article Mol Sac";
-    const finalNameAr = nameAr.trim() || defaultNames[category]?.ar || "منتج مول الصاك";
+    const finalName = name.trim() || defaultNames[category]?.fr || "Article Boutique Bidan";
+    const finalNameAr = nameAr.trim() || defaultNames[category]?.ar || "منتج بوتيك بيدان";
 
     setIsSubmitting(true);
     try {
@@ -368,9 +368,9 @@ export default function ProductFormModal({
         nameAr: finalNameAr,
         category,
         price: parsedPrice,
-        description: description.trim() || (category === "SAC" ? "صاك فاخر متوفر فـ قيسارية الحمامة، تطوان." : ""),
-        descriptionAr: descriptionAr.trim() || (category === "SAC" ? "حقيبة راقية متوفرة في قيسارية الحمامة، تطوان." : ""),
-        images: images.length > 0 ? images : ["/images/logo.png"],
+        description: description.trim() || (category === "SAC" ? "صاك فاخر متوفر في المخزون للتوصيل لجميع مدن المغرب." : ""),
+        descriptionAr: descriptionAr.trim() || (category === "SAC" ? "حقيبة راقية متوفرة للتوصيل لجميع المدن المغربية." : ""),
+        images: images.length > 0 ? images : ["/images/logo-bidan.png"],
         inStock,
         featured,
       };

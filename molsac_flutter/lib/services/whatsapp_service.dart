@@ -11,7 +11,7 @@ class WhatsAppService {
     String? customerCity,
   }) async {
     final buffer = StringBuffer();
-    buffer.writeln('Salam Mol Sac, bghit ncommandi had l-produit:');
+    buffer.writeln('Salam Boutique Bidan, bghit ncommandi had l-produit:');
     buffer.writeln('📦 *${product.displayName}*');
     buffer.writeln('💰 Prix: *${product.price.toStringAsFixed(0)} MAD*');
     if (quantity > 1) {
@@ -34,7 +34,7 @@ class WhatsAppService {
 
   // General inquiry WhatsApp
   static Future<bool> openWhatsApp([String? message]) async {
-    final text = Uri.encodeComponent(message ?? 'Salam Mol Sac, bghit nsewel 3la chi haja.');
+    final text = Uri.encodeComponent(message ?? 'Salam Boutique Bidan, bghit nsewel 3la chi haja.');
     final url = 'https://wa.me/${AppStrings.whatsappNumber}?text=$text';
     final uri = Uri.parse(url);
 
@@ -57,24 +57,6 @@ class WhatsAppService {
   // Open Instagram profile
   static Future<bool> openInstagram() async {
     final uri = Uri.parse(AppStrings.instagramUrl);
-    if (await canLaunchUrl(uri)) {
-      return await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-    return false;
-  }
-
-  // Open Google Maps GPS navigation
-  static Future<bool> openGoogleMaps() async {
-    final uri = Uri.parse(AppStrings.googleMapsDirectionsUrl);
-    if (await canLaunchUrl(uri)) {
-      return await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-    return false;
-  }
-
-  // Open Waze GPS navigation
-  static Future<bool> openWaze() async {
-    final uri = Uri.parse(AppStrings.wazeUrl);
     if (await canLaunchUrl(uri)) {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
     }

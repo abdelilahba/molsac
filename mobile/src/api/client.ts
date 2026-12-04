@@ -1,4 +1,4 @@
-// Mol Sac API Configuration for Mobile
+// Boutique Bidan API Configuration for Mobile
 import { DEFAULT_PRODUCTS, MobileProduct } from "../data/defaultProducts";
 
 export { MobileProduct };

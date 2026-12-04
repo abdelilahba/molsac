@@ -71,7 +71,7 @@ export default function InstagramSection({ lang }: InstagramSectionProps) {
                   <Sparkles className="w-4 h-4 text-[#9e7d47]" />
                 </div>
                 <p className="text-base text-[#9e7d47] font-serif-luxury font-bold tracking-wider mt-0.5">
-                  @mol_sac44
+                  @boutiquebidan
                 </p>
                 <p className="text-xs text-[#6b6259] mt-1 max-w-lg font-light">
                   {t.instagramSubtitle}
@@ -80,7 +80,7 @@ export default function InstagramSection({ lang }: InstagramSectionProps) {
             </div>
 
             <a
-              href="https://instagram.com/mol_sac44"
+              href="https://www.instagram.com/boutiquebidan/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-purple-600 via-pink-600 to-amber-600 hover:opacity-90 text-white shadow-[0_0_25px_rgba(236,72,153,0.3)] transition-all cursor-pointer active:scale-95"
@@ -95,28 +95,28 @@ export default function InstagramSection({ lang }: InstagramSectionProps) {
         {/* Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {instagramFeed.map((item, idx) => (
-            <a
-              key={idx}
-              href="https://instagram.com/mol_sac44"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative aspect-square rounded-2xl overflow-hidden border border-[#d4af37]/25 shadow-lg bg-[#17120e]"
-            >
-              <Image
-                src={item.img}
-                alt={item.tag}
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-[#0d0a08]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4">
-                <InstagramIcon className="w-7 h-7 text-[#d4af37] mb-2" />
-                <span className="text-xs font-bold text-[#fbf8f3] tracking-wide">
-                  {item.tag}
-                </span>
-                <span className="text-[10px] text-[#c5a880] mt-1">@mol_sac44</span>
-              </div>
-            </a>
+              <a
+                key={idx}
+                href="https://www.instagram.com/boutiquebidan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative aspect-square rounded-2xl overflow-hidden border border-[#d4af37]/25 shadow-lg bg-[#17120e]"
+              >
+                <Image
+                  src={item.img}
+                  alt={item.tag}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-[#0d0a08]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4">
+                  <InstagramIcon className="w-7 h-7 text-[#d4af37] mb-2" />
+                  <span className="text-xs font-bold text-[#fbf8f3] tracking-wide">
+                    {item.tag}
+                  </span>
+                  <span className="text-[10px] text-[#c5a880] mt-1">@boutiquebidan</span>
+                </div>
+              </a>
           ))}
         </div>
       </div>

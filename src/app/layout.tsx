@@ -3,34 +3,33 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:3000"),
-  title: "MOL SAC • Haute Maroquinerie & Élégance à Tétouan | مول الصاك",
+  title: "BOUTIQUE BIDAN • Haute Maroquinerie & Mode en Ligne | بوتيك بيدان",
   description:
-    "Maison de maroquinerie, souliers d'exception et haute joaillerie fantaisie à Kissaria Al Hamama, Tétouan. Découvrez la nouvelle collection 2026.",
+    "Boutique Bidan : boutique 100% en ligne de maroquinerie, souliers d'exception et accessoires de luxe au Maroc. Livraison rapide partout au Royaume avec paiement à la livraison.",
   keywords: [
-    "Mol Sac",
-    "مول الصاك",
-    "Maroquinerie Tétouan",
-    "تطوان",
-    "Kissaria Al Hamama",
+    "Boutique Bidan",
+    "بوتيك بيدان",
+    "Maroquinerie Maroc",
     "Sacs luxe Maroc",
     "Chaussures Maroc",
+    "Livraison COD Maroc",
     "Haute maroquinerie",
   ],
   manifest: "/manifest.json",
   icons: {
-    icon: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: "/images/logo-bidan.png",
+    apple: "/images/logo-bidan.png",
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Mol Sac",
+    title: "Boutique Bidan",
   },
   openGraph: {
-    title: "MOL SAC • L'Élégance à la Tétouanaise",
+    title: "BOUTIQUE BIDAN • Haute Maroquinerie & Élégance",
     description:
-      "Boutique d'exception : Sacs, Souliers & Accessoires. Kissaria Al Hamama N°6, Tétouan.",
-    images: ["/images/logo.png"],
+      "Boutique Bidan : Sacs, Souliers & Accessoires d'exception en ligne. Livraison express dans tout le Maroc.",
+    images: ["/images/logo-bidan.png"],
   },
 };
 

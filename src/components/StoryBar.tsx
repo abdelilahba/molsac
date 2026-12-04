@@ -79,16 +79,16 @@ const STORIES: StoryItem[] = [
   },
   {
     id: "s5",
-    titleFr: "La Boutique",
-    titleAr: "المحل بتطوان",
-    tagFr: "Kissaria Al Hamama",
-    tagAr: "قيسارية الحمامة",
+    titleFr: "Livraison Maroc",
+    titleAr: "توصيل للمغرب",
+    tagFr: "Express 24h-48h",
+    tagAr: "الدفع عند الاستلام",
     thumbnail: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=400&q=80",
     image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85",
-    captionFr: "Bienvenue chez Mol Sac ! Kissaria Al Hamama, Magasin N°6 à Tétouan. Ouvert 7j/7 de 10h à 21h30.",
-    captionAr: "مرحباً بكم في محلكم مول الصاك ! قيسارية الحمامة، محل رقم 6 بتطوان. مفتوح يومياً من 10:00 إلى 21:30.",
-    waTextFr: "Salam, je prévois de passer au magasin à Kissaria Al Hamama aujourd'hui.",
-    waTextAr: "السلام عليكم، غادي نجي للمحل في قيسارية الحمامة اليوم إن شاء الله.",
+    captionFr: "Bienvenue chez Boutique Bidan ! Boutique 100% en ligne avec livraison express partout au Maroc (COD).",
+    captionAr: "مرحباً بكم في بوتيك بيدان ! متجر إلكتروني 100% مع توصيل سريع لجميع مدن المغرب والدفع عند الاستلام.",
+    waTextFr: "Salam, je souhaite commander un article avec livraison à domicile.",
+    waTextAr: "السلام عليكم، أرغب في طلب منتج مع التوصيل للبيت.",
   },
 ];
 
@@ -213,8 +213,8 @@ export default function StoryBar({ lang }: StoryBarProps) {
               <div className="flex items-center gap-2.5">
                 <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#d4af37]">
                   <Image
-                    src="/images/logo.png"
-                    alt="Mol Sac"
+                    src="/images/logo-bidan.png"
+                    alt="Boutique Bidan"
                     fill
                     className="object-cover"
                   />
@@ -222,10 +222,10 @@ export default function StoryBar({ lang }: StoryBarProps) {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-serif-luxury text-sm font-bold text-white">
-                      MOL SAC
+                      BOUTIQUE BIDAN
                     </span>
                     <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40">
-                      Tétouan
+                      Maroc 🇲🇦
                     </span>
                   </div>
                   <span className="text-[10px] text-[#e8e0d5]/80 block">
