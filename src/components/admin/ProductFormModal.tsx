@@ -412,36 +412,36 @@ export default function ProductFormModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md" dir="rtl">
-      <div className="relative w-full max-w-2xl bg-[#17120e] border-t sm:border border-[#d4af37]/40 rounded-t-[28px] sm:rounded-[32px] shadow-[0_0_50px_rgba(212,175,55,0.25)] overflow-hidden text-[#f6f3ee] max-h-[95dvh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#17120e] border-t sm:border border-[#d4af37]/40 rounded-t-[24px] sm:rounded-[32px] shadow-[0_0_50px_rgba(212,175,55,0.25)] overflow-hidden text-[#f6f3ee] max-h-[95dvh] sm:max-h-[92dvh] flex flex-col">
         {/* Modal Header */}
-        <div className="bg-[#120e0b] text-[#f6f3ee] px-3.5 sm:px-5 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af37]/25">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="bg-[#120e0b] text-[#f6f3ee] px-3 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-2 border-b border-[#d4af37]/25 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#d4af37] shrink-0" />
-            <h3 className="font-bold text-sm sm:text-lg font-serif-luxury text-[#fbf8f3] tracking-wide truncate">
-              {isEditing ? "تعديل معلومات وتصاور السلعة" : "إضافة سلعة جديدة"}
+            <h3 className="font-bold text-xs sm:text-lg font-serif-luxury text-[#fbf8f3] tracking-wide truncate">
+              {isEditing ? "تعديل السلعة والتصاور" : "إضافة سلعة جديدة"}
             </h3>
           </div>
 
-          <div className="flex items-center gap-2 ms-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Mode Switcher Tabs */}
           {!isEditing && (
-            <div className="flex items-center gap-1 bg-[#1c1510] p-1 rounded-full border border-[#d4af37]/30 shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-1 bg-[#1c1510] p-0.5 sm:p-1 rounded-full border border-[#d4af37]/30 shrink-0">
               <button
                 type="button"
                 onClick={() => setFormMode("express")}
-                className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
                   formMode === "express"
                     ? "bg-gold-metallic text-[#0d0a08] shadow-sm"
                     : "text-[#c5a880] hover:text-white"
                 }`}
               >
                 <Zap className="w-3 h-3 fill-current" />
-                <span>سريع ⚡</span>
+                <span>سريع</span>
               </button>
               <button
                 type="button"
                 onClick={() => setFormMode("detailed")}
-                className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
                   formMode === "detailed"
                     ? "bg-gold-metallic text-[#0d0a08] shadow-sm"
                     : "text-[#c5a880] hover:text-white"
@@ -453,6 +453,7 @@ export default function ProductFormModal({
           )}
 
           <button
+            type="button"
             onClick={onClose}
             className="p-1.5 rounded-full text-[#c5a880] hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             title="إغلاق"
@@ -463,7 +464,7 @@ export default function ProductFormModal({
         </div>
 
         {/* Modal Content Form */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+        <div className="p-3 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 space-y-3.5 sm:space-y-4 min-w-0">
           {/* Notification Messages */}
           {errorMsg && (
             <div className="p-3.5 rounded-2xl bg-rose-950/80 border border-rose-500/40 text-xs text-rose-200 flex items-center gap-2">
@@ -538,19 +539,19 @@ export default function ProductFormModal({
 
             {/* Optional URL Adder (single or multiple URLs) */}
             {showUrlInput && (
-              <div className="flex items-start gap-2 mb-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-2 mb-3">
                 <textarea
                   rows={2}
                   dir="ltr"
                   value={customUrlInput}
                   onChange={(e) => setCustomUrlInput(e.target.value)}
                   placeholder="https://... (تقدر تلصق رابط واحد أو بزاف كل رابط فسطر)"
-                  className="flex-1 px-3 py-2 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#d4af37] resize-none"
+                  className="flex-1 min-w-0 w-full px-3 py-2 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#d4af37] resize-none"
                 />
                 <button
                   type="button"
                   onClick={handleAddImageUrl}
-                  className="px-4 py-2.5 rounded-xl bg-gold-metallic text-black text-xs font-bold cursor-pointer shrink-0"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gold-metallic text-black text-xs font-bold cursor-pointer shrink-0"
                 >
                   زيد الكل
                 </button>
@@ -561,37 +562,37 @@ export default function ProductFormModal({
             {images.length === 0 ? (
               <div
                 onClick={() => galleryInputRef.current?.click()}
-                className="relative w-full py-7 px-4 rounded-2xl border-2 border-dashed border-[#d4af37]/45 bg-[#0a0705] flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#d4af37] transition-all group"
+                className="relative w-full py-5 sm:py-7 px-3 sm:px-4 rounded-2xl border-2 border-dashed border-[#d4af37]/45 bg-[#0a0705] flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#d4af37] transition-all group"
               >
-                <div className="w-14 h-14 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-                  <Images className="w-7 h-7 text-[#d4af37]" />
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                  <Images className="w-6 h-6 sm:w-7 sm:h-7 text-[#d4af37]" />
                 </div>
-                <span className="text-sm font-bold text-[#fbf8f3]">
-                  حط تصاور السلعة بجميع الزوايا ديالها (الواجهة، الجنب، الداخل، التفاصيل...)
+                <span className="text-xs sm:text-sm font-bold text-[#fbf8f3] leading-snug">
+                  حط تصاور السلعة بجميع الزوايا (الواجهة، الجنب، الداخل...)
                 </span>
                 <span className="text-[11px] text-[#c5a880]/80 mt-1">
                   تقدر تختار بزاف د التصاور فدقة وحدة أو تجرّهم لهنا
                 </span>
 
                 <div
-                  className="flex flex-wrap items-center justify-center gap-2 mt-4"
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2 mt-4 w-full sm:w-auto"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
                     type="button"
                     onClick={() => galleryInputRef.current?.click()}
-                    className="px-4 py-2.5 rounded-xl bg-gold-metallic text-[#0d0a08] font-bold text-xs flex items-center gap-1.5 shadow-md hover:opacity-95 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gold-metallic text-[#0d0a08] font-bold text-xs flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 cursor-pointer active:scale-95"
                   >
-                    <Images className="w-4 h-4" />
-                    <span>🖼️ ختار تصاور من الكالري (متعدد)</span>
+                    <Images className="w-4 h-4 shrink-0" />
+                    <span>🖼️ ختار تصاور من الكالري</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => cameraInputRef.current?.click()}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-[#fbf8f3] border border-[#d4af37]/35 font-bold text-xs flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-[#fbf8f3] border border-[#d4af37]/35 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                   >
-                    <Camera className="w-4 h-4 text-[#d4af37]" />
+                    <Camera className="w-4 h-4 text-[#d4af37] shrink-0" />
                     <span>📸 صوّر بالكاميرا</span>
                   </button>
                 </div>
@@ -684,14 +685,14 @@ export default function ProductFormModal({
                             <button
                               type="button"
                               onClick={() => handleSetMainPhoto(idx)}
-                              className="px-2 py-0.5 rounded-lg bg-[#d4af37]/15 hover:bg-[#d4af37] text-[#d4af37] hover:text-black font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                              className="px-2 py-0.5 rounded-lg bg-[#d4af37]/15 hover:bg-[#d4af37] text-[#d4af37] hover:text-black font-bold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                               title="خلي هادي هي الصورة الرئيسية"
                             >
-                              <Star className="w-3 h-3" />
+                              <Star className="w-3 h-3 shrink-0" />
                               <span>رئيسية</span>
                             </button>
                           ) : (
-                            <span className="text-[10px] text-[#d4af37] font-bold px-1.5">
+                            <span className="text-[10px] text-[#d4af37] font-bold px-1.5 whitespace-nowrap shrink-0">
                               الغلاف ✓
                             </span>
                           )}
@@ -732,16 +733,16 @@ export default function ProductFormModal({
                   )}
                 </div>
 
-                {/* Action buttons underneath grid (especially handy on mobile) */}
+                {/* Action buttons underneath grid (responsive 1-col mobile, 2-col desktop) */}
                 {images.length < MAX_PRODUCT_PHOTOS && (
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                     <button
                       type="button"
                       disabled={isUploading}
                       onClick={() => galleryInputRef.current?.click()}
-                      className="flex-1 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#d4af37]/30 text-[#fbf8f3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                      className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#d4af37]/30 text-[#fbf8f3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
                     >
-                      <Images className="w-3.5 h-3.5 text-[#d4af37]" />
+                      <Images className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
                       <span>زيد من الكالري (متعدد)</span>
                     </button>
 
@@ -749,9 +750,9 @@ export default function ProductFormModal({
                       type="button"
                       disabled={isUploading}
                       onClick={() => cameraInputRef.current?.click()}
-                      className="flex-1 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#d4af37]/30 text-[#fbf8f3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                      className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#d4af37]/30 text-[#fbf8f3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
                     >
-                      <Camera className="w-3.5 h-3.5 text-[#d4af37]" />
+                      <Camera className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
                       <span>صوّر زاوية بالكاميرا 📸</span>
                     </button>
                   </div>
@@ -783,12 +784,14 @@ export default function ProductFormModal({
                   { id: "FOULARD", label: "🧕 سبنية", ar: "فولار" },
                   { id: "ACCESSOIRE", label: "💍 إكسسوار", ar: "مجوهرات" },
                 ] as const
-              ).map((cat) => (
+              ).map((cat, idx) => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setCategory(cat.id)}
                   className={`py-2 px-1.5 rounded-2xl border text-center transition-all cursor-pointer ${
+                    idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                  } ${
                     category === cat.id
                       ? "bg-gold-metallic text-[#0d0a08] font-bold border-[#d4af37] shadow-md scale-[1.02]"
                       : "bg-[#120e0b] border-[#d4af37]/25 text-[#f6f3ee] hover:bg-white/5"
@@ -809,6 +812,7 @@ export default function ProductFormModal({
             <div className="flex items-center gap-2 mb-2">
               <input
                 type="number"
+                inputMode="decimal"
                 step="any"
                 required
                 value={price}
@@ -816,19 +820,19 @@ export default function ProductFormModal({
                 placeholder="مثال: 280"
                 className="flex-1 min-w-0 px-3 sm:px-4 py-3 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xl font-bold font-serif-luxury text-gold-gradient placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
-              <span className="text-sm font-bold text-[#d4af37] px-3 py-2 bg-[#1c1510] rounded-xl border border-[#d4af37]/30">
+              <span className="text-sm font-bold text-[#d4af37] px-3 py-2 bg-[#1c1510] rounded-xl border border-[#d4af37]/30 shrink-0 whitespace-nowrap">
                 درهم
               </span>
             </div>
 
-            {/* Quick Price Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            {/* Quick Price Pills (single horizontal scroll row on mobile) */}
+            <div className="flex sm:flex-wrap items-center gap-1.5 pt-1 overflow-x-auto pb-1 scrollbar-none">
               {QUICK_PRICES.map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => setPrice(p)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                     price === p
                       ? "bg-gold-metallic text-[#0d0a08] shadow-sm"
                       : "bg-[#1c1510] text-[#c5a880] border border-[#d4af37]/20 hover:border-[#d4af37]/60"
@@ -845,13 +849,13 @@ export default function ProductFormModal({
             <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-1.5">
               4. اسم وموديل السلعة (ختاري أو كتبي)
             </label>
-            <div className="flex flex-wrap gap-1.5 mb-2.5">
+            <div className="flex sm:flex-wrap items-center gap-1.5 mb-2.5 overflow-x-auto pb-1 scrollbar-none">
               {QUICK_PRESETS[category].map((preset) => (
                 <button
                   key={preset.fr}
                   type="button"
                   onClick={() => handleApplyPreset(preset)}
-                  className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`px-2.5 py-1.5 sm:py-1 rounded-xl text-[11px] font-semibold transition-all cursor-pointer shrink-0 ${
                     nameAr === preset.ar || name === preset.fr
                       ? "bg-[#d4af37] text-black font-bold"
                       : "bg-[#16110d] text-[#c5a880] border border-[#d4af37]/25 hover:border-[#d4af37]"
@@ -869,31 +873,31 @@ export default function ProductFormModal({
                 value={nameAr}
                 onChange={(e) => setNameAr(e.target.value)}
                 placeholder="اسم السلعة بالعربية (مثال: حقيبة يد فاخرة)"
-                className="w-full px-3.5 py-2.5 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
+                className="w-full px-3.5 py-2.5 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-sm sm:text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="الاسم بالفرنسية (اختياري: Sac Cuir Chic)"
-                className="w-full px-3.5 py-2.5 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
+                className="w-full px-3.5 py-2.5 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-sm sm:text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
               />
             </div>
           </div>
 
           {/* STEP 5: VISIBILITÉ EN FAÇADE */}
-          <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#120e0b] border border-[#d4af37]/25">
-            <div className="flex items-center gap-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#120e0b] border border-[#d4af37]/25">
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
               <Star
-                className={`w-5 h-5 flex-shrink-0 ${
+                className={`w-5 h-5 flex-shrink-0 mt-0.5 sm:mt-0 ${
                   featured ? "fill-amber-400 text-amber-400" : "text-[#c5a880]/60"
                 }`}
               />
-              <div>
-                <span className="text-xs font-bold text-[#fbf8f3] block">
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-[#fbf8f3] block leading-snug">
                   ⭐ عرض فالواجهة الرئيسية للموقع (Vitrine)
                 </span>
-                <span className="text-[10px] text-[#c5a880]/70 block">
+                <span className="text-[10px] text-[#c5a880]/70 block leading-snug">
                   كتخلي السلعة تبان الأولى فواجهة المتجر للعموم
                 </span>
               </div>
@@ -901,7 +905,7 @@ export default function ProductFormModal({
             <button
               type="button"
               onClick={() => setFeatured(!featured)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
+              className={`w-full sm:w-auto px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-95 shrink-0 ${
                 featured
                   ? "bg-amber-400 text-black shadow-md font-extrabold"
                   : "bg-white/10 text-[#c5a880] border border-white/10"
@@ -925,7 +929,7 @@ export default function ProductFormModal({
                     value={descriptionAr}
                     onChange={(e) => setDescriptionAr(e.target.value)}
                     placeholder="الوصف بالعربية: المادة، الجلد، القياس..."
-                    className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
+                    className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-sm sm:text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
                   />
                   <textarea
                     rows={2}
@@ -933,12 +937,12 @@ export default function ProductFormModal({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Description en français (matière, dimensions...)"
-                    className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
+                    className="w-full px-3.5 py-2 bg-[#0d0a08] rounded-xl border border-[#d4af37]/30 text-sm sm:text-xs text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] resize-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0d0a08] border border-[#d4af37]/25">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#0d0a08] border border-[#d4af37]/25">
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#f6f3ee]">
                   <input
                     type="checkbox"
@@ -946,7 +950,7 @@ export default function ProductFormModal({
                     onChange={(e) => setInStock(e.target.checked)}
                     className="w-4 h-4 accent-[#d4af37]"
                   />
-                  <span>متوفر فالمحل (En stock)</span>
+                  <span>متوفر فالمخزون (En stock)</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#d4af37]">
@@ -964,7 +968,7 @@ export default function ProductFormModal({
         </div>
 
         {/* Modal Action Bar */}
-        <div className="bg-[#120e0b] p-3.5 sm:p-4 border-t border-[#d4af37]/25 flex flex-col sm:flex-row gap-2">
+        <div className="bg-[#120e0b] p-3 sm:p-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-[#d4af37]/25 flex flex-col sm:flex-row gap-2 shrink-0">
           {!isEditing && (
             <button
               type="button"
