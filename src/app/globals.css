@@ -287,6 +287,15 @@ body {
   animation: periodic-sheen 6.5s ease-in-out infinite;
 }
 
+/* Hide horizontal scrollbars for mobile pill strips */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* iPhone safe area utility classes */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 16px);

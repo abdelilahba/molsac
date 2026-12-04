@@ -967,7 +967,7 @@ export default function AdminPage() {
                           <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-[#d4af37]">
                             {product.category}
                           </span>
-                          <span className="text-base font-bold text-gold-gradient font-serif-luxury">
+                          <span className="text-base font-bold text-[#f5d67b] font-sans tabular-nums">
                             {product.price} درهم
                           </span>
                         </div>
@@ -1348,7 +1348,7 @@ export default function AdminPage() {
                             </div>
                             <div className="text-xs text-[#e8e0d5]/80 mt-0.5 flex items-center justify-between">
                               <span>الكمية: <strong className="text-white">{order.quantity}</strong></span>
-                              <span className="font-bold text-gold-gradient font-serif-luxury text-sm">
+                              <span className="font-bold text-[#f5d67b] font-sans tabular-nums text-sm">
                                 {total} درهم
                               </span>
                             </div>
@@ -2006,7 +2006,7 @@ export default function AdminPage() {
               {/* Total Calculation */}
               <div className="pt-3 border-t border-[#d4af37]/20 flex items-center justify-between bg-gold-metallic/10 p-3 rounded-xl border border-[#d4af37]/30">
                 <span className="text-xs font-bold text-[#fbf8f3]">المجموع للأداء كاش عند الاستلام :</span>
-                <span className="text-xl font-bold font-serif-luxury text-gold-gradient">
+                <span className="text-xl font-bold font-sans tabular-nums text-[#f5d67b]">
                   {(selectedOrderDetails.product?.price || 0) * (selectedOrderDetails.quantity || 1)} درهم
                 </span>
               </div>

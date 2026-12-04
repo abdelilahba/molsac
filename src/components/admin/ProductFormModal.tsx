@@ -809,18 +809,19 @@ export default function ProductFormModal({
             <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-1.5">
               3. الثمن بالدرهم (DH) <span className="text-rose-400">*</span>
             </label>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-stretch gap-2 mb-2 min-w-0">
               <input
                 type="number"
                 inputMode="decimal"
                 step="any"
+                min="0"
                 required
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="مثال: 280"
-                className="flex-1 min-w-0 px-3 sm:px-4 py-3 bg-[#0a0705] rounded-xl border border-[#d4af37]/35 text-xl font-bold font-serif-luxury text-gold-gradient placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37]"
+                className="flex-1 w-full min-w-0 h-12 sm:h-[52px] px-3.5 sm:px-4 bg-[#0a0705] rounded-xl border border-[#d4af37]/40 text-lg sm:text-xl font-extrabold font-sans tabular-nums text-[#f5d67b] caret-[#d4af37] placeholder:text-[#c5a880]/55 placeholder:text-sm sm:placeholder:text-base placeholder:font-semibold focus:outline-none focus:border-[#d4af37] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
-              <span className="text-sm font-bold text-[#d4af37] px-3 py-2 bg-[#1c1510] rounded-xl border border-[#d4af37]/30 shrink-0 whitespace-nowrap">
+              <span className="h-12 sm:h-[52px] inline-flex items-center justify-center text-sm font-bold text-[#d4af37] px-3.5 sm:px-4 bg-[#1c1510] rounded-xl border border-[#d4af37]/30 shrink-0 whitespace-nowrap">
                 درهم
               </span>
             </div>
