@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
     const cleanUsername = username.trim().toLowerCase();
     let admin: { id: number; username: string; passwordHash?: string } | null = null;
     let isMatch = false;
+    let dbUnavailable = false;
 
     try {
       admin = await prisma.admin.findUnique({
@@ -26,15 +27,25 @@ export async function POST(req: NextRequest) {
         isMatch = await comparePassword(password, admin.passwordHash);
       }
     } catch (dbError) {
-      console.warn("Database lookup failed on serverless, checking master credentials:", dbError);
+      dbUnavailable = true;
+      console.warn("Database lookup failed during admin login:", dbError);
     }
 
-    // Master / fallback credentials check for admin
-    if (!isMatch && cleanUsername === "admin" && password === "bidan2026") {
+    // Optional env fallback ONLY when the database itself is unreachable
+    const envAdminUser = process.env.ADMIN_USERNAME?.trim().toLowerCase();
+    const envAdminPass = process.env.ADMIN_PASSWORD;
+    if (
+      dbUnavailable &&
+      !isMatch &&
+      envAdminUser &&
+      envAdminPass &&
+      cleanUsername === envAdminUser &&
+      password === envAdminPass
+    ) {
       isMatch = true;
       admin = {
         id: 1,
-        username: "admin",
+        username: envAdminUser,
       };
     }
 

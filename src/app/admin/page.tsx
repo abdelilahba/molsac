@@ -39,12 +39,14 @@ import {
   Percent,
   History,
   Images,
+  KeyRound,
 } from "lucide-react";
 import { Product, Order, OrderStatus, FlashPromo, StockAlert, TrackingStep } from "@/types";
 import { getProductImage, parseProductImages } from "@/lib/images";
 import ProductFormModal from "@/components/admin/ProductFormModal";
 import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import PromoFormModal from "@/components/admin/PromoFormModal";
+import ChangePasswordModal from "@/components/admin/ChangePasswordModal";
 
 type AdminTab = "dashboard" | "products" | "orders" | "promos" | "alerts";
 
@@ -118,6 +120,7 @@ export default function AdminPage() {
 
   const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
   const [promoToEdit, setPromoToEdit] = useState<FlashPromo | null>(null);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
 
   const [productToDelete, setProductToDelete] = useState<Product | null>(null);
   const [isDeletingProduct, setIsDeletingProduct] = useState(false);
@@ -640,7 +643,17 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsPasswordModalOpen(true)}
+              className="p-2 sm:px-3 sm:py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#d4af37] border border-[#d4af37]/25 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+              title="تغيير كلمة السر"
+            >
+              <KeyRound className="w-4 h-4" />
+              <span className="hidden sm:inline">كلمة السر</span>
+            </button>
+
             <Link
               href="/"
               target="_blank"
@@ -2244,6 +2257,15 @@ export default function AdminPage() {
         onClose={() => setProductToDelete(null)}
         onConfirm={handleConfirmDelete}
         isDeleting={isDeletingProduct}
+      />
+
+      <ChangePasswordModal
+        isOpen={isPasswordModalOpen}
+        onClose={() => setIsPasswordModalOpen(false)}
+        onSuccess={() => {
+          setAdminToast("تم تغيير كلمة السر بنجاح 🔒");
+          setTimeout(() => setAdminToast(null), 3500);
+        }}
       />
     </div>
   );

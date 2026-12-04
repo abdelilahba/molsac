@@ -4,12 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, User, Shield, ArrowLeft, Loader2, Sparkles, CheckCircle2 } from "lucide-react";
+import { Lock, User, Shield, ArrowLeft, Loader2, CheckCircle2, Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("bidan2026");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -104,10 +105,11 @@ export default function AdminLoginPage() {
                 <input
                   type="text"
                   required
+                  autoComplete="username"
                   autoCapitalize="none"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
+                  placeholder="أدخلي اسم المستخدم"
                   className="w-full ps-10 pe-4 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
                 />
               </div>
@@ -120,24 +122,23 @@ export default function AdminLoginPage() {
               <div className="relative">
                 <Lock className="w-4 h-4 text-[#d4af37] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full ps-10 pe-4 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
+                  className="w-full ps-10 pe-11 py-3.5 bg-[#0d0a08] rounded-2xl border border-[#d4af37]/35 text-sm text-[#f6f3ee] placeholder-[#e8e0d5]/30 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute end-3.5 top-1/2 -translate-y-1/2 text-[#c5a880] hover:text-[#d4af37] cursor-pointer"
+                  aria-label={showPassword ? "إخفاء كلمة السر" : "إظهار كلمة السر"}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
-            </div>
-
-            {/* Quick credentials hint */}
-            <div className="p-3.5 rounded-2xl bg-black/40 border border-white/5 text-[11px] text-[#e8e0d5]/75 space-y-1">
-              <div className="flex items-center gap-1.5 text-[#d4af37] font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>معلومات الدخول المحفوظة :</span>
-              </div>
-              <p>اسم المستخدم : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">admin</code></p>
-              <p>كلمة السر : <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#d4af37]">bidan2026</code></p>
             </div>
 
             {/* Submit button */}
