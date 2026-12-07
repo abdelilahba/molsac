@@ -41,10 +41,10 @@ export default function HomePage() {
 
         {/* Floating Luxury WhatsApp Concierge Pill */}
         <aside aria-label="WhatsApp Concierge" className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-40 flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#17120e]/95 border border-[#d4af37]/40 shadow-2xl backdrop-blur-md text-xs text-[#fbf8f3] pointer-events-none">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-serif-luxury font-bold text-[#d4af37]">Boutique Bidan Concierge</span>
-            <span className="text-[#e8e0d5]/60">• 0712-128124</span>
+          <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/95 border border-[#e2dcd3] shadow-lg backdrop-blur-md text-xs text-[#1a1614] pointer-events-none">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-serif-luxury font-bold text-[#8a6833]">Boutique Bidan Concierge</span>
+            <span className="text-[#786e64]">• 0712-128124</span>
           </div>
 
           <a

@@ -193,23 +193,23 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
 
         {/* Instagram Matched Banner (if came from direct link) */}
         {instagramMatchedProduct && (
-          <div className="mb-5 p-4 rounded-2xl bg-gradient-to-r from-[#1a1614] via-[#241d19] to-[#1a1614] border border-[#d4af37]/40 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3 animate-in fade-in duration-300">
+          <div className="mb-5 p-4 rounded-2xl bg-gradient-to-r from-[#faf5ee] via-white to-[#f4ead7] border border-[#d6c29f] text-[#1a1614] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 animate-in fade-in duration-300">
             <div className="flex items-center gap-3 text-start w-full sm:w-auto">
-              <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-400 to-amber-200 flex items-center justify-center text-black font-extrabold text-lg shrink-0 shadow-sm">
+              <span className="w-10 h-10 rounded-xl bg-[#faf5ee] border border-[#d6c29f] flex items-center justify-center font-extrabold text-lg shrink-0 shadow-xs">
                 📸
               </span>
               <div>
-                <div className="text-[11px] text-[#dfc89d] font-bold uppercase tracking-wider flex items-center gap-2">
+                <div className="text-[11px] text-[#8a6833] font-bold uppercase tracking-wider flex items-center gap-2">
                   <span>{lang === "fr" ? "Article ouvert depuis Instagram" : "المنتج المحدد من إنستغرام"}</span>
-                  <span className="bg-white/20 px-2 py-0.5 rounded text-[10px] text-white font-mono">
+                  <span className="bg-white border border-[#e2dcd3] px-2 py-0.5 rounded text-[10px] text-[#1a1614] font-mono">
                     #{instagramMatchedProduct.id}
                   </span>
                 </div>
-                <p className="text-sm font-serif-luxury font-bold text-white mt-0.5">
+                <p className="text-sm font-serif-luxury font-bold text-[#1a1614] mt-0.5">
                   {lang === "ar" && instagramMatchedProduct.nameAr
                     ? instagramMatchedProduct.nameAr
                     : instagramMatchedProduct.name}{" "}
-                  • <span className="text-[#dfc89d] font-sans font-bold">{instagramMatchedProduct.price} DH</span>
+                  • <span className="text-[#8a6833] font-sans font-extrabold">{instagramMatchedProduct.price} DH</span>
                 </p>
               </div>
             </div>
@@ -220,13 +220,13 @@ export default function ProductCatalog({ lang }: ProductCatalogProps) {
                   setSelectedProductForQuickView(instagramMatchedProduct);
                   setIsQuickViewOpen(true);
                 }}
-                className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gold-metallic text-black font-bold text-xs uppercase shadow-sm cursor-pointer hover:brightness-110 active:scale-95 transition-all"
+                className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-[#1a1614] hover:bg-black text-[#dfc89d] font-bold text-xs uppercase shadow-sm cursor-pointer active:scale-95 transition-all"
               >
                 {lang === "fr" ? "Commander maintenant" : "طلب هذا المنتج"}
               </button>
               <button
                 onClick={() => setInstagramMatchedProduct(null)}
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-[#f0ebe4] border border-[#e2dcd3] text-[#6b6259] hover:text-[#1a1614] transition-colors cursor-pointer"
                 title={lang === "fr" ? "Fermer" : "إغلاق"}
               >
                 <X className="w-4 h-4" />

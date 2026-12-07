@@ -65,29 +65,29 @@ export default function Header({ lang, onLanguageChange }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full shadow-sm">
-      {/* 1. Top E-Commerce Announcement Bar (Sleek Charcoal & Warm Gold) */}
-      <div className="bg-[#1a1614] border-b border-[#2d2520] text-[#f7f3ed] text-[10px] sm:text-xs py-1.5 px-3">
+      {/* 1. Top E-Commerce Announcement Bar (Warm Champagne Light) */}
+      <div className="bg-[#faf5ee] border-b border-[#e8e2d8] text-[#1a1614] text-[10px] sm:text-xs py-1.5 px-3">
         <div className="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-2 text-center">
           <div className="flex items-center justify-center sm:justify-start gap-2 font-medium tracking-wide min-w-0">
-            <span className="flex items-center gap-1.5 text-[#dfc89d] font-bold truncate">
-              <Truck className="w-3.5 h-3.5 text-[#dfc89d] shrink-0" />
+            <span className="flex items-center gap-1.5 text-[#8a6833] font-bold truncate">
+              <Truck className="w-3.5 h-3.5 text-[#9e7d47] shrink-0" />
               <span className="truncate">
                 {lang === "fr"
                   ? "Livraison Express Maroc (COD)"
                   : "توصيل سريع لجميع مدن المغرب • الدفع عند الاستلام"}
               </span>
             </span>
-            <span className="hidden md:inline text-white/20">•</span>
-            <span className="hidden md:inline text-[#e8e0d5]/85">
+            <span className="hidden md:inline text-[#d8cfc2]">•</span>
+            <span className="hidden md:inline text-[#574e46]">
               {lang === "fr" ? "💵 Paiement à la réception" : "💵 الدفع نقداً عند المعاينة"}
             </span>
-            <span className="hidden lg:inline text-white/20">•</span>
-            <span className="hidden lg:inline text-[#c5a880]">
+            <span className="hidden lg:inline text-[#d8cfc2]">•</span>
+            <span className="hidden lg:inline text-[#786e64]">
               {lang === "fr" ? "✨ Boutique 100% En Ligne • Paiement COD" : "✨ متجر إلكتروني 100% • مخزون متجدد"}
             </span>
           </div>
-          <div className="hidden sm:flex items-center gap-2 text-[11px] text-[#dfc89d] font-bold bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
-            <Sparkles className="w-3 h-3 text-[#dfc89d]" />
+          <div className="hidden sm:flex items-center gap-2 text-[11px] text-[#8a6833] font-bold bg-white px-2.5 py-0.5 rounded-full border border-[#e2dcd3] shadow-xs">
+            <Sparkles className="w-3 h-3 text-[#9e7d47]" />
             <span>{lang === "fr" ? "Arrivages Quotidiens ⚡" : "جديد يومي مستمر ⚡"}</span>
           </div>
         </div>

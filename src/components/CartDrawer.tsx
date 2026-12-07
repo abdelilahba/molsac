@@ -213,10 +213,10 @@ export default function CartDrawer({ lang }: CartDrawerProps) {
 
         {/* Free Shipping Progress Bar */}
         {cart.length > 0 && !submittedSummary && (
-          <div className="px-5 py-3 bg-[#14100d] text-[#fbf8f3] border-b border-[#d4af37]/30 space-y-1.5">
+          <div className="px-5 py-3 bg-[#faf5ee] text-[#1a1614] border-b border-[#e8e2d8] space-y-1.5">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="flex items-center gap-1.5 font-semibold text-[#dfc89d]">
-                <Truck className="w-3.5 h-3.5 text-[#d4af37]" />
+              <span className="flex items-center gap-1.5 font-semibold text-[#8a6833]">
+                <Truck className="w-3.5 h-3.5 text-[#9e7d47]" />
                 {remainingForFreeShipping > 0
                   ? lang === "fr"
                     ? `Plus que ${remainingForFreeShipping} DH pour la livraison offerte`
@@ -225,11 +225,11 @@ export default function CartDrawer({ lang }: CartDrawerProps) {
                   ? "Livraison Express Offerte débloquée ✨"
                   : "تهانينا! توصيل مجاني مفتوح لطلبيتك ✨"}
               </span>
-              <span className="font-mono text-[#d4af37] font-bold">{shippingProgress}%</span>
+              <span className="font-mono text-[#8a6833] font-bold">{shippingProgress}%</span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-[#e8e2d8] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#b8872b] via-[#f2da8e] to-[#d4af37] transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[#bfa168] via-[#9e7d47] to-[#785a28] transition-all duration-500"
                 style={{ width: `${shippingProgress}%` }}
               />
             </div>
@@ -407,22 +407,22 @@ export default function CartDrawer({ lang }: CartDrawerProps) {
               </div>
 
               {/* Totals Summary */}
-              <div className="p-4 rounded-2xl bg-[#14100d] text-[#fbf8f3] space-y-2 text-xs">
-                <div className="flex justify-between text-[#e8e0d5]/80">
+              <div className="p-4 rounded-2xl bg-[#faf5ee] border border-[#e2dcd3] text-[#1a1614] space-y-2 text-xs">
+                <div className="flex justify-between text-[#6b6259]">
                   <span>{lang === "fr" ? "Sous-total" : "المجموع الأولي"}</span>
-                  <span>{cartSubtotal} DH</span>
+                  <span className="font-semibold text-[#1a1614]">{cartSubtotal} DH</span>
                 </div>
                 {effectiveDiscount > 0 && (
-                  <div className="flex justify-between text-emerald-400 font-bold">
+                  <div className="flex justify-between text-emerald-700 font-bold">
                     <span>{lang === "fr" ? `Remise (${appliedPromoCode})` : `الخصم (${appliedPromoCode})`}</span>
                     <span>-{effectiveDiscount} DH</span>
                   </div>
                 )}
-                <div className="flex justify-between items-baseline pt-2 border-t border-white/10">
-                  <span className="font-bold text-sm">
+                <div className="flex justify-between items-baseline pt-2 border-t border-[#e2dcd3]">
+                  <span className="font-bold text-sm text-[#1a1614]">
                     {lang === "fr" ? "Total à payer (COD)" : "المجموع عند الاستلام"}
                   </span>
-                  <span className="font-serif-luxury text-xl font-bold text-[#d4af37]">
+                  <span className="font-sans tabular-nums text-xl font-extrabold text-[#8a6833]">
                     {finalTotal} DH
                   </span>
                 </div>

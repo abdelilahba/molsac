@@ -52,22 +52,22 @@ export default function FlashPromoBanner({ lang }: FlashPromoBannerProps) {
   };
 
   return (
-    <div className="mb-5 rounded-2xl bg-gradient-to-r from-[#17120e] via-[#261b12] to-[#17120e] border border-[#d4af37]/45 p-3.5 sm:p-4 text-[#fbf8f3] shadow-lg relative overflow-hidden">
+    <div className="mb-5 rounded-2xl bg-gradient-to-r from-[#faf5ee] via-white to-[#f4ead7] border border-[#d6c29f] p-3.5 sm:p-4 text-[#1a1614] shadow-sm relative overflow-hidden">
       <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Left: Offer Title & Discount Badge */}
         <div className="flex items-center gap-2.5 sm:gap-3 text-start w-full sm:w-auto min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-gold-metallic text-[#120d0a] font-black text-xs flex items-center justify-center shrink-0 shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-gold-metallic text-white font-black text-xs flex items-center justify-center shrink-0 shadow-sm">
             {badgeText}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#d4af37] font-bold">
-              <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#8a6833] font-bold">
+              <Flame className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span className="truncate">{lang === "fr" ? "Offre Flash Exclusive" : "عرض فلاش حصري"}</span>
             </div>
-            <p className="text-xs sm:text-sm font-serif-luxury font-bold text-white mt-0.5 break-words">
+            <p className="text-xs sm:text-sm font-serif-luxury font-bold text-[#1a1614] mt-0.5 break-words">
               {title}
               {promo.minOrder ? (
-                <span className="text-[11px] font-sans font-normal text-[#dfc89d] ms-2">
+                <span className="text-[11px] font-sans font-semibold text-[#8a6833] ms-2">
                   ({lang === "fr" ? `dès ${promo.minOrder} DH` : `ابتداءً من ${promo.minOrder} درهم`})
                 </span>
               ) : null}
@@ -77,8 +77,8 @@ export default function FlashPromoBanner({ lang }: FlashPromoBannerProps) {
 
         {/* Right: Countdown + 1-Tap Copy Code */}
         <div className="flex items-center gap-2.5 flex-wrap justify-center">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/50 border border-[#d4af37]/30 text-[11px] font-mono font-bold text-[#dfc89d]">
-            <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#e2dcd3] text-[11px] font-mono font-bold text-[#8a6833] shadow-xs">
+            <Clock className="w-3.5 h-3.5 text-[#9e7d47]" />
             <span dir="ltr">{countdown}</span>
           </div>
 
@@ -86,13 +86,13 @@ export default function FlashPromoBanner({ lang }: FlashPromoBannerProps) {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#d4af37] hover:bg-[#e7c973] text-[#120d0a] font-mono font-black text-xs shadow-sm transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1a1614] hover:bg-black text-[#dfc89d] font-mono font-black text-xs shadow-sm transition-all cursor-pointer active:scale-95"
               title={lang === "fr" ? "Copier le code promo" : "نسخ كود الخصم"}
             >
               <Tag className="w-3.5 h-3.5" />
               <span>{promo.code}</span>
               {copiedCode === promo.code ? (
-                <Check className="w-3.5 h-3.5 text-emerald-900" />
+                <Check className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
                 <Copy className="w-3.5 h-3.5" />
               )}

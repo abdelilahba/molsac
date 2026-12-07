@@ -264,19 +264,19 @@ export default function OrderModal({ product, isOpen, onClose, lang }: OrderModa
               <div className="space-y-3.5">
                 {/* 1. Mode de réception (Delivery vs In-store Pickup) */}
                 {/* 1. Delivery Banner (100% Online / COD Delivery) */}
-                <div className="p-3.5 rounded-2xl bg-[#1a1614] text-white flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-2xl bg-[#faf5ee] border border-[#e2dcd3] text-[#1a1614] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <Truck className="w-4 h-4 text-[#dfc89d] shrink-0" />
+                    <Truck className="w-4 h-4 text-[#9e7d47] shrink-0" />
                     <div>
                       <span className="text-xs font-bold block">
                         {lang === "fr" ? "Livraison à domicile (Maroc)" : "توصيل لباب الدار (جميع المدن)"}
                       </span>
-                      <span className="text-[10px] text-[#e8e0d5]/80">
+                      <span className="text-[10px] text-[#786e64]">
                         {lang === "fr" ? "Paiement à la livraison • Stock en ligne" : "الدفع عند الاستلام • متجر إلكتروني"}
                       </span>
                     </div>
                   </div>
-                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-white/10 text-[#dfc89d] font-bold">
+                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-white border border-[#e2dcd3] text-[#8a6833] font-bold">
                     COD 🇲🇦
                   </span>
                 </div>

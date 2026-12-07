@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "Boutique Bidan",
   },
   openGraph: {
@@ -43,6 +43,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   viewportFit: "cover",
   themeColor: "#faf8f5",
+  colorScheme: "light",
 };
 
 export default function RootLayout({

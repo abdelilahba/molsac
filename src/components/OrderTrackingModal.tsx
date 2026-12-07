@@ -127,16 +127,16 @@ export default function OrderTrackingModal({ lang }: OrderTrackingModalProps) {
         className="w-full max-w-2xl bg-white text-[#1a1614] rounded-t-[24px] sm:rounded-[28px] border border-[#e8e2d8] shadow-2xl overflow-hidden sm:my-auto max-h-[94dvh] flex flex-col"
       >
         {/* Modal Header */}
-        <div className="px-4 py-4 sm:px-6 sm:py-5 bg-[#14100d] text-[#fbf8f3] flex items-center justify-between border-b border-[#d4af37]/30">
+        <div className="px-4 py-4 sm:px-6 sm:py-5 bg-[#faf8f5] text-[#1a1614] flex items-center justify-between border-b border-[#e8e2d8]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#faf5ee] border border-[#e2dcd3] text-[#8a6833] flex items-center justify-center">
               <PackageSearch className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-serif-luxury font-bold text-lg text-[#fbf8f3]">
+              <h2 className="font-serif-luxury font-bold text-lg text-[#1a1614]">
                 {lang === "fr" ? "Suivi de Commande" : "تتبع حالة طلبيتك 📦"}
               </h2>
-              <p className="text-[11px] text-[#c5a880]">
+              <p className="text-[11px] text-[#786e64]">
                 {lang === "fr"
                   ? "Entrez votre numéro de téléphone utilisé lors de la commande"
                   : "أدخلي رقم الهاتف الذي طلبتِ به لمعرفة مراحل الشحن"}
@@ -146,7 +146,7 @@ export default function OrderTrackingModal({ lang }: OrderTrackingModalProps) {
           <button
             type="button"
             onClick={closeTrackingModal}
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+            className="p-2 rounded-full bg-white hover:bg-[#f0ebe4] border border-[#e2dcd3] text-[#574e46] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
